@@ -33,7 +33,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🍝',
           culinaryBadge: 'CREAMY & GARLIC',
           icon: Icons.dinner_dining,
-          imageUrl: 'https://images.unsplash.com/photo-1621996346565-e3d5d6281691?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1621996346565-e3d5d6281691?auto=format&fit=crop&w=680&q=75',
         );
       case 'mob_classic_002':
         return const RecipeVisualSpec(
@@ -42,7 +42,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🧀',
           culinaryBadge: 'ROMAN CLASSIC',
           icon: Icons.restaurant,
-          imageUrl: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=680&q=75',
         );
       case 'mob_classic_003':
         return const RecipeVisualSpec(
@@ -51,7 +51,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🍗',
           culinaryBadge: 'DOUBLE CRUNCH',
           icon: Icons.local_fire_department,
-          imageUrl: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=680&q=75',
         );
       case 'mob_classic_004':
         return const RecipeVisualSpec(
@@ -60,7 +60,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🌯',
           culinaryBadge: 'MEAL PREP HERO',
           icon: Icons.rice_bowl,
-          imageUrl: 'https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=680&q=75',
         );
       case 'mob_classic_005':
         return const RecipeVisualSpec(
@@ -69,7 +69,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🍳',
           culinaryBadge: 'ONE-PAN SHAKSHUKA',
           icon: Icons.egg_alt,
-          imageUrl: 'https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=680&q=75',
         );
       case 'mob_classic_006':
         return const RecipeVisualSpec(
@@ -78,7 +78,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🥢',
           culinaryBadge: '15-MIN ASIAN BOWL',
           icon: Icons.ramen_dining,
-          imageUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=680&q=75',
         );
       case 'mob_classic_007':
         return const RecipeVisualSpec(
@@ -87,7 +87,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🥔',
           culinaryBadge: 'CRISPY SKILLET HASH',
           icon: Icons.soup_kitchen,
-          imageUrl: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=680&q=75',
         );
       case 'mob_classic_008':
         return const RecipeVisualSpec(
@@ -96,7 +96,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🍋',
           culinaryBadge: 'PANTRY 15-MINUTE',
           icon: Icons.set_meal,
-          imageUrl: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=680&q=75',
         );
       case 'mob_classic_009':
         return const RecipeVisualSpec(
@@ -105,7 +105,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🌶️',
           culinaryBadge: 'CRISPY PANKO TEXTURE',
           icon: Icons.whatshot,
-          imageUrl: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=680&q=75',
         );
       case 'mob_classic_010':
         return const RecipeVisualSpec(
@@ -114,7 +114,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🍔',
           culinaryBadge: 'MAILLARD SMASH CRUST',
           icon: Icons.lunch_dining,
-          imageUrl: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=680&q=75',
         );
       case 'mob_classic_011':
         return const RecipeVisualSpec(
@@ -123,7 +123,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🌿',
           culinaryBadge: 'STREET FOOD CLASSIC',
           icon: Icons.local_fire_department,
-          imageUrl: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=680&q=75',
         );
       case 'mob_classic_012':
         return const RecipeVisualSpec(
@@ -132,7 +132,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🍄',
           culinaryBadge: 'ALL\'ONDA TEXTURE',
           icon: Icons.rice_bowl,
-          imageUrl: 'https://images.unsplash.com/photo-1633964913295-ceb43826e7c9?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1633964913295-ceb43826e7c9?auto=format&fit=crop&w=680&q=75',
         );
       case 'mob_classic_013':
         return const RecipeVisualSpec(
@@ -141,7 +141,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🐟',
           culinaryBadge: 'CRISPY SKIN CRACKLING',
           icon: Icons.set_meal,
-          imageUrl: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=680&q=75',
         );
       case 'mob_classic_014':
         return const RecipeVisualSpec(
@@ -150,7 +150,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🥥',
           culinaryBadge: 'GOLDEN COCONUT',
           icon: Icons.soup_kitchen,
-          imageUrl: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=680&q=75',
         );
       case 'mob_classic_015':
         return const RecipeVisualSpec(
@@ -159,7 +159,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🥩',
           culinaryBadge: 'SESAME BULGOGI',
           icon: Icons.dinner_dining,
-          imageUrl: 'https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=680&q=75',
         );
       case 'mob_classic_016':
         return const RecipeVisualSpec(
@@ -168,7 +168,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🍛',
           culinaryBadge: 'SILKY MAKHANI',
           icon: Icons.soup_kitchen,
-          imageUrl: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=680&q=75',
         );
     }
 
@@ -180,7 +180,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '📲',
           culinaryBadge: 'SOCIAL MEDIA IMPORT',
           icon: Icons.bolt_rounded,
-          imageUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=680&q=75',
         );
       }
       if (recipe.id.startsWith('ai_') || recipe.sourceRecipeId != null) {
@@ -190,7 +190,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '✨',
           culinaryBadge: 'AI CHEF CREATION',
           icon: Icons.auto_awesome,
-          imageUrl: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=680&q=75',
         );
       }
       return const RecipeVisualSpec(
@@ -199,7 +199,7 @@ abstract final class RecipeVisuals {
         dishEmoji: '👨‍🍳',
         culinaryBadge: 'MY SIGNATURE',
         icon: Icons.soup_kitchen,
-        imageUrl: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1000&q=85',
+        imageUrl: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=680&q=75',
       );
     }
 
@@ -210,7 +210,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🥘',
           culinaryBadge: 'ONE-PAN',
           icon: Icons.soup_kitchen,
-          imageUrl: 'https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=680&q=75',
         ),
       RecipeCategory.pasta => const RecipeVisualSpec(
           gradientColors: [Color(0xFF4D3412), Color(0xFF1E1A24)],
@@ -218,7 +218,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🍝',
           culinaryBadge: 'ITALIAN PASTA',
           icon: Icons.dinner_dining,
-          imageUrl: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=680&q=75',
         ),
       RecipeCategory.crispyChicken => const RecipeVisualSpec(
           gradientColors: [Color(0xFF521E14), Color(0xFF1E1A24)],
@@ -226,7 +226,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🍗',
           culinaryBadge: 'CRISPY CHICKEN',
           icon: Icons.local_fire_department,
-          imageUrl: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=680&q=75',
         ),
       RecipeCategory.bowl => const RecipeVisualSpec(
           gradientColors: [Color(0xFF1E3F29), Color(0xFF1A2026)],
@@ -234,7 +234,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🥣',
           culinaryBadge: 'POWER BOWL',
           icon: Icons.rice_bowl,
-          imageUrl: 'https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=680&q=75',
         ),
       RecipeCategory.highProtein => const RecipeVisualSpec(
           gradientColors: [Color(0xFF1D3E2A), Color(0xFF1A2026)],
@@ -242,7 +242,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '💪',
           culinaryBadge: 'HIGH PROTEIN',
           icon: Icons.fitness_center,
-          imageUrl: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=680&q=75',
         ),
       RecipeCategory.quickDinner => const RecipeVisualSpec(
           gradientColors: [Color(0xFF3D2214), Color(0xFF1A1C24)],
@@ -250,7 +250,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '⚡',
           culinaryBadge: 'QUICK DINNER',
           icon: Icons.bolt,
-          imageUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=680&q=75',
         ),
       RecipeCategory.budget => const RecipeVisualSpec(
           gradientColors: [Color(0xFF1F3833), Color(0xFF181C24)],
@@ -258,7 +258,7 @@ abstract final class RecipeVisuals {
           dishEmoji: '🪙',
           culinaryBadge: 'BUDGET FRIENDLY',
           icon: Icons.savings_outlined,
-          imageUrl: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1000&q=85',
+          imageUrl: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=680&q=75',
         ),
     };
   }

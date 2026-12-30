@@ -19,9 +19,12 @@ class MainActivity : FlutterActivity() {
     }
 
     private var multicastLock: WifiManager.MulticastLock? = null
+    private var nativeBleManager: NativeBleManager? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+
+        nativeBleManager = NativeBleManager(this, flutterEngine.dartExecutor.binaryMessenger)
 
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
@@ -41,7 +44,20 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        if (nativeBleManager?.onRequestPermissionsResult(requestCode, grantResults) == true) {
+            return
+        }
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    }
+
     override fun onDestroy() {
+        nativeBleManager?.dispose()
+        nativeBleManager = null
         ensureMulticastLock(false)
         super.onDestroy()
     }

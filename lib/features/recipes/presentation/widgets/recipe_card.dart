@@ -5,11 +5,11 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/mob_colors.dart';
 import '../../../../core/theme/recipe_visuals.dart';
 import '../../domain/entities/recipe.dart';
-import 'macro_badge_row.dart';
 
 bool get _isTestEnvironment => Platform.environment.containsKey('FLUTTER_TEST');
 
-/// Editorial culinary recipe card with photography and high-contrast typography.
+/// High-performance, magazine-style culinary recipe card wrapped in a RepaintBoundary
+/// with bounded GPU image decoding and zero expensive blur shadows during scroll.
 class RecipeCard extends StatelessWidget {
   const RecipeCard({
     super.key,
@@ -25,140 +25,125 @@ class RecipeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isAi = !recipe.isBuiltIn &&
-        (recipe.id.startsWith('ai_') || recipe.id.startsWith('social_') || recipe.sourceRecipeId != null);
+        (recipe.id.startsWith('ai_') ||
+            recipe.id.startsWith('social_') ||
+            recipe.sourceRecipeId != null);
     final isCustom = !recipe.isBuiltIn && !isAi;
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 18),
-      decoration: BoxDecoration(
-        color: MobColors.card,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: isAi
-              ? MobColors.primaryLight.withValues(alpha: 0.35)
-              : isCustom
-                  ? MobColors.gold.withValues(alpha: 0.35)
-                  : MobColors.border,
-          width: (!recipe.isBuiltIn) ? 1.5 : 1.0,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.3),
-            blurRadius: 16,
-            offset: const Offset(0, 6),
+    return RepaintBoundary(
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 16),
+        child: Material(
+          color: MobColors.card,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(22),
+            side: BorderSide(
+              color: isAi
+                  ? MobColors.primaryLight.withValues(alpha: 0.4)
+                  : isCustom
+                      ? MobColors.gold.withValues(alpha: 0.4)
+                      : MobColors.border,
+              width: !recipe.isBuiltIn ? 1.2 : 1.0,
+            ),
           ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(24),
-          onTap: onTap,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Hero Food Photography / Header
-              _CardHeader(
-                recipe: recipe,
-                isAi: isAi,
-                onFavoriteToggle: onFavoriteToggle,
-              ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _CardHeroImage(
+                  recipe: recipe,
+                  isAi: isAi,
+                  isCustom: isCustom,
+                  onFavoriteToggle: onFavoriteToggle,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Title
+                      Text(
+                        recipe.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                          color: MobColors.textPrimary,
+                          letterSpacing: -0.4,
+                          height: 1.22,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
 
-              // Content Section
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Category, Time & Servings Meta Row
-                    Row(
-                      children: [
-                        _MetaChip(
-                          icon: Icons.restaurant_menu_rounded,
-                          label: recipe.category.label,
-                          color: MobColors.primaryLight,
-                        ),
-                        const SizedBox(width: 8),
-                        _MetaChip(
-                          icon: Icons.timer_outlined,
-                          label: '${recipe.totalTimeMinutes} min',
-                          color: MobColors.gold,
-                        ),
-                        const SizedBox(width: 8),
-                        _MetaChip(
-                          icon: Icons.people_outline,
-                          label: '${recipe.baseServings} Servings',
+                      // Clean 2-line appetizing subtitle
+                      Text(
+                        recipe.subtitle,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          height: 1.4,
                           color: MobColors.textSecondary,
                         ),
-                        const Spacer(),
-                        _DifficultyChip(difficulty: recipe.difficulty.label),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-
-                    // Recipe Title
-                    Text(
-                      recipe.title,
-                      style: const TextStyle(
-                        fontSize: 18.5,
-                        fontWeight: FontWeight.w800,
-                        color: MobColors.textPrimary,
-                        letterSpacing: -0.3,
-                        height: 1.25,
                       ),
-                    ),
-                    const SizedBox(height: 6),
+                      const SizedBox(height: 12),
 
-                    // Subtitle / Editorial Hook
-                    Text(
-                      recipe.subtitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        height: 1.45,
-                        fontWeight: FontWeight.w400,
-                        color: MobColors.textSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-
-                    // Macro Badges
-                    MacroBadgeRow(
-                      macros: recipe.macros,
-                      compact: true,
-                    ),
-
-                    // Tags
-                    if (recipe.tags.isNotEmpty) ...[
-                      const SizedBox(height: 10),
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 6,
-                        children: recipe.tags.take(3).map((tag) {
-                          return Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
-                            decoration: BoxDecoration(
-                              color: MobColors.surface,
-                              borderRadius: BorderRadius.circular(6),
-                              border: Border.all(color: MobColors.border),
+                      // Crisp inline metadata strip
+                      Row(
+                        children: [
+                          _InlineStat(
+                            icon: Icons.schedule_rounded,
+                            label: '${recipe.totalTimeMinutes} min',
+                            color: MobColors.gold,
+                          ),
+                          const _StatDot(),
+                          _InlineStat(
+                            icon: Icons.local_fire_department_rounded,
+                            label: '${recipe.macros.kcal} kcal',
+                            color: MobColors.primaryLight,
+                          ),
+                          const _StatDot(),
+                          _InlineStat(
+                            icon: Icons.fitness_center_rounded,
+                            label: '${recipe.macros.proteinG}g protein',
+                            color: MobColors.green,
+                          ),
+                          const Spacer(),
+                          Text(
+                            '${recipe.baseServings} Servings',
+                            style: const TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                              color: MobColors.textMuted,
                             ),
-                            child: Text(
+                          ),
+                        ],
+                      ),
+                      if (recipe.tags.isNotEmpty) ...[
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 10,
+                          runSpacing: 4,
+                          children: recipe.tags.take(3).map((tag) {
+                            return Text(
                               '#$tag',
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
                                 color: MobColors.textMuted,
                               ),
-                            ),
-                          );
-                        }).toList(),
-                      ),
+                            );
+                          }).toList(),
+                        ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -166,193 +151,175 @@ class RecipeCard extends StatelessWidget {
   }
 }
 
-class _CardHeader extends StatelessWidget {
-  const _CardHeader({
+class _CardHeroImage extends StatelessWidget {
+  const _CardHeroImage({
     required this.recipe,
     required this.isAi,
+    required this.isCustom,
     required this.onFavoriteToggle,
   });
 
   final Recipe recipe;
   final bool isAi;
+  final bool isCustom;
   final VoidCallback? onFavoriteToggle;
 
   @override
   Widget build(BuildContext context) {
     final visual = RecipeVisuals.forRecipe(recipe);
-    final isCustom = !recipe.isBuiltIn && !isAi;
 
-    return ClipRRect(
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-      child: SizedBox(
-        height: 140,
-        width: double.infinity,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            // 1. Food Photography with graceful fallback
-            if (!_isTestEnvironment && visual.imageUrl != null && visual.imageUrl!.isNotEmpty)
-              Image.network(
-                visual.imageUrl!,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => _FallbackHeaderGradient(visual: visual),
-                loadingBuilder: (context, child, loadingProgress) {
-                  if (loadingProgress == null) return child;
-                  return _FallbackHeaderGradient(visual: visual);
-                },
-              )
-            else
-              _FallbackHeaderGradient(visual: visual),
+    return SizedBox(
+      height: 148,
+      width: double.infinity,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          if (!_isTestEnvironment &&
+              visual.imageUrl != null &&
+              visual.imageUrl!.isNotEmpty)
+            Image.network(
+              visual.imageUrl!,
+              fit: BoxFit.cover,
+              cacheWidth: 480,
+              cacheHeight: 280,
+              filterQuality: FilterQuality.low,
+              gaplessPlayback: true,
+              errorBuilder: (context, error, stackTrace) =>
+                  _FallbackHeroGradient(visual: visual),
+              loadingBuilder: (context, child, loadingProgress) {
+                if (loadingProgress == null) return child;
+                return _FallbackHeroGradient(visual: visual);
+              },
+            )
+          else
+            _FallbackHeroGradient(visual: visual),
 
-            // 2. Editorial Vignette Overlay
-            DecoratedBox(
+          // Editorial smooth dark vignette blending cleanly into card surface
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0x66000000),
+                  Color(0x00000000),
+                  Color(0xCC1B1B22),
+                ],
+                stops: [0.0, 0.45, 1.0],
+              ),
+            ),
+          ),
+
+          // Top-left category / craft pill
+          Positioned(
+            left: 12,
+            top: 12,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.55),
-                    Colors.transparent,
-                    Colors.black.withValues(alpha: 0.25),
-                    const Color(0xF21A1A1E),
-                  ],
-                  stops: const [0.0, 0.35, 0.65, 1.0],
-                ),
+                color: isAi
+                    ? const Color(0xD96A1B9A)
+                    : isCustom
+                        ? const Color(0xD9C86416)
+                        : const Color(0xA60B0B0E),
+                borderRadius: BorderRadius.circular(20),
               ),
-            ),
-
-            // 3. Top-left: AI / Custom / SimmerLink badge
-            Positioned(
-              left: 14,
-              top: 14,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: BoxDecoration(
-                  color: isAi
-                      ? const Color(0xFF8E24AA).withValues(alpha: 0.9)
-                      : isCustom
-                          ? const Color(0xFFE67E22).withValues(alpha: 0.9)
-                          : Colors.black.withValues(alpha: 0.65),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: isAi
-                        ? Colors.purpleAccent.withValues(alpha: 0.4)
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    isAi
+                        ? Icons.auto_awesome_rounded
                         : isCustom
-                            ? Colors.orangeAccent.withValues(alpha: 0.4)
-                            : Colors.white.withValues(alpha: 0.2),
+                            ? Icons.soup_kitchen_rounded
+                            : visual.icon,
+                    size: 13,
+                    color: isAi || isCustom ? Colors.white : visual.accentColor,
                   ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      isAi
-                          ? Icons.auto_awesome
-                          : isCustom
-                              ? Icons.soup_kitchen_rounded
-                              : Icons.local_fire_department,
-                      size: 13,
-                      color: isAi || isCustom ? Colors.white : MobColors.primaryLight,
+                  const SizedBox(width: 5),
+                  Text(
+                    isAi
+                        ? 'AI CHEF'
+                        : isCustom
+                            ? 'MY RECIPE'
+                            : recipe.category.label,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                      letterSpacing: 0.3,
                     ),
-                    const SizedBox(width: 5),
-                    Text(
-                      isAi
-                          ? 'AI REMIX'
-                          : isCustom
-                              ? 'MY RECIPE'
-                              : 'SIMMERLINK',
-                      style: const TextStyle(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
-                        letterSpacing: 0.8,
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
+          ),
 
-            // 4. Top-right: Favorite button
-            Positioned(
-              right: 12,
-              top: 12,
-              child: Material(
-                color: Colors.transparent,
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(20),
-                  onTap: onFavoriteToggle,
-                  child: Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.55),
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.2),
-                      ),
-                    ),
-                    child: Icon(
-                      recipe.isFavorite ? Icons.favorite : Icons.favorite_border,
-                      size: 20,
-                      color: recipe.isFavorite ? MobColors.primary : Colors.white,
-                    ),
+          // Top-right tactile favorite button
+          Positioned(
+            right: 10,
+            top: 10,
+            child: Material(
+              color: const Color(0x990B0B0E),
+              shape: const CircleBorder(),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: onFavoriteToggle,
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Icon(
+                    recipe.isFavorite
+                        ? Icons.favorite
+                        : Icons.favorite_border,
+                    size: 20,
+                    color: recipe.isFavorite ? MobColors.primary : Colors.white,
                   ),
                 ),
               ),
             ),
+          ),
 
-            // 5. Bottom-left: Culinary craft badge pill
-            Positioned(
-              left: 14,
-              bottom: 12,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4.5),
-                decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.7),
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(
-                    color: visual.accentColor.withValues(alpha: 0.35),
+          // Bottom-left craft badge & difficulty
+          Positioned(
+            left: 12,
+            bottom: 10,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 6,
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: visual.accentColor,
+                    shape: BoxShape.circle,
                   ),
                 ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 6,
-                      height: 6,
-                      decoration: BoxDecoration(
-                        color: visual.accentColor,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      visual.culinaryBadge,
-                      style: TextStyle(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w800,
-                        color: visual.accentColor,
-                        letterSpacing: 0.7,
-                      ),
-                    ),
-                  ],
+                const SizedBox(width: 6),
+                Text(
+                  '${visual.culinaryBadge} · ${recipe.difficulty.label}',
+                  style: const TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w800,
+                    color: MobColors.textPrimary,
+                    letterSpacing: 0.5,
+                  ),
                 ),
-              ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 }
 
-class _FallbackHeaderGradient extends StatelessWidget {
-  const _FallbackHeaderGradient({required this.visual});
+class _FallbackHeroGradient extends StatelessWidget {
+  const _FallbackHeroGradient({required this.visual});
   final RecipeVisualSpec visual;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: visual.gradientColors,
@@ -363,16 +330,16 @@ class _FallbackHeaderGradient extends StatelessWidget {
       child: Center(
         child: Icon(
           visual.icon,
-          size: 48,
-          color: visual.accentColor.withValues(alpha: 0.3),
+          size: 46,
+          color: visual.accentColor.withValues(alpha: 0.35),
         ),
       ),
     );
   }
 }
 
-class _MetaChip extends StatelessWidget {
-  const _MetaChip({
+class _InlineStat extends StatelessWidget {
+  const _InlineStat({
     required this.icon,
     required this.label,
     required this.color,
@@ -384,52 +351,37 @@ class _MetaChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: MobColors.surface,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: MobColors.border),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 12, color: color),
-          const SizedBox(width: 4),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w700,
-              color: color,
-            ),
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 13.5, color: color),
+        const SizedBox(width: 4),
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+            color: MobColors.textPrimary,
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
 
-class _DifficultyChip extends StatelessWidget {
-  const _DifficultyChip({required this.difficulty});
-
-  final String difficulty;
+class _StatDot extends StatelessWidget {
+  const _StatDot();
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: MobColors.surface,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: MobColors.border),
-      ),
+    return const Padding(
+      padding: EdgeInsets.symmetric(horizontal: 7),
       child: Text(
-        difficulty,
-        style: const TextStyle(
-          fontSize: 11.5,
-          fontWeight: FontWeight.w700,
-          color: MobColors.textSecondary,
+        '·',
+        style: TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w900,
+          color: MobColors.textMuted,
         ),
       ),
     );

@@ -558,5 +558,188 @@ void main() {
 
       expect(find.textContaining('spicy_vodka_rigatoni:1/4'), findsOneWidget);
     });
+
+    testWidgets('renders Appliances tab, toggles Oven power, and shows BLE TX command frame', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        const ProviderScope(
+          child: MaterialApp(
+            home: SmartKitchenHubScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Radar tab includes Real BLE 5.0 Hardware Scanner card
+      expect(find.text('Real BLE 5.0 Hardware Scanner & GATT Control'), findsOneWidget);
+
+      // Switch to Appliances tab
+      await tester.tap(find.text('Appliances'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('BLE Smart Kitchen Appliances'), findsOneWidget);
+      expect(find.text('Smart Convection Oven'), findsOneWidget);
+      expect(find.text('Smart Dual-Basket Airfryer'), findsOneWidget);
+
+      // Toggle Smart Convection Oven ON via first Switch
+      await tester.tap(find.byType(Switch).first);
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('1 / 6 active'), findsOneWidget);
+      expect(find.text('STOP ALL'), findsOneWidget);
+
+      // Tap STOP ALL emergency kill-switch
+      await tester.tap(find.text('STOP ALL'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('0 / 6 active'), findsOneWidget);
+    });
+  });
+
+  group('BLE GATT 0xFFE0 Appliance Control Codec & Real Native BLE Bridge', () {
+    test('encodes and decodes 8-byte BLE appliance control frames with XOR checksum', () {
+      final bytes = LanSyncAndBleCodecEngine.encodeBleApplianceCommandBytes(
+        applianceCode: SmartApplianceType.oven.code,
+        opcode: BleCommandOpcode.setTemp.code,
+        flagByte: 1,
+        valueU16: 1850, // 185.0 °C
+        auxByte: 0,
+      );
+      expect(bytes.length, 8);
+      expect(bytes[0], 0xA5);
+
+      final decoded = LanSyncAndBleCodecEngine.decodeBleApplianceCommandBytes(bytes);
+      expect(decoded['applianceCode'], SmartApplianceType.oven.code);
+      expect(decoded['opcode'], BleCommandOpcode.setTemp.code);
+      expect(decoded['flagByte'], 1);
+      expect(decoded['valueU16'], 1850);
+
+      final hex = LanSyncAndBleCodecEngine.formatBytesAsHex(bytes);
+      final reparsed = LanSyncAndBleCodecEngine.parseHexStringToBytes(hex);
+      expect(reparsed, bytes);
+
+      // Corrupted checksum throws FormatException
+      final corrupted = List<int>.from(bytes)..[7] ^= 0xFF;
+      expect(
+        () => LanSyncAndBleCodecEngine.decodeBleApplianceCommandBytes(corrupted),
+        throwsFormatException,
+      );
+    });
+
+    test('scans, binds real BLE peripheral, writes 8-byte GATT commands, and handles BLE notifications', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      final gattWrites = <Map<String, dynamic>>[];
+
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SmartKitchenHubNotifier.nativeBleChannel, (call) async {
+        switch (call.method) {
+          case 'startScan':
+            return <String, dynamic>{'started': true, 'status': 'SCANNING'};
+          case 'connectDevice':
+            return true;
+          case 'writeCharacteristic':
+            gattWrites.add(Map<String, dynamic>.from(call.arguments as Map));
+            return true;
+          default:
+            return true;
+        }
+      });
+      addTearDown(() {
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(SmartKitchenHubNotifier.nativeBleChannel, null);
+      });
+
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      final notifier = container.read(smartKitchenHubProvider.notifier);
+
+      // 1. Start real BLE scan
+      final started = await notifier.startRealBleScan();
+      expect(started, isTrue);
+      expect(container.read(smartKitchenHubProvider).isRealBleScanning, isTrue);
+
+      // 2. Receive real BLE scan_result + connection + services_discovered from native Android/iOS
+      notifier.handleNativeBleEvent({
+        'event': 'scan_result',
+        'deviceId': 'D4:8A:FC:11:22:33',
+        'name': 'SimmerLink-ESP32-Hub',
+        'rssi': -47,
+        'serviceUuids': [LanSyncAndBleCodecEngine.bleKitchenControlServiceUuid],
+      });
+      notifier.handleNativeBleEvent({
+        'event': 'connection_state',
+        'deviceId': 'D4:8A:FC:11:22:33',
+        'connected': true,
+      });
+      notifier.handleNativeBleEvent({
+        'event': 'services_discovered',
+        'deviceId': 'D4:8A:FC:11:22:33',
+        'serviceUuids': [
+          LanSyncAndBleCodecEngine.bleEnvSensingServiceUuid,
+          LanSyncAndBleCodecEngine.bleWeightScaleServiceUuid,
+          LanSyncAndBleCodecEngine.bleKitchenControlServiceUuid,
+        ],
+        'writableCharacteristics': [
+          '${LanSyncAndBleCodecEngine.bleKitchenControlServiceUuid}|${LanSyncAndBleCodecEngine.bleKitchenControlWriteCharUuid}',
+        ],
+      });
+
+      // 3. Bind physical BLE peripheral to Smart Airfryer and control it
+      notifier.bindRealBlePeripheralToAppliance(
+        peripheralId: 'D4:8A:FC:11:22:33',
+        applianceId: 'ble_airfryer_01',
+      );
+      final powerFrame = await notifier.setAppliancePower('ble_airfryer_01', true);
+      expect(powerFrame, isNotNull);
+      expect(powerFrame!.deliveredViaRealBle, isTrue);
+
+      final tempFrame = await notifier.setApplianceTargetTemp('ble_airfryer_01', 195.0);
+      expect(tempFrame!.deliveredViaRealBle, isTrue);
+      expect(gattWrites.length, 2);
+      expect(gattWrites.last['deviceId'], 'D4:8A:FC:11:22:33');
+      expect(
+        gattWrites.last['characteristicUuid'],
+        LanSyncAndBleCodecEngine.bleKitchenControlWriteCharUuid,
+      );
+
+      // 4. Control Induction Hob level, Kettle mode, Range Hood aux, and Emergency Stop All
+      await notifier.setAppliancePower('ble_hob_01', true);
+      await notifier.setAppliancePowerLevel('ble_hob_01', 8);
+      await notifier.setApplianceMode('ble_kettle_01', 'Green Tea 80°C');
+      await notifier.toggleApplianceAux('ble_hood_01');
+
+      final afterControls = container.read(smartKitchenHubProvider);
+      expect(
+        afterControls.appliances.firstWhere((a) => a.id == 'ble_hob_01').powerLevel,
+        8,
+      );
+      expect(
+        afterControls.appliances.firstWhere((a) => a.id == 'ble_kettle_01').targetTempC,
+        80.0,
+      );
+      expect(afterControls.activeAppliancesCount, 2);
+
+      // 5. Real BLE GATT characteristic notifications update live Thermometer & Scale
+      notifier.handleNativeBleEvent({
+        'event': 'characteristic_value',
+        'deviceId': 'D4:8A:FC:11:22:33',
+        'serviceUuid': LanSyncAndBleCodecEngine.bleEnvSensingServiceUuid,
+        'characteristicUuid': LanSyncAndBleCodecEngine.bleTemperatureCharUuid,
+        'bytes': LanSyncAndBleCodecEngine.encodeBleTemperatureBytes(61.5).toList(),
+      });
+      notifier.handleNativeBleEvent({
+        'event': 'characteristic_value',
+        'deviceId': 'D4:8A:FC:11:22:33',
+        'serviceUuid': LanSyncAndBleCodecEngine.bleWeightScaleServiceUuid,
+        'characteristicUuid': LanSyncAndBleCodecEngine.bleWeightMeasurementCharUuid,
+        'bytes': LanSyncAndBleCodecEngine.encodeBleScaleWeightBytes(245.5).toList(),
+      });
+      expect(container.read(smartKitchenHubProvider).probeCurrentTempC, closeTo(61.5, 0.01));
+      expect(container.read(smartKitchenHubProvider).scaleNetWeightG, closeTo(245.5, 0.1));
+
+      // 6. Emergency Stop All turns off all appliances
+      await notifier.emergencyStopAllAppliances();
+      expect(container.read(smartKitchenHubProvider).activeAppliancesCount, 0);
+    });
   });
 }

@@ -3,10 +3,28 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-/// BLE GATT (0x181A Environmental Sensing & 0x181D Weight Scale) ikili (binary)
-/// paket çözücüleri ve yerel Wi-Fi (HTTP + WebSocket) P2P senkronizasyon motoru.
+/// Binary payload codecs for BLE GATT (0x181A Environmental Sensing, 0x181D Weight Scale,
+/// and 0xFFE0 Smart Kitchen Appliance Control) paired with a local Wi-Fi (HTTP + WebSocket
+/// + UDP Broadcast :41234 MANET) peer-to-peer synchronization engine.
 class LanSyncAndBleCodecEngine {
   static const int defaultUdpDiscoveryPort = 41234;
+
+  /// Standard Bluetooth SIG & SimmerLink Kitchen Appliance Control GATT UUIDs.
+  static const String bleEnvSensingServiceUuid =
+      '0000181a-0000-1000-8000-00805f9b34fb';
+  static const String bleTemperatureCharUuid =
+      '00002a6e-0000-1000-8000-00805f9b34fb';
+  static const String bleWeightScaleServiceUuid =
+      '0000181d-0000-1000-8000-00805f9b34fb';
+  static const String bleWeightMeasurementCharUuid =
+      '00002a9d-0000-1000-8000-00805f9b34fb';
+  static const String bleKitchenControlServiceUuid =
+      '0000ffe0-0000-1000-8000-00805f9b34fb';
+  static const String bleKitchenControlWriteCharUuid =
+      '0000ff01-0000-1000-8000-00805f9b34fb';
+  static const String bleKitchenControlNotifyCharUuid =
+      '0000ff02-0000-1000-8000-00805f9b34fb';
+  static const int bleCommandMagicHeader = 0xA5;
 
   HttpServer? _httpServer;
   RawDatagramSocket? _udpSocket;
@@ -35,13 +53,14 @@ class LanSyncAndBleCodecEngine {
     if (existing != null && existing.isNotEmpty) {
       return existing;
     }
-    final generated = 'pkt_${DateTime.now().microsecondsSinceEpoch}_${++_packetSequence}';
+    final generated =
+        'pkt_${DateTime.now().microsecondsSinceEpoch}_${++_packetSequence}';
     packet['_pkt_id'] = generated;
     return generated;
   }
 
-  /// Paketin daha önce bu düğüm tarafından üretilip üretilmediğini veya işlenip işlenmediğini
-  /// kontrol eder. İlk kez görülüyorsa `true`, tekrar (echo/loop) ise `false` döner.
+  /// Checks whether a packet ID has already been originated or processed by this node.
+  /// Returns `true` on first sight and `false` for duplicate/echoed relay frames.
   bool _markPacketSeen(Map<String, dynamic> packet) {
     final id = packet['_pkt_id']?.toString();
     if (id == null || id.isEmpty) return true;
@@ -53,45 +72,134 @@ class LanSyncAndBleCodecEngine {
     return true;
   }
 
-  /// BLE GATT 0x2A6E (Temperature Measurement) 16-bit signed little-endian
-  /// bayt dizisini (0.01 °C çözünürlük) derece Celsius'a dönüştürür.
-  /// Örn: `[0xD0, 0x1C]` -> `7376 * 0.01 = 73.76 °C`.
+  /// Decodes a BLE GATT 0x2A6E (Temperature Measurement) 16-bit signed little-endian
+  /// byte payload (0.01 °C resolution) into degrees Celsius.
+  /// Example: `[0xD0, 0x1C]` -> `7376 * 0.01 = 73.76 °C`.
   static double decodeBleTemperatureBytes(List<int> bytes) {
     if (bytes.length < 2) {
-      throw const FormatException('BLE sıcaklık paketi en az 2 bayt olmalıdır.');
+      throw const FormatException(
+        'BLE temperature payload must be at least 2 bytes.',
+      );
     }
     final data = ByteData.sublistView(Uint8List.fromList(bytes));
     final rawHundredths = data.getInt16(0, Endian.little);
     return rawHundredths / 100.0;
   }
 
-  /// Derece Celsius değerini BLE GATT 0x2A6E uyumlu 2 baytlık little-endian diziye kodlar.
+  /// Encodes degrees Celsius into a 2-byte little-endian BLE GATT 0x2A6E payload.
   static Uint8List encodeBleTemperatureBytes(double tempC) {
     final data = ByteData(2);
     data.setInt16(0, (tempC * 100).round(), Endian.little);
     return data.buffer.asUint8List();
   }
 
-  /// BLE GATT 0x2A9D (Weight Measurement) bayt dizisini (bayrak + uint16 0.1g birim)
-  /// gram değerine dönüştürür.
+  /// Decodes a BLE GATT 0x2A9D (Weight Measurement) payload (`flags + uint16` in 0.1g units)
+  /// into grams.
   static double decodeBleScaleWeightBytes(List<int> bytes) {
     if (bytes.length < 3) {
-      throw const FormatException('BLE tartı paketi en az 3 bayt (flags + uint16) olmalıdır.');
+      throw const FormatException(
+        'BLE scale payload must be at least 3 bytes (flags + uint16).',
+      );
     }
     final data = ByteData.sublistView(Uint8List.fromList(bytes));
     final rawDecigrams = data.getUint16(1, Endian.little);
     return rawDecigrams / 10.0;
   }
 
-  /// Gram değerini BLE GATT 0x2A9D uyumlu 3 baytlık (flags + uint16 0.1g) diziye kodlar.
+  /// Encodes grams into a 3-byte (`flags + uint16` 0.1g resolution) BLE GATT 0x2A9D payload.
   static Uint8List encodeBleScaleWeightBytes(double weightGrams) {
     final data = ByteData(3);
     data.setUint8(0, 0x00); // SI units flag
-    data.setUint16(1, (weightGrams * 10).round().clamp(0, 65535), Endian.little);
+    data.setUint16(
+      1,
+      (weightGrams * 10).round().clamp(0, 65535),
+      Endian.little,
+    );
     return data.buffer.asUint8List();
   }
 
-  /// UDP Broadcast (Port 41234) MANET sıfır-konfigürasyonlu düğüm keşif paketi oluşturur.
+  /// Encodes a BLE GATT 0xFFE0 -> 0xFF01 Smart Kitchen Appliance control command into an
+  /// unfragmented 8-byte binary frame (fits well inside default 20-byte BLE ATT MTU):
+  /// `[0xA5, applianceCode, opcode, flagByte, valLo, valHi, auxByte, xorChecksum]`
+  static Uint8List encodeBleApplianceCommandBytes({
+    required int applianceCode,
+    required int opcode,
+    int flagByte = 0,
+    int valueU16 = 0,
+    int auxByte = 0,
+  }) {
+    final data = ByteData(8);
+    data.setUint8(0, bleCommandMagicHeader);
+    data.setUint8(1, applianceCode & 0xFF);
+    data.setUint8(2, opcode & 0xFF);
+    data.setUint8(3, flagByte & 0xFF);
+    data.setUint16(4, valueU16.clamp(0, 65535), Endian.little);
+    data.setUint8(6, auxByte & 0xFF);
+    var checksum = 0;
+    for (var i = 0; i < 7; i++) {
+      checksum ^= data.getUint8(i);
+    }
+    data.setUint8(7, checksum & 0xFF);
+    return data.buffer.asUint8List();
+  }
+
+  /// Validates (magic header + XOR checksum) and decodes an 8-byte BLE GATT 0xFF01/0xFF02 frame.
+  static Map<String, int> decodeBleApplianceCommandBytes(List<int> bytes) {
+    if (bytes.length < 8) {
+      throw const FormatException(
+        'BLE appliance control frame must be at least 8 bytes.',
+      );
+    }
+    if ((bytes[0] & 0xFF) != bleCommandMagicHeader) {
+      throw const FormatException(
+        'Invalid BLE appliance frame header (expected 0xA5).',
+      );
+    }
+    var expectedXor = 0;
+    for (var i = 0; i < 7; i++) {
+      expectedXor ^= bytes[i] & 0xFF;
+    }
+    if ((bytes[7] & 0xFF) != expectedXor) {
+      throw const FormatException(
+        'BLE appliance frame XOR checksum mismatch.',
+      );
+    }
+    final data = ByteData.sublistView(Uint8List.fromList(bytes));
+    return <String, int>{
+      'applianceCode': data.getUint8(1),
+      'opcode': data.getUint8(2),
+      'flagByte': data.getUint8(3),
+      'valueU16': data.getUint16(4, Endian.little),
+      'auxByte': data.getUint8(6),
+      'checksum': data.getUint8(7),
+    };
+  }
+
+  /// Formats a byte list as space-separated uppercase HEX (e.g. `A5 01 02 01 08 07 00 A0`).
+  static String formatBytesAsHex(List<int> bytes) {
+    return bytes
+        .map((b) => (b & 0xFF).toRadixString(16).padLeft(2, '0').toUpperCase())
+        .join(' ');
+  }
+
+  /// Parses a HEX string (e.g. `A5 01 01 01 00 00 00 A5` or `0x01,0x02`) into raw bytes.
+  static Uint8List parseHexStringToBytes(String input) {
+    final cleaned = input
+        .replaceAll(RegExp(r'0x', caseSensitive: false), '')
+        .replaceAll(RegExp(r'[^0-9a-fA-F]'), '');
+    if (cleaned.isEmpty || cleaned.length.isOdd) {
+      throw const FormatException(
+        'HEX payload must contain an even number of hex characters.',
+      );
+    }
+    final out = Uint8List(cleaned.length ~/ 2);
+    for (var i = 0; i < out.length; i++) {
+      out[i] = int.parse(cleaned.substring(i * 2, i * 2 + 2), radix: 16);
+    }
+    return out;
+  }
+
+  /// Builds a zero-configuration UDP Broadcast (Port 41234) MANET node discovery payload.
   static Map<String, dynamic> buildUdpBeaconPayload({
     required String ip,
     required int port,
@@ -107,7 +215,7 @@ class LanSyncAndBleCodecEngine {
     };
   }
 
-  /// UDP Broadcast discovery packet encoded to UTF-8 bytes.
+  /// Encodes a UDP Broadcast discovery packet into UTF-8 bytes.
   static Uint8List encodeUdpBeaconBytes({
     required String ip,
     required int port,
@@ -123,20 +231,21 @@ class LanSyncAndBleCodecEngine {
     return Uint8List.fromList(utf8.encode(jsonEncode(payload)));
   }
 
-  /// Validates and decodes incoming UDP datagram bytes for simmer_beacon or mob_beacon.
+  /// Validates and decodes incoming UDP datagram bytes for `simmer_beacon` or `mob_beacon`.
   static Map<String, dynamic>? tryDecodeUdpBeaconBytes(List<int> bytes) {
     try {
       final raw = utf8.decode(bytes, allowMalformed: true).trim();
       final decoded = jsonDecode(raw);
       if (decoded is Map<String, dynamic> &&
-          (decoded['type'] == 'simmer_beacon' || decoded['type'] == 'mob_beacon')) {
+          (decoded['type'] == 'simmer_beacon' ||
+              decoded['type'] == 'mob_beacon')) {
         return decoded;
       }
     } catch (_) {}
     return null;
   }
 
-  /// Cihazın yerel Wi-Fi IPv4 adresini tespit eder (örn. `192.168.1.x`).
+  /// Resolves the device's local private Wi-Fi IPv4 address (e.g. `192.168.1.x`).
   static Future<String> resolveLocalIpv4() async {
     try {
       final interfaces = await NetworkInterface.list(
@@ -157,12 +266,12 @@ class LanSyncAndBleCodecEngine {
         return interfaces.first.addresses.first.address;
       }
     } catch (_) {
-      // Sandbox veya izin kısıtlı test ortamı için güvenli fallback
+      // Safe fallback for sandboxed or permission-restricted test environments.
     }
     return '192.168.1.42';
   }
 
-  /// Hedef eş (peer) telefonun IP ve port bilgisini HTTP fallback için kaydeder.
+  /// Stores a target peer phone IP and port for HTTP `/sync` fallback delivery.
   void configurePeerEndpoint(String hostIp, [int port = 8765]) {
     _configuredPeerIp = hostIp.trim();
     _configuredPeerPort = port;
@@ -170,7 +279,8 @@ class LanSyncAndBleCodecEngine {
 
   void _removeSocket(WebSocket socket, [String? endpointKey]) {
     final removed = _connectedSockets.remove(socket);
-    if (endpointKey != null && _outboundSocketsByEndpoint[endpointKey] == socket) {
+    if (endpointKey != null &&
+        _outboundSocketsByEndpoint[endpointKey] == socket) {
       _outboundSocketsByEndpoint.remove(endpointKey);
     } else {
       _outboundSocketsByEndpoint.removeWhere((_, s) => s == socket);
@@ -195,7 +305,7 @@ class LanSyncAndBleCodecEngine {
             return;
           }
           onPacketReceived?.call(decoded);
-          // Diğer bağlı telefonlara da ilet (relay)
+          // Relay frame to any additional connected peer phones.
           for (final peer in _connectedSockets.toList()) {
             if (peer != socket) {
               try {
@@ -212,8 +322,8 @@ class LanSyncAndBleCodecEngine {
     );
   }
 
-  /// İki telefon arasında çift yönlü (full-duplex) gerçek zamanlı `/ws` WebSocket
-  /// istemci bağlantısı kurar. Aynı hedefe açık bir bağlantı varsa yeniden kullanır.
+  /// Opens a full-duplex `/ws` WebSocket client connection to a peer phone,
+  /// reusing an already-open socket to the same endpoint if present.
   Future<bool> connectToPeerWebSocket(String hostIp, [int port = 8765]) async {
     final normalizedHost = hostIp.trim();
     final endpointKey = '$normalizedHost:$port';
@@ -238,28 +348,36 @@ class LanSyncAndBleCodecEngine {
     }
   }
 
-  /// Android, iOS veya ESP32 düğümlerinin bağlanabileceği gerçek yerel HTTP + WebSocket sunucusunu başlatır.
+  /// Starts the local HTTP + WebSocket server accepting Android, iOS, and ESP32 peers.
   Future<int> startServer({int preferredPort = 8765}) async {
     if (_httpServer != null) return _httpServer!.port;
 
     try {
-      _httpServer = await HttpServer.bind(InternetAddress.anyIPv4, preferredPort, shared: true);
+      _httpServer = await HttpServer.bind(
+        InternetAddress.anyIPv4,
+        preferredPort,
+        shared: true,
+      );
     } catch (_) {
-      // Tercih edilen port doluysa işletim sisteminden uygun bir port al
-      _httpServer = await HttpServer.bind(InternetAddress.anyIPv4, 0, shared: true);
+      // Fall back to an OS-assigned ephemeral port if preferredPort is occupied.
+      _httpServer = await HttpServer.bind(
+        InternetAddress.anyIPv4,
+        0,
+        shared: true,
+      );
     }
 
     _httpServer!.listen(_handleHttpRequest, onError: (_) {});
     return _httpServer!.port;
   }
 
-  /// UDP Broadcast (`RawDatagramSocket` Port 41234) tabanlı sıfır-konfigürasyonlu
-  /// MANET eş cihaz keşfini (periyodik yayın + dinleyici) başlatır.
+  /// Starts zero-configuration UDP Broadcast (`RawDatagramSocket` Port 41234)
+  /// MANET peer discovery (periodic beacon transmitter + listener).
   Future<bool> startUdpDiscovery({
     required String localIp,
     required int lanPort,
     String roomCode = 'MOB-2026',
-    String deviceName = 'Mob Kitchen Node',
+    String deviceName = 'SimmerLink Node',
     int udpPort = defaultUdpDiscoveryPort,
   }) async {
     stopUdpDiscovery();
@@ -299,8 +417,11 @@ class LanSyncAndBleCodecEngine {
         _udpSocket!.broadcastEnabled = true;
       } catch (_) {}
 
-      final broadcastTargetPort =
-          udpPort > 0 ? udpPort : (_udpSocket!.port > 0 ? _udpSocket!.port : defaultUdpDiscoveryPort);
+      final broadcastTargetPort = udpPort > 0
+          ? udpPort
+          : (_udpSocket!.port > 0
+              ? _udpSocket!.port
+              : defaultUdpDiscoveryPort);
 
       _udpSocket!.listen(
         (RawSocketEvent event) {
@@ -348,8 +469,8 @@ class LanSyncAndBleCodecEngine {
     }
   }
 
-  /// Verilen IPv4 adresinden `/24` yönlendirilmiş alt ağ yayın (directed broadcast)
-  /// adresini hesaplar (örn. `192.168.1.42` -> `192.168.1.255`).
+  /// Computes the directed `/24` subnet broadcast address for an IPv4 host
+  /// (e.g. `192.168.1.42` -> `192.168.1.255`).
   static String? computeSubnetBroadcastAddress(String ipv4) {
     final parts = ipv4.trim().split('.');
     if (parts.length != 4) return null;
@@ -363,20 +484,21 @@ class LanSyncAndBleCodecEngine {
     return '${octets[0]}.${octets[1]}.${octets[2]}.255';
   }
 
-  /// Yerel ağa (`255.255.255.255:41234` + `/24` yönlendirilmiş alt ağ yayın adresine
-  /// veya belirtilen hedefe) tekil UDP MANET keşif datagramı yayınlar.
+  /// Transmits a single UDP MANET discovery datagram to `255.255.255.255:41234`
+  /// plus the `/24` directed subnet broadcast address (or an explicit target).
   int sendUdpBeacon({
     required String localIp,
     required int lanPort,
     String roomCode = 'MOB-2026',
-    String deviceName = 'Mob Kitchen Node',
+    String deviceName = 'SimmerLink Node',
     String targetAddress = '255.255.255.255',
     int? targetPort,
   }) {
     final socket = _udpSocket;
     if (socket == null) return 0;
-    final effectivePort =
-        (targetPort != null && targetPort > 0) ? targetPort : defaultUdpDiscoveryPort;
+    final effectivePort = (targetPort != null && targetPort > 0)
+        ? targetPort
+        : defaultUdpDiscoveryPort;
     final bytes = encodeUdpBeaconBytes(
       ip: localIp,
       port: lanPort,
@@ -419,19 +541,21 @@ class LanSyncAndBleCodecEngine {
 
   Future<void> _handleHttpRequest(HttpRequest request) async {
     request.response.headers.set('Access-Control-Allow-Origin', '*');
-    request.response.headers.set('Content-Type', 'application/json; charset=utf-8');
+    request.response.headers
+        .set('Content-Type', 'application/json; charset=utf-8');
 
     final path = request.uri.path;
 
-    // 1. WebSocket P2P yükseltmesi (/ws)
+    // 1. Full-duplex WebSocket upgrade (/ws)
     if (path == '/ws' && WebSocketTransformer.isUpgradeRequest(request)) {
       final socket = await WebSocketTransformer.upgrade(request);
       _registerWebSocket(socket);
       return;
     }
 
-    // 2. ESP32 / Uzak Cihaz HTTP POST (/telemetry veya /sync)
-    if (request.method == 'POST' && (path == '/telemetry' || path == '/sync')) {
+    // 2. ESP32 / Remote Companion HTTP POST (/telemetry, /command, or /sync)
+    if (request.method == 'POST' &&
+        (path == '/telemetry' || path == '/sync' || path == '/command')) {
       try {
         final body = await utf8.decoder.bind(request).join();
         final decoded = jsonDecode(body) as Map<String, dynamic>;
@@ -453,12 +577,12 @@ class LanSyncAndBleCodecEngine {
       return;
     }
 
-    // 3. Durum Sorgusu (GET /status)
+    // 3. Health & capability probe (GET /status)
     request.response
       ..statusCode = HttpStatus.ok
       ..write(
         jsonEncode({
-          'service': 'Mob Kitchen Smart Hub (Android & iOS)',
+          'service': 'SimmerLink Smart Hub (Android & iOS)',
           'status': 'online',
           'connected_peers': _connectedSockets.length,
           'udp_discovery_port': _udpSocket?.port ?? defaultUdpDiscoveryPort,
@@ -479,14 +603,16 @@ class LanSyncAndBleCodecEngine {
     }
   }
 
-  /// Bağlı tüm WebSocket istemcilerine (hem gelen sunucu soketlerine hem giden istemci soketine)
-  /// JSON paketi yayınlar; aktif WebSocket yoksa ve eş IP tanımlıysa HTTP `/sync` fallback kullanır.
+  /// Broadcasts a JSON packet to all connected WebSocket peers, automatically falling back
+  /// to HTTP `/sync` delivery when no WebSocket is active and a peer endpoint is configured.
   void broadcastJson(Map<String, dynamic> payload) {
     final outgoing = Map<String, dynamic>.from(payload);
     _ensurePacketId(outgoing);
     _markPacketSeen(outgoing);
     _broadcastToWebSocketsOnly(outgoing);
-    if (_connectedSockets.isEmpty && _configuredPeerIp != null && _configuredPeerIp!.isNotEmpty) {
+    if (_connectedSockets.isEmpty &&
+        _configuredPeerIp != null &&
+        _configuredPeerIp!.isNotEmpty) {
       unawaited(
         sendPacketToPeerHttp(
           hostIp: _configuredPeerIp!,
@@ -497,7 +623,7 @@ class LanSyncAndBleCodecEngine {
     }
   }
 
-  /// Başka bir telefonun veya ESP32 düğümünün HTTP `/sync` uç noktasına paket gönderir.
+  /// Sends a JSON packet via HTTP POST to a peer phone or ESP32 `/sync` endpoint.
   Future<bool> sendPacketToPeerHttp({
     required String hostIp,
     required int port,

@@ -77,6 +77,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final tabParam = state.uri.queryParameters['tab'];
           final initialTab = switch (tabParam) {
+            'appliances' => WirelessHubTab.appliances,
             'telemetry' => WirelessHubTab.telemetry,
             'coop' => WirelessHubTab.coop,
             _ => WirelessHubTab.radar,

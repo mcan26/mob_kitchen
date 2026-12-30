@@ -29,8 +29,10 @@ class AppDatabase extends _$AppDatabase {
   MigrationStrategy get migration => MigrationStrategy(
         onCreate: (m) => m.createAll(),
         beforeOpen: (details) async {
-          // ON DELETE CASCADE için gerekli.
+          // ON DELETE CASCADE + WAL mode for fast non-blocking mobile SQLite I/O.
           await customStatement('PRAGMA foreign_keys = ON');
+          await customStatement('PRAGMA journal_mode = WAL');
+          await customStatement('PRAGMA synchronous = NORMAL');
         },
       );
 }

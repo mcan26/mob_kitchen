@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SimmerLink — UJI EI-1057 English Oral Presentation Deck</title>
+  <title>SimmerLink — UJI EI-1057 English Oral Presentation Deck (14 Slides · 17 Min)</title>
   <style>
     :root {
-      --bg: #0c0d12;
-      --surface: #151722;
-      --card: #1d2030;
-      --border: #2c3148;
+      --bg: #0b0d13;
+      --surface: #141722;
+      --card: #1b2030;
+      --border: #2b324a;
       --primary: #ff6b4a;
       --accent: #38bdf8;
       --green: #22c55e;
       --amber: #f59e0b;
       --purple: #a855f7;
+      --red: #ef4444;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -36,12 +37,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Bar (Screen Only) */
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 28px;
+      padding: 10px 24px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       z-index: 10;
@@ -50,41 +50,43 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-weight: 800;
-      font-size: 15px;
-      letter-spacing: 0.3px;
+      font-size: 14.5px;
+      letter-spacing: 0.2px;
     }
 
     .badge {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 3.5px 10px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+      white-space: nowrap;
     }
 
-    .badge-primary { background: rgba(255, 107, 74, 0.16); color: var(--primary); border: 1px solid rgba(255, 107, 74, 0.4); }
-    .badge-accent  { background: rgba(56, 189, 248, 0.16); color: var(--accent);  border: 1px solid rgba(56, 189, 248, 0.4); }
-    .badge-green   { background: rgba(34, 197, 94, 0.16);  color: var(--green);   border: 1px solid rgba(34, 197, 94, 0.4); }
-    .badge-purple  { background: rgba(168, 85, 247, 0.16); color: var(--purple);  border: 1px solid rgba(168, 85, 247, 0.4); }
-    .badge-amber   { background: rgba(245, 158, 11, 0.16); color: var(--amber);   border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-primary { background: rgba(255, 107, 74, 0.16); color: var(--primary); border: 1px solid rgba(255, 107, 74, 0.45); }
+    .badge-accent  { background: rgba(56, 189, 248, 0.16); color: var(--accent);  border: 1px solid rgba(56, 189, 248, 0.45); }
+    .badge-green   { background: rgba(34, 197, 94, 0.16);  color: var(--green);   border: 1px solid rgba(34, 197, 94, 0.45); }
+    .badge-purple  { background: rgba(168, 85, 247, 0.16); color: var(--purple);  border: 1px solid rgba(168, 85, 247, 0.45); }
+    .badge-amber   { background: rgba(245, 158, 11, 0.16); color: var(--amber);   border: 1px solid rgba(245, 158, 11, 0.45); }
+    .badge-red     { background: rgba(239, 68, 68, 0.16);  color: var(--red);     border: 1px solid rgba(239, 68, 68, 0.45); }
 
     .controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     button {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 7px 14px;
+      padding: 6px 12px;
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -107,333 +109,10 @@
       padding: 6px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--green);
       cursor: pointer;
-    }
-
-    /* Slide Viewport */
-    main {
-      flex: 1;
-      position: relative;
-      overflow-y: auto;
-      padding: 28px 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .slide {
-      display: none;
-      width: 100%;
-      max-width: 1180px;
-      animation: fadeIn 0.25s ease;
-    }
-
-    .slide.active {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .slide-print-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 18px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(44, 49, 72, 0.7);
-      font-size: 11.5px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .slide-kicker {
-      font-size: 12.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.1px;
-      color: var(--accent);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    h1 {
-      font-size: 38px;
-      font-weight: 900;
-      line-height: 1.15;
-      margin-bottom: 12px;
-    }
-
-    h2 {
-      font-size: 30px;
-      font-weight: 900;
-      line-height: 1.18;
-      margin-bottom: 12px;
-    }
-
-    .subtitle {
-      font-size: 17.5px;
-      color: var(--muted);
-      line-height: 1.45;
-      margin-bottom: 20px;
-      max-width: 980px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .card h3 {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .card p, .card li {
-      font-size: 13.8px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .card ul {
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .card strong {
-      color: var(--text);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: var(--surface);
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    th, td {
-      padding: 11px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      font-size: 13.5px;
-    }
-
-    th {
-      background: var(--card);
-      color: var(--accent);
-      font-weight: 800;
-      text-transform: uppercase;
-      font-size: 11.5px;
-      letter-spacing: 0.6px;
-    }
-
-    code {
-      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
-      background: #10121b;
-      color: #7dd3fc;
-      padding: 2px 5px;
-      border-radius: 5px;
-      font-size: 12.2px;
-    }
-
-    .byte-box {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-
-    .byte-cell {
-      background: #10121b;
-      border: 1px solid var(--accent);
-      border-radius: 10px;
-      padding: 8px 12px;
-      text-align: center;
-      min-width: 86px;
-    }
-
-    .byte-cell .hex {
-      font-family: monospace;
-      font-size: 17px;
-      font-weight: 900;
-      color: var(--accent);
-    }
-
-    .byte-cell .label {
-      font-size: 10.5px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .interactive-box {
-      background: #10131d;
-      border: 1px dashed var(--accent);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
-    }
-
-    /* Phone Mockup Cards for Slide 7 (No-Phone Classroom Visual Walkthrough) */
-    .phone-mockup {
-      background: #11131c;
-      border: 2px solid #2e344e;
-      border-radius: 20px;
-      padding: 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    .phone-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--text);
-      padding-bottom: 5px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .phone-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      background: var(--surface);
-      padding: 3px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 9.5px;
-      font-weight: 800;
-      text-align: center;
-    }
-
-    .phone-tab {
-      padding: 4px 2px;
-      border-radius: 6px;
-      color: var(--muted);
-    }
-
-    .phone-tab.active {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .mini-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 9px;
-      font-size: 10.5px;
-      line-height: 1.35;
-    }
-
-    .mini-card-title {
-      font-weight: 800;
-      color: var(--text);
-      font-size: 11px;
-      margin-bottom: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .mini-chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 4px;
-    }
-
-    .mini-chip {
-      background: #0c0d12;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 1.5px 5px;
-      font-size: 9.2px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    /* Speaker Notes Drawer */
-    .speaker-drawer {
-      background: #10131e;
-      border-top: 2px solid var(--primary);
-      padding: 14px 36px;
-      max-height: 195px;
-      overflow-y: auto;
-      transition: all 0.2s ease;
-    }
-
-    .speaker-drawer.hidden {
-      display: none;
-    }
-
-    .speaker-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--primary);
-      letter-spacing: 0.8px;
-    }
-
-    .speaker-text {
-      font-size: 14.5px;
-      line-height: 1.55;
-      color: #e2e8f0;
-    }
-
-    .cue {
-      color: var(--amber);
-      font-weight: 800;
-      font-size: 12px;
-      background: rgba(245, 158, 11, 0.14);
-      padding: 2px 7px;
-      border-radius: 4px;
-      margin-right: 6px;
     }
 
     .progress-bar {
@@ -445,8 +124,337 @@
     .progress-fill {
       height: 100%;
       background: linear-gradient(90deg, var(--primary), var(--accent));
-      width: 12.5%;
+      width: 7.14%;
       transition: width 0.2s ease;
+    }
+
+    main {
+      flex: 1;
+      position: relative;
+      overflow-y: auto;
+      padding: 22px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1180px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    h1 {
+      font-size: 35px;
+      font-weight: 900;
+      line-height: 1.14;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 27px;
+      font-weight: 900;
+      line-height: 1.18;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.42;
+      margin-bottom: 14px;
+      max-width: 1060px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text);
+    }
+
+    .card p, .card li {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .card ul {
+      padding-left: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 5.5px;
+    }
+
+    .card strong { color: var(--text); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    th, td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.6px;
+      line-height: 1.38;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    th {
+      background: var(--card);
+      color: var(--accent);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+      background: #0f121b;
+      color: #7dd3fc;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      font-size: 11.6px;
+    }
+
+    .byte-box {
+      display: flex;
+      gap: 7px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .byte-cell {
+      background: #0f121b;
+      border: 1px solid var(--accent);
+      border-radius: 9px;
+      padding: 6px 10px;
+      text-align: center;
+      min-width: 76px;
+      flex: 1;
+    }
+
+    .byte-cell .hex {
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .byte-cell .label {
+      font-size: 9.8px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 700;
+    }
+
+    .interactive-box {
+      background: #10131d;
+      border: 1px dashed var(--accent);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+
+    .diagram-box {
+      background: #10131d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 4-Phone Mockup Styling (Slide 13) */
+    .phone-mockup {
+      background: #10131c;
+      border: 1.5px solid #2e3550;
+      border-radius: 16px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .phone-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text);
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .phone-tabs-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+      background: var(--surface);
+      padding: 2.5px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      font-size: 8.3px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .phone-tab {
+      padding: 3px 2px;
+      border-radius: 5px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .phone-tab.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 9.6px;
+      line-height: 1.32;
+    }
+
+    .mini-card-title {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 10px;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .mini-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3.5px;
+      margin-top: 3.5px;
+    }
+
+    .mini-chip {
+      background: #0b0d13;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 4.5px;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .slide-print-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(43, 50, 74, 0.75);
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Speaker Notes Drawer */
+    .speaker-drawer {
+      background: #0f121d;
+      border-top: 2px solid var(--primary);
+      padding: 12px 32px;
+      max-height: 185px;
+      overflow-y: auto;
+    }
+
+    .speaker-drawer.hidden { display: none; }
+
+    .speaker-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.7px;
+    }
+
+    .speaker-text {
+      font-size: 13.8px;
+      line-height: 1.52;
+      color: #e2e8f0;
+    }
+
+    .cue {
+      color: var(--amber);
+      font-weight: 800;
+      font-size: 11px;
+      background: rgba(245, 158, 11, 0.14);
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      margin-right: 5px;
+    }
+
+    .metric-big {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 4px;
     }
 
     /* 16:9 WIDESCREEN PDF EXPORT RULES */
@@ -488,7 +496,7 @@
         width: 1280px !important;
         height: 720px !important;
         max-width: 1280px !important;
-        padding: 36px 52px 26px 52px !important;
+        padding: 30px 46px 22px 46px !important;
         background-color: var(--bg) !important;
         page-break-after: always !important;
         break-after: page !important;
@@ -510,17 +518,17 @@
   <header>
     <div class="brand">
       <span class="badge badge-primary">UJI · EI-1057</span>
-      <span>SimmerLink — Smart Wireless &amp; IoT Culinary Ecosystem</span>
-      <span class="badge badge-green">PDF + Mac Simulator Ready</span>
+      <span>SimmerLink — Offline-First Smart Kitchen &amp; Multi-Protocol Wireless Ecosystem</span>
+      <span class="badge badge-green">14 Slides · 17-Min Defense</span>
     </div>
     <div class="controls">
-      <div class="timer-box" id="timerDisplay" onclick="toggleTimer()" title="Click to Start/Pause Presentation Timer">
-        ⏱ 00:00 / 10:00
+      <div class="timer-box" id="timerDisplay" onclick="toggleTimer()" title="Click to Start/Pause 17-Minute Timer">
+        ⏱ 00:00 / 17:00
       </div>
       <button onclick="window.print()" title="Export 16:9 PDF">🖨 Export PDF</button>
       <button onclick="toggleNotes()" id="notesBtn" class="active">🎙 Speaker Script (S)</button>
       <button onclick="prevSlide()">◀ Prev</button>
-      <span id="slideCounter" style="font-size:13px;font-weight:800;min-width:60px;text-align:center;">1 / 8</span>
+      <span id="slideCounter" style="font-size:12.5px;font-weight:800;min-width:58px;text-align:center;">1 / 14</span>
       <button onclick="nextSlide()">Next ▶</button>
     </div>
   </header>
@@ -530,504 +538,986 @@
   </div>
 
   <main>
-    <!-- SLIDE 1: TITLE & STEVE JOBS HOOK -->
-    <section class="slide active" data-notes='<span class="cue">[EYE CONTACT — DO NOT READ SCREEN]</span> Good morning everyone. In his famous Stanford commencement speech, Steve Jobs talked about <strong>"connecting the dots"</strong>—how separate experiences and technologies come together to solve a human problem. Picture this: you are in a supermarket basement with zero 5G signal trying to share a grocery list, or cooking with flour on your hands when your mobile phone locks, your background timer freezes, and your steak overcooks. Today I present <strong>SimmerLink</strong>, a cross-platform Android and iOS application that connects four core networking dots from <strong>EI-1057</strong>: <strong>Offline-First SQLite + Native OS Radio APIs</strong>, <strong>MANET UDP Discovery</strong>, <strong>Full-Duplex WebSocket P2P Sync</strong>, and <strong>BLE 5.0 GATT Smart Sensors</strong>.'>
+
+    <!-- ==================== SLIDE 1: TITLE & HOOK (0:00 - 1:15) ==================== -->
+    <section class="slide active" data-notes='<span class="cue">[0:00–1:15 · EYE CONTACT · SMILE]</span> Good morning Professor Marín and fellow classmates. In his famous Stanford commencement address, Steve Jobs spoke about <strong>connecting the dots</strong>—how separate technical ideas only unlock their true value when you connect them to solve a real human problem. Imagine standing in an underground supermarket with <strong>zero cellular coverage</strong>, trying to coordinate a grocery list with your flatmate. Later, in the kitchen with flour on your hands, your phone screen locks, your background timer freezes, and you have no way to monitor your oven or internal meat temperature without unlocking three cloud apps. Today we present <strong>SimmerLink</strong>: an offline-first Android and iOS smart kitchen application that connects five mobile networking layers from <strong>EI-1057</strong> into one unified system. Let me outline our six-part roadmap shown at the bottom of this slide.'>
       <div>
         <div class="slide-kicker">
-          <span>Universitat Jaume I (UJI) · EI-1057 Mobile Networks &amp; Devices</span>
-          <span class="badge badge-accent">100% English Oral Defense</span>
+          <span>Universitat Jaume I (UJI) · EI-1057 Mobile Networks &amp; Devices · Prof. Dr. Raúl Marín Prades</span>
+          <span class="badge badge-accent">Final Practice Oral Defense</span>
         </div>
         <h1>SimmerLink: Connecting the Dots Across the Mobile Network Stack</h1>
         <p class="subtitle">
-          An Offline-First Android &amp; iOS Culinary Companion Integrating <strong>BLE 5.0 GATT Sensors</strong>,
-          <strong>MANET UDP Discovery</strong>, <strong>Full-Duplex WebSocket P2P</strong>, and <strong>Multimodal Cloud AI</strong>.
+          An Offline-First Android &amp; iOS Smart Culinary Platform Integrating <strong>Native BLE 5.0 GATT Appliance Control</strong>,
+          <strong>ESP32 IoT Hardware</strong>, <strong>MANET UDP Discovery</strong>, <strong>Full-Duplex WebSocket Co-Op</strong>, and <strong>Multimodal Cloud AI</strong>.
         </p>
 
-        <div class="grid-4" style="margin-top: 24px;">
+        <div class="grid-4" style="margin-top: 14px;">
           <div class="card">
             <span class="badge badge-primary">Dot 1 · Offline &amp; OS</span>
-            <h3 style="margin-top:10px;">SQLite + Native Radio</h3>
-            <p>Works at <strong>0 bps</strong> in supermarket basements via <code>Drift</code> + Kotlin <code>ConnectivityManager</code>, <code>WifiManager</code> &amp; iOS <code>getifaddrs</code>.</p>
+            <h3 style="margin-top:8px;">SQLite WAL + Native Radio</h3>
+            <p>Operates at <strong>0 bps</strong> via <code>Drift</code> SQLite WAL, Wall-Clock timers, Kotlin <code>ConnectivityManager</code> &amp; iOS <code>getifaddrs</code>.</p>
           </div>
           <div class="card">
-            <span class="badge badge-accent">Dot 2 · MANET Discovery</span>
-            <h3 style="margin-top:10px;">UDP Broadcast :41234</h3>
-            <p>Zero-configuration peer discovery via <code>RawDatagramSocket</code> subnet beacons every 4 seconds.</p>
+            <span class="badge badge-purple">Dot 2 · WPAN BLE 5.0</span>
+            <h3 style="margin-top:8px;">Sensors &amp; 6 Appliances</h3>
+            <p>Native Kotlin/Swift BLE GATT Central for <code>0x181A</code> Probe, <code>0x181D</code> Scale &amp; 8-byte XOR <code>0xFFE0</code> ESP32 appliance relays.</p>
           </div>
           <div class="card">
-            <span class="badge badge-green">Dot 3 · WLAN Co-Op</span>
-            <h3 style="margin-top:10px;">Full-Duplex WS :8765</h3>
-            <p>Sub-10ms real-time shopping checkoffs &amp; Cook Mode step sync with <code>_pkt_id</code> loop prevention.</p>
+            <span class="badge badge-accent">Dot 3 · MANET + WLAN</span>
+            <h3 style="margin-top:8px;">UDP :41234 + WS :8765</h3>
+            <p>Zero-config subnet discovery every 4 s upgrading to sub-10 ms Full-Duplex WebSocket Co-Op synchronization.</p>
           </div>
           <div class="card">
-            <span class="badge badge-purple">Dot 4 · WPAN &amp; WWAN</span>
-            <h3 style="margin-top:10px;">BLE 5.0 GATT + Gemini AI</h3>
-            <p>Binary <code>0x181A</code> Thermometer &amp; <code>0x181D</code> Scale codecs + ESP32 C++ firmware &amp; Gemini 2.5 Flash vision.</p>
+            <span class="badge badge-green">Dot 4 · WWAN + Quality</span>
+            <h3 style="margin-top:8px;">Gemini Vision + AOT 60fps</h3>
+            <p>Strict-schema multimodal fridge vision, 59 MB ARM AOT Release APK, <code>0</code> lints &amp; <strong>155 / 155</strong> automated tests.</p>
           </div>
         </div>
 
-        <div class="card" style="margin-top: 18px; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(90deg, #161926, #1d2236);">
-          <div>
-            <strong style="color: var(--primary); font-size: 14px;">Presentation Roadmap (Signposting):</strong>
-            <span style="color: var(--muted); font-size: 13.5px; margin-left: 8px;">1. Offline &amp; OS Lifecycle &rarr; 2. 5-Layer Stack &rarr; 3. Native Radio API &rarr; 4. UDP vs. TCP P2P &rarr; 5. BLE Binary Framing &rarr; 6. Visual Demo &amp; Verification</span>
-          </div>
-          <span class="badge badge-green">120 / 120 Tests Passing</span>
+        <!-- Visual Roadmap SVG Flow -->
+        <div class="diagram-box" style="margin-top: 14px; padding: 12px 16px;">
+          <svg viewBox="0 0 1100 66" style="width:100%;height:62px;">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+              </marker>
+            </defs>
+            <rect x="4" y="8" width="162" height="50" rx="9" fill="#1b2030" stroke="#ff6b4a" stroke-width="1.5"/>
+            <text x="85" y="29" fill="#ff6b4a" font-size="10.5" font-weight="800" text-anchor="middle">1. MOBILE CONSTRAINTS</text>
+            <text x="85" y="46" fill="#cbd5e1" font-size="10" text-anchor="middle">Slides 2–4 · Offline &amp; ART</text>
+
+            <line x1="168" y1="33" x2="188" y2="33" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="192" y="8" width="162" height="50" rx="9" fill="#1b2030" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="273" y="29" fill="#38bdf8" font-size="10.5" font-weight="800" text-anchor="middle">2. OS RADIO BRIDGE</text>
+            <text x="273" y="46" fill="#cbd5e1" font-size="10" text-anchor="middle">Slides 5–6 · Kotlin &amp; Swift</text>
+
+            <line x1="356" y1="33" x2="376" y2="33" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="380" y="8" width="174" height="50" rx="9" fill="#1b2030" stroke="#a855f7" stroke-width="1.5"/>
+            <text x="467" y="29" fill="#a855f7" font-size="10.5" font-weight="800" text-anchor="middle">3. BLE 5.0 &amp; APPLIANCES</text>
+            <text x="467" y="46" fill="#cbd5e1" font-size="10" text-anchor="middle">Slides 7–10 · GATT &amp; ESP32</text>
+
+            <line x1="556" y1="33" x2="576" y2="33" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="580" y="8" width="162" height="50" rx="9" fill="#1b2030" stroke="#22c55e" stroke-width="1.5"/>
+            <text x="661" y="29" fill="#22c55e" font-size="10.5" font-weight="800" text-anchor="middle">4. MANET &amp; WEBSOCKET</text>
+            <text x="661" y="46" fill="#cbd5e1" font-size="10" text-anchor="middle">Slide 11 · UDP &amp; TCP P2P</text>
+
+            <line x1="744" y1="33" x2="764" y2="33" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="768" y="8" width="154" height="50" rx="9" fill="#1b2030" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="845" y="29" fill="#f59e0b" font-size="10.5" font-weight="800" text-anchor="middle">5. CLOUD AI &amp; 60 FPS</text>
+            <text x="845" y="46" fill="#cbd5e1" font-size="10" text-anchor="middle">Slide 12 · Optimization</text>
+
+            <line x1="924" y1="33" x2="944" y2="33" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="948" y="8" width="148" height="50" rx="9" fill="#1b2030" stroke="#22c55e" stroke-width="1.5"/>
+            <text x="1022" y="29" fill="#22c55e" font-size="10.5" font-weight="800" text-anchor="middle">6. DEMO &amp; TESTING</text>
+            <text x="1022" y="46" fill="#cbd5e1" font-size="10" text-anchor="middle">Slides 13–14 · 155 Tests</text>
+          </svg>
         </div>
       </div>
 
       <div class="slide-print-footer">
-        <span>UJI · EI-1057 Mobile Networks &amp; Devices — SimmerLink Oral Defense</span>
-        <span>Slide 1 / 8</span>
+        <span>UJI · EI-1057 Mobile Networks &amp; Devices — SimmerLink Final Oral Presentation</span>
+        <span>Slide 1 / 14</span>
       </div>
     </section>
 
-    <!-- SLIDE 2: REAL-WORLD PROBLEM & OFFLINE-FIRST CORE -->
-    <section class="slide" data-notes='<span class="cue">[SIGNPOSTING: MOVING TO PROBLEM STATEMENT]</span> Let us begin with the fundamental reality of mobile devices from Theory 1 and Lab 1: connectivity is unreliable, and mobile operating systems aggressively suspend background execution. First, supermarket basements often have zero cellular reception. SimmerLink uses <strong>Drift over SQLite</strong> so every recipe, aisle-sorted ingredient, and portion calculation runs offline at zero bits per second. Second, when an Android or iOS screen locks during cooking, naive periodic timers freeze. We engineered <strong>Wall-Clock Lifecycle Timers</strong> that persist the absolute <code>targetEndTime</code> and listen to <code>AppLifecycleState.resumed</code>, recalculating exact remaining seconds immediately upon wake.'>
+    <!-- ==================== SLIDE 2: PROBLEM & CONSTRAINTS (1:15 - 2:30) ==================== -->
+    <section class="slide" data-notes='<span class="cue">[1:15–2:30 · SIGNPOSTING: PROBLEM ANALYSIS]</span> To begin with, let us ask why existing commercial recipe and smart-kitchen apps fail in real apartments. As we studied in Chapters 1 and 3 of EI-1057, mobile devices operate under harsh radio, battery, and OS lifecycle constraints. First, cloud-dependent grocery apps stall completely in underground supermarkets where 5G throughput drops to zero bits per second. Second, mobile operating systems aggressively throttle background CPU timers when a phone locks on a kitchen counter. Third, smart kitchen hardware is fragmented into isolated vendor clouds that add hundreds of milliseconds of round-trip latency even when the user is standing one meter away from the oven.'>
       <div>
         <div class="slide-kicker">
-          <span>1 · Mobile Context &amp; OS Lifecycle Resilience (EI-1057 Theory 1–2 &amp; Lab 1)</span>
-          <span class="badge badge-primary">Offline-First Core</span>
+          <span>1 · Problem Statement &amp; Real-World Mobile Constraints (EI-1057 Chapters 1–3)</span>
+          <span class="badge badge-primary">Why Cloud-Only Fails</span>
         </div>
-        <h2>Why Cloud-Only Kitchen Apps Fail on Mobile Devices</h2>
-        <p class="subtitle">Three physical kitchen &amp; supermarket constraints solved through clean mobile systems engineering:</p>
+        <h2>Four Physical &amp; Networking Challenges in a Real Kitchen</h2>
+        <p class="subtitle">Designing for intermittent radios, aggressive OS process suspension, and sub-second hardware control:</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>📡 1. Underground Dead Zones (0 bps Radio)</h3>
+            <ul>
+              <li><strong>Constraint:</strong> Reinforced concrete supermarkets frequently drop LTE/5G and public Wi-Fi connections.</li>
+              <li><strong>Failure Mode:</strong> REST-only apps display infinite spinners when opening a shopping list or scaling portions.</li>
+              <li><strong>SimmerLink Requirement:</strong> 100% deterministic local reads/writes with <strong>zero network dependency</strong>.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>⏱ 2. Mobile OS Doze &amp; Screen-Lock Suspension</h3>
+            <ul>
+              <li><strong>Constraint:</strong> Android and iOS suspend user-space <code>Timer.periodic</code> callbacks seconds after screen lock to save battery.</li>
+              <li><strong>Failure Mode:</strong> A 12-minute pasta or steak timer drifts by several minutes, ruining the dish.</li>
+              <li><strong>SimmerLink Requirement:</strong> Lifecycle-resilient <strong>Wall-Clock Timestamps</strong> + active Cook Mode <code>Wakelock</code>.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🔌 3. Cloud-Locked Smart Appliance Latency</h3>
+            <ul>
+              <li><strong>Constraint:</strong> Commercial appliances route commands through remote vendor clouds even when phone and oven are 1 m apart.</li>
+              <li><strong>Failure Mode:</strong> Router outages disable local appliances; cloud round-trips add 300–900 ms latency.</li>
+              <li><strong>SimmerLink Requirement:</strong> Direct <strong>BLE 5.0 GATT</strong> binary control (<code>0xFFE0</code>) + local LAN WebSocket sync.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>👥 4. Multi-User Household Coordination</h3>
+            <ul>
+              <li><strong>Constraint:</strong> Two roommates shopping or cooking together on Android and iPhone need instant shared state without account sign-ups.</li>
+              <li><strong>Failure Mode:</strong> Manual IP typing is error-prone; naive TCP subnet scans drain battery.</li>
+              <li><strong>SimmerLink Requirement:</strong> Zero-configuration <strong>UDP Broadcast MANET</strong> discovery + Full-Duplex WebSockets.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-print-footer">
+        <span>UJI · EI-1057 Mobile Networks &amp; Devices — Mobile Radio &amp; OS Lifecycle Constraints</span>
+        <span>Slide 2 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: MODULAR ARCHITECTURE & ART AOT (2:30 - 3:45) ==================== -->
+    <section class="slide" data-notes='<span class="cue">[2:30–3:45 · SIGNPOSTING: SOFTWARE ARCHITECTURE &amp; CHAPTER 1 ART]</span> Let us now turn to our software architecture and how it executes on Android hardware. In Chapter 1, Professor Marín explained the Android compilation pipeline: Java and Kotlin source compiles to bytecode, converts to Dalvik Executable DEX files, and executes inside the Android Runtime, ART. In SimmerLink, our native Kotlin bridges compile via Gradle into DEX bytecode, while our modular Dart layers compile Ahead-Of-Time, AOT, directly into native 64-bit ARM machine instructions inside our 59-megabyte Release APK—eliminating JIT interpreter pauses and delivering a locked 60 frames per second.'>
+      <div>
+        <div class="slide-kicker">
+          <span>2 · Clean Modular Architecture &amp; Android ART Execution (EI-1057 Chapter 1)</span>
+          <span class="badge badge-accent">19,634 LOC · Clean Layers</span>
+        </div>
+        <h2>Decoupled 4-Layer Architecture &amp; Native ARM AOT Pipeline</h2>
+        <p class="subtitle">Zero "God Classes": every networking, domain, and UI concern is isolated into single-responsibility modules:</p>
+
+        <!-- SVG Architecture Layer Diagram -->
+        <div class="diagram-box" style="margin-bottom: 14px; padding: 12px;">
+          <svg viewBox="0 0 1120 175" style="width:100%;height:165px;">
+            <!-- Layer 1: Presentation -->
+            <rect x="10" y="10" width="250" height="155" rx="11" fill="#171b29" stroke="#ff6b4a" stroke-width="1.5"/>
+            <text x="135" y="32" fill="#ff6b4a" font-size="12" font-weight="900" text-anchor="middle">PRESENTATION LAYER (60 FPS UI)</text>
+            <text x="135" y="55" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">SmartKitchenHubScreen (226 LOC)</text>
+            <text x="135" y="75" fill="#94a3b8" font-size="10" text-anchor="middle">• DeviceRadarTab &amp; RealBleScanner</text>
+            <text x="135" y="93" fill="#94a3b8" font-size="10" text-anchor="middle">• SmartAppliancesControlTab (Lazy)</text>
+            <text x="135" y="111" fill="#94a3b8" font-size="10" text-anchor="middle">• LiveTelemetryTab (CustomPainter)</text>
+            <text x="135" y="129" fill="#94a3b8" font-size="10" text-anchor="middle">• WifiCoOpTab &amp; CookModeScreen</text>
+            <text x="135" y="149" fill="#22c55e" font-size="9.5" font-weight="800" text-anchor="middle">RepaintBoundary + InkRipple GPU</text>
+
+            <line x1="262" y1="88" x2="292" y2="88" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <!-- Layer 2: State & Mixins -->
+            <rect x="296" y="10" width="255" height="155" rx="11" fill="#171b29" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="423" y="32" fill="#38bdf8" font-size="12" font-weight="900" text-anchor="middle">RIVERPOD STATE &amp; MIXINS</text>
+            <text x="423" y="55" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">SmartKitchenHubNotifier (294 LOC)</text>
+            <text x="423" y="75" fill="#94a3b8" font-size="10" text-anchor="middle">• _WirelessBleAppliancesMixin</text>
+            <text x="423" y="93" fill="#94a3b8" font-size="10" text-anchor="middle">• _WirelessLanCoOpMixin</text>
+            <text x="423" y="111" fill="#94a3b8" font-size="10" text-anchor="middle">• CookTimersNotifier (Wall-Clock)</text>
+            <text x="423" y="129" fill="#94a3b8" font-size="10" text-anchor="middle">• Memoized Recipe &amp; Allergen Providers</text>
+            <text x="423" y="149" fill="#38bdf8" font-size="9.5" font-weight="800" text-anchor="middle">Immutable Equatable State + Dirty Check</text>
+
+            <line x1="553" y1="88" x2="583" y2="88" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <!-- Layer 3: Domain & Codecs -->
+            <rect x="587" y="10" width="255" height="155" rx="11" fill="#171b29" stroke="#a855f7" stroke-width="1.5"/>
+            <text x="714" y="32" fill="#a855f7" font-size="12" font-weight="900" text-anchor="middle">DOMAIN &amp; NETWORK ENGINE</text>
+            <text x="714" y="55" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">Pure Dart Business &amp; Socket Logic</text>
+            <text x="714" y="75" fill="#94a3b8" font-size="10" text-anchor="middle">• LanSyncAndBleCodecEngine (665 LOC)</text>
+            <text x="714" y="93" fill="#94a3b8" font-size="10" text-anchor="middle">• KitchenPhysicsSimulator (Newton Law)</text>
+            <text x="714" y="111" fill="#94a3b8" font-size="10" text-anchor="middle">• SmartShoppingAggregator &amp; Scaler</text>
+            <text x="714" y="129" fill="#94a3b8" font-size="10" text-anchor="middle">• 4 Focused Wireless Entity Files</text>
+            <text x="714" y="149" fill="#a855f7" font-size="9.5" font-weight="800" text-anchor="middle">100% Unit-Testable Without OS Mocks</text>
+
+            <line x1="844" y1="88" x2="874" y2="88" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <!-- Layer 4: Native OS & Hardware -->
+            <rect x="878" y="10" width="232" height="155" rx="11" fill="#171b29" stroke="#22c55e" stroke-width="1.5"/>
+            <text x="994" y="32" fill="#22c55e" font-size="12" font-weight="900" text-anchor="middle">NATIVE OS &amp; HARDWARE</text>
+            <text x="994" y="55" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">Platform Bridges &amp; Storage</text>
+            <text x="994" y="75" fill="#94a3b8" font-size="10" text-anchor="middle">• MainActivity.kt (Radio + Multicast)</text>
+            <text x="994" y="93" fill="#94a3b8" font-size="10" text-anchor="middle">• NativeBleManager.kt (553 LOC)</text>
+            <text x="994" y="111" fill="#94a3b8" font-size="10" text-anchor="middle">• AppDelegate.swift (CoreBluetooth)</text>
+            <text x="994" y="129" fill="#94a3b8" font-size="10" text-anchor="middle">• SQLite WAL + ESP32 C++ Firmware</text>
+            <text x="994" y="149" fill="#f59e0b" font-size="9.5" font-weight="800" text-anchor="middle">DEX (ART) + ARM64 AOT libapp.so</text>
+          </svg>
+        </div>
 
         <div class="grid-3">
           <div class="card">
-            <h3>1. Supermarket Dead Zones (0 bps)</h3>
-            <ul>
-              <li><strong>Problem:</strong> Basement supermarkets lose LTE/5G signal right when users need their grocery list.</li>
-              <li><strong>Solution:</strong> Reactive relational <strong>SQLite (<code>Drift</code>)</strong> in <code>app_database.dart</code> (<code>Recipes</code>, <code>Ingredients</code>, <code>ShoppingListItems</code>).</li>
-              <li><strong>Impact:</strong> Deterministic ingredient aggregation (<code>SmartShoppingAggregator</code>) with zero network latency.</li>
-            </ul>
+            <h3>📦 Chapter 1 ART &amp; AOT Compilation</h3>
+            <p>Kotlin compiles to <code>classes.dex</code> for <strong>Android ART</strong>; Dart compiles via <code>gen_snapshot</code> to native <strong>ARM64 AOT</strong> machine code (<code>app-release.apk</code>, 59 MB), running <strong>5–10&times; faster</strong> than JIT debug builds.</p>
           </div>
           <div class="card">
-            <h3>2. OS Background Doze &amp; Lock</h3>
-            <ul>
-              <li><strong>Problem:</strong> Android/iOS throttles <code>Timer.periodic</code> when the phone screen locks or backgrounds.</li>
-              <li><strong>Solution:</strong> Wall-clock <code>targetEndTime</code> timestamp + <code>WidgetsBindingObserver</code> (<code>AppLifecycleState.resumed</code>).</li>
-              <li><strong>Impact:</strong> Zero timer drift upon unlock + hands-free display wake via <code>WakelockPlus</code>.</li>
-            </ul>
+            <h3>🧩 Modular Wireless Refactoring</h3>
+            <p>Split monolithic state and UI into <strong>18 focused wireless files</strong> (<code>device_radar_tab.dart</code>, <code>appliance_control_card.dart</code>, <code>kitchen_physics_simulator.dart</code>) with zero circular imports.</p>
           </div>
           <div class="card">
-            <h3>3. Multi-Device Kitchen Latency</h3>
-            <ul>
-              <li><strong>Problem:</strong> Two people shopping or cooking together need instant state sync without cloud logins.</li>
-              <li><strong>Solution:</strong> Local ad-hoc <strong>UDP :41234 discovery</strong> + <strong>WebSocket :8765</strong> P2P sync.</li>
-              <li><strong>Impact:</strong> <strong>&lt; 10 ms</strong> LAN latency across Android &amp; iOS devices.</li>
-            </ul>
+            <h3>🛡 Static &amp; Runtime Verification</h3>
+            <p>Enforced strict Dart type safety with <strong>0 <code>flutter analyze</code> warnings</strong> and <strong>155 / 155 passing tests</strong> across codecs, real loopback sockets, and widget trees.</p>
           </div>
         </div>
       </div>
 
       <div class="slide-print-footer">
-        <span>UJI · EI-1057 Mobile Networks &amp; Devices — Offline-First Architecture &amp; OS Lifecycle</span>
-        <span>Slide 2 / 8</span>
+        <span>UJI · EI-1057 Mobile Networks &amp; Devices — Clean Architecture &amp; Android ART / AOT Execution</span>
+        <span>Slide 3 / 14</span>
       </div>
     </section>
 
-    <!-- SLIDE 3: MULTI-LAYER NETWORK STACK -->
-    <section class="slide" data-notes='<span class="cue">[SIGNPOSTING: ARCHITECTURE OVERVIEW]</span> Moving on to our global network architecture, this matrix maps every wireless protocol in SimmerLink directly to the EI-1057 syllabus. Notice how we match physical range and payload size to the right protocol: Kotlin and Swift native APIs for hardware radio telemetry, BLE 5.0 GATT for 2-byte and 3-byte sensor frames under 10 meters, UDP Broadcast for connectionless subnet discovery, TCP WebSockets for reliable state sync, and TLS HTTPS for cloud multimodal AI.'>
+    <!-- ==================== SLIDE 4: OFFLINE-FIRST SQLITE WAL & WALL-CLOCK TIMERS (3:45 - 5:00) ==================== -->
+    <section class="slide" data-notes='<span class="cue">[3:45–5:00 · SIGNPOSTING: OFFLINE CORE]</span> Before adding any wireless radio, a mobile application must be rock-solid offline. On the left, you can see our relational SQLite engine built with Drift. We enabled Write-Ahead Logging—PRAGMA journal_mode equals WAL—and synchronous NORMAL mode so concurrent grocery sync writes never block 60-fps UI reads. On the right, we solved the screen-lock timer bug: instead of decrementing an integer every second, we store the absolute wall-clock targetEndTime and implement WidgetsBindingObserver. The instant the user unlocks the phone, AppLifecycleState.resumed recomputes exact remaining time with zero drift.'>
       <div>
         <div class="slide-kicker">
-          <span>2 · Complete EI-1057 Network Stack Mapping</span>
-          <span class="badge badge-accent">5 Wireless Layers</span>
+          <span>3 · Offline-First Data Persistence &amp; Lifecycle Resilience</span>
+          <span class="badge badge-green">0 bps Operation · SQLite WAL</span>
         </div>
-        <h2>Five Networking Layers Orchestrated in One App</h2>
-        <p class="subtitle" style="margin-bottom: 14px;">Selecting the optimal transport protocol for each physical range, power budget, and reliability requirement:</p>
+        <h2>Relational SQLite (Drift WAL) &amp; Wall-Clock Lifecycle Timers</h2>
+        <p class="subtitle">Guaranteed data integrity and zero timer drift even during airplane mode or OS background suspension:</p>
 
-        <table>
+        <div class="grid-2">
+          <div class="card">
+            <h3>🗄 Relational SQLite Engine (<code>app_database.dart</code>)</h3>
+            <ul>
+              <li><strong>Write-Ahead Logging Enabled:</strong> Configured <code>PRAGMA journal_mode = WAL;</code> and <code>PRAGMA synchronous = NORMAL;</code> on startup for non-blocking concurrent disk I/O.</li>
+              <li><strong>4 Normalized Tables:</strong> <code>Recipes</code> (16 seeded + custom CRUD), <code>Ingredients</code>, <code>RecipeSteps</code>, and <code>ShoppingListItems</code> + <code>TasteProfile</code> (Allergen Shield &amp; equipment filter).</li>
+              <li><strong>Deterministic Aisle Aggregator:</strong> <code>SmartShoppingAggregator</code> normalizes ingredient names, scales quantities across multiple recipes via <code>PortionScaler</code>, and groups items by supermarket aisle offline.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>⏰ Wall-Clock Timer Sync (<code>cook_timer_provider.dart</code>)</h3>
+            <ul>
+              <li><strong>Why Naive Timers Fail:</strong> <code>Timer.periodic(1s)</code> pauses when Android enters Doze or iOS locks the screen.</li>
+              <li><strong>Wall-Clock Equation:</strong> Persists immutable <code>DateTime targetEndTime</code>:
+                <br/><code>remainingSeconds = max(0, targetEndTime.difference(DateTime.now()).inSeconds)</code></li>
+              <li><strong>OS Lifecycle Hook:</strong> Observes <code>AppLifecycleState.resumed</code> via <code>WidgetsBindingObserver</code> to resynchronize all parallel step timers immediately upon unlock.</li>
+              <li><strong>Hands-Free Cook Mode:</strong> Acquires hardware display lock via <code>WakelockPlus.enable()</code> while actively cooking.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Comparison Mini-Table -->
+        <table style="margin-top: 14px;">
           <thead>
             <tr>
-              <th>EI-1057 Network Layer</th>
-              <th>Protocol / Port / UUID</th>
-              <th>Engineering Purpose in SimmerLink</th>
-              <th>Code Implementation</th>
+              <th>Mobile Scenario</th>
+              <th>Cloud-Only / Naive Timer App</th>
+              <th>SimmerLink Engineering Solution</th>
+              <th>Measured Latency / Drift</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Native OS Radio API</strong></td>
-              <td><code>MethodChannel("com.mobkitchen/native_network")</code></td>
-              <td>Reads physical RSSI (dBm), Link Speed (Mbps), 2.4/5 GHz band, <code>MulticastLock</code> &amp; BLE state</td>
-              <td><code>MainActivity.kt</code> &amp; <code>AppDelegate.swift</code></td>
+              <td><strong>Underground Supermarket (0 bps)</strong></td>
+              <td>HTTP timeout / blank grocery list</td>
+              <td>Reactive SQLite WAL stream + local aisle merge</td>
+              <td><strong>&lt; 2 ms local query</strong></td>
             </tr>
             <tr>
-              <td><strong>WPAN (Short-Range IoT)</strong></td>
-              <td><strong>BLE 5.0 GATT</strong> (<code>0x181A</code> / <code>0x181D</code>)</td>
-              <td>Binary core meat temperature (<code>0x2A6E</code>, 2B) &amp; 0.1g load-cell scale weight (<code>0x2A9D</code>, 3B)</td>
-              <td><code>lan_sync_engine.dart</code> &amp; <code>esp32_smart_kitchen_node.ino</code></td>
-            </tr>
-            <tr>
-              <td><strong>MANET (Ad-Hoc Discovery)</strong></td>
-              <td><strong>UDP Broadcast</strong> (<code>255.255.255.255:41234</code>)</td>
-              <td>Zero-config peer discovery (<code>simmer_beacon</code> JSON) every 4s on local <code>/24</code> subnet</td>
-              <td><code>LanSyncAndBleCodecEngine.startUdpDiscovery()</code></td>
-            </tr>
-            <tr>
-              <td><strong>WLAN (Local P2P Sync)</strong></td>
-              <td><strong>TCP HTTP + WebSocket</strong> (<code>Port 8765</code>)</td>
-              <td>Full-duplex Co-Op supermarket checkoffs &amp; active cooking step synchronization</td>
-              <td><code>startServer()</code> &amp; <code>connectToPeerWebSocket()</code></td>
-            </tr>
-            <tr>
-              <td><strong>WWAN (Cloud AI)</strong></td>
-              <td><strong>HTTPS REST / TLS</strong> (<code>gemini-2.5-flash</code>)</td>
-              <td>Multimodal fridge photo ingredient vision, URL recipe import &amp; AI Sous-Chef</td>
-              <td><code>GeminiRecipeServiceImpl</code> (<code>lib/features/ai/</code>)</td>
+              <td><strong>Phone Locked for 8 Minutes</strong></td>
+              <td>Periodic counter freezes in background</td>
+              <td><code>targetEndTime</code> + <code>AppLifecycleState.resumed</code></td>
+              <td><strong>0.0 s clock drift</strong></td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="slide-print-footer">
-        <span>UJI · EI-1057 Mobile Networks &amp; Devices — WPAN, MANET, WLAN &amp; WWAN Architecture</span>
-        <span>Slide 3 / 8</span>
+        <span>UJI · EI-1057 Mobile Networks &amp; Devices — SQLite WAL Persistence &amp; OS Lifecycle Timers</span>
+        <span>Slide 4 / 14</span>
       </div>
     </section>
 
-    <!-- SLIDE 4: NATIVE ANDROID NETWORK API -->
-    <section class="slide" data-notes='<span class="cue">[SIGNPOSTING: DEEP DIVE INTO LAB 5 — ANDROID NETWORK API]</span> Let us now focus on Lab 5: the Native Android and iOS Network APIs. Pure Dart sockets cannot inspect physical Wi-Fi link speed, radio carrier frequency, or Bluetooth hardware state. In <code>MainActivity.kt</code>, we registered <code>MethodChannel("com.mobkitchen/native_network")</code>. On Android, it queries <code>ConnectivityManager</code> and <code>NetworkCapabilities</code> for active transport and signal strength, <code>WifiManager</code> for link speed in Mbps, 2.4 vs 5 GHz band classification, and hardware <code>MulticastLock</code>, and <code>BluetoothManager</code> for adapter state. In <code>AndroidManifest.xml</code>, we use Android 12+ privacy-preserving permissions with <code>neverForLocation</code>.'>
+    <!-- ==================== SLIDE 5: 5-LAYER WIRELESS STACK MATRIX (5:00 - 6:15) ==================== -->
+    <section class="slide" data-notes='<span class="cue">[5:00–6:15 · SIGNPOSTING: GLOBAL NETWORK ARCHITECTURE]</span> Now let us zoom out and look at how SimmerLink connects every wireless network taxonomy taught in EI-1057—from WPAN to MANET, WLAN, and WWAN. As this table illustrates, no single wireless protocol is optimal for every task. For battery-powered sensors and appliances within ten meters, we use BLE 5.0 GATT with 2- to 8-byte binary frames. For zero-configuration peer discovery on a shared Wi-Fi router or hotspot, we use connectionless UDP Broadcast on Port 41234. For reliable, ordered multi-phone synchronization, we upgrade to TCP Full-Duplex WebSockets on Port 8765. And when wide-area internet is available, we use HTTPS TLS 1.3 to invoke Gemini 2.5 Flash multimodal vision.'>
       <div>
         <div class="slide-kicker">
-          <span>3 · Native Mobile OS Network APIs (EI-1057 Theory 5 &amp; Lab 5)</span>
-          <span class="badge badge-green">Kotlin + Swift Bridge</span>
+          <span>4 · Multi-Protocol Wireless Taxonomy Mapped to EI-1057 Syllabus</span>
+          <span class="badge badge-accent">WPAN · MANET · WLAN · WWAN</span>
         </div>
-        <h2>Android Kotlin &amp; iOS Swift Radio Diagnostics Bridge</h2>
-        <p class="subtitle" style="margin-bottom: 16px;">Bridging OS-level hardware radio telemetry into Flutter via <code>MethodChannel("com.mobkitchen/native_network")</code>:</p>
+        <h2>Five Wireless Networking Layers Orchestrated in One System</h2>
+        <p class="subtitle" style="margin-bottom: 10px;">Matching physical range, MTU payload budget, and transport reliability to the optimal protocol:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>EI-1057 Layer</th>
+              <th>Transport / Port / UUID</th>
+              <th>Range &amp; Payload Size</th>
+              <th>Role in SimmerLink</th>
+              <th>Implementation File</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Native OS Radio</strong></td>
+              <td><code>MethodChannel</code><br/><code>com.mobkitchen/native_network</code></td>
+              <td>On-Device Kernel<br/>Map Diagnostics</td>
+              <td>Reads Wi-Fi RSSI (dBm), Mbps speed, 2.4/5 GHz band, IPv4, BLE state &amp; <code>MulticastLock</code></td>
+              <td><code>MainActivity.kt</code><br/><code>AppDelegate.swift</code></td>
+            </tr>
+            <tr>
+              <td><strong>2. WPAN Sensors</strong></td>
+              <td><strong>BLE 5.0 GATT Notify</strong><br/><code>0x181A</code> / <code>0x181D</code></td>
+              <td>1–10 m (2.4 GHz)<br/><strong>2 B &amp; 3 B Binary</strong></td>
+              <td>Real-time core meat temperature (<code>0x2A6E</code>, 0.01&deg;C) &amp; precision scale weight (<code>0x2A9D</code>, 0.1g)</td>
+              <td><code>NativeBleManager.kt</code><br/><code>lan_sync_engine.dart</code></td>
+            </tr>
+            <tr>
+              <td><strong>3. WPAN Control</strong></td>
+              <td><strong>BLE 5.0 GATT Write</strong><br/><code>0xFFE0 &rarr; 0xFF01 / 0xFF02</code></td>
+              <td>1–10 m (ATT MTU 23)<br/><strong>8 B XOR Frame</strong></td>
+              <td>Controls 6 Smart Appliances (Oven, Airfryer, Hob, Sous-Vide, Kettle, Hood) + Raw HEX Writer</td>
+              <td><code>wireless_ble_appliances_mixin.dart</code><br/><code>esp32_smart_kitchen_node.ino</code></td>
+            </tr>
+            <tr>
+              <td><strong>4. MANET Discovery</strong></td>
+              <td><strong>UDP Broadcast</strong><br/><code>255.255.255.255:41234</code></td>
+              <td>Local <code>/24</code> Subnet<br/>~98 B JSON Beacon</td>
+              <td>Zero-configuration peer phone discovery (<code>simmer_beacon</code>) every 4 s without IP typing</td>
+              <td><code>LanSyncAndBleCodecEngine</code><br/><code>startUdpDiscovery()</code></td>
+            </tr>
+            <tr>
+              <td><strong>5. WLAN + WWAN</strong></td>
+              <td><strong>TCP WebSocket :8765</strong> &amp;<br/><strong>HTTPS TLS 1.3 REST</strong></td>
+              <td>LAN (&lt;10 ms) &amp;<br/>Global Internet</td>
+              <td>Full-duplex grocery/cook-step Co-Op sync (<code>/ws</code>, <code>/sync</code>) + <code>gemini-2.5-flash</code> Fridge Vision</td>
+              <td><code>wireless_lan_coop_mixin.dart</code><br/><code>gemini_recipe_service_impl.dart</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="slide-print-footer">
+        <span>UJI · EI-1057 Mobile Networks &amp; Devices — Complete 5-Layer Wireless Protocol Matrix</span>
+        <span>Slide 5 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: NATIVE ANDROID & IOS RADIO BRIDGE (6:15 - 7:30) ==================== -->
+    <section class="slide" data-notes='<span class="cue">[6:15–7:30 · SIGNPOSTING: NATIVE OS NETWORK APIS]</span> Let us dive into Layer 1: our Native Android and iOS Radio Diagnostics Bridge. High-level cross-platform frameworks cannot inspect physical Wi-Fi carrier frequencies, link speeds, or acquire hardware multicast locks on their own. Therefore, in MainActivity.kt, we built a custom MethodChannel that queries ConnectivityManager, NetworkCapabilities, WifiManager, and BluetoothManager. Crucially, Android Wi-Fi chipsets drop incoming UDP broadcast frames by default to save battery; our native bridge acquires WifiManager.MulticastLock only while a Co-Op room is active, and uses Android 12+ neverForLocation permission flags so we never invade the user’s GPS privacy.'>
+      <div>
+        <div class="slide-kicker">
+          <span>5 · Native OS Network &amp; Radio APIs (Android Kotlin + iOS Swift)</span>
+          <span class="badge badge-green">API 31–36 Privacy Compliant</span>
+        </div>
+        <h2>Hardware Radio Telemetry &amp; Android MulticastLock Engineering</h2>
+        <p class="subtitle" style="margin-bottom: 14px;">Bridging OS kernel networking services to Flutter via <code>MethodChannel("com.mobkitchen/native_network")</code>:</p>
 
         <div class="grid-2">
           <div class="card">
-            <h3>🤖 Android Native (<code>MainActivity.kt</code>)</h3>
+            <h3>🤖 Android Kotlin Bridge (<code>MainActivity.kt</code>)</h3>
             <ul>
-              <li><strong><code>ConnectivityManager</code> + <code>NetworkCapabilities</code>:</strong> Detects active transport (<code>TRANSPORT_WIFI</code>, <code>TRANSPORT_CELLULAR</code>, <code>TRANSPORT_ETHERNET</code>) and Android 10+ <code>caps.signalStrength</code>.</li>
-              <li><strong><code>WifiManager.connectionInfo</code>:</strong> Reads physical <strong>RSSI (dBm)</strong>, <strong>Link Speed (Mbps)</strong>, and <strong>Frequency (MHz)</strong> (classifying <code>&ge; 4900 MHz</code> as <strong>5 GHz</strong> vs. <strong>2.4 GHz</strong>).</li>
-              <li><strong><code>LinkProperties</code> &amp; <code>NetworkInterface</code>:</strong> Prioritizes private RFC-1918 LAN IPv4 on <code>wlan0</code> / <code>ap0</code> (<code>192.168.x.x</code>).</li>
-              <li><strong><code>BluetoothManager.adapter</code>:</strong> Reports hardware BLE radio state (<code>ON</code> / <code>OFF</code>).</li>
+              <li><strong><code>ConnectivityManager</code> + <code>NetworkCapabilities</code>:</strong> Identifies physical transport (<code>TRANSPORT_WIFI</code>, <code>TRANSPORT_CELLULAR</code>, <code>TRANSPORT_ETHERNET</code>) and reads Android 10+ <code>signalStrength</code>.</li>
+              <li><strong><code>WifiManager.connectionInfo</code>:</strong> Extracts live <strong>RSSI (dBm)</strong>, <strong>Link Speed (Mbps)</strong>, and carrier <strong>Frequency (MHz)</strong>—classifying <code>&ge; 4900 MHz</code> as <strong>5 GHz</strong> vs. <strong>2.4 GHz</strong>.</li>
+              <li><strong>RFC-1918 Interface Resolution:</strong> Scans <code>LinkProperties</code> &amp; <code>NetworkInterface</code> prioritizing <code>wlan0</code>/<code>ap0</code> LAN IPv4 (<code>192.168.x.x</code>).</li>
+              <li><strong><code>WifiManager.MulticastLock</code>:</strong> Acquires reference-counted <code>simmerlink_udp_manet_lock</code> so the Wi-Fi NIC passes UDP Broadcast (<code>:41234</code>) datagrams up to user space.</li>
             </ul>
           </div>
+
           <div class="card">
-            <h3>🔒 Android 12–15 Security &amp; iOS <code>getifaddrs</code></h3>
+            <h3>🔒 Modern Permissions &amp; iOS POSIX Bridge</h3>
             <ul>
-              <li><strong><code>AndroidManifest.xml</code> (API 31–36):</strong>
-                <br/><code>NEARBY_WIFI_DEVICES</code> &amp; <code>BLUETOOTH_SCAN</code> with <code>android:usesPermissionFlags="neverForLocation"</code> — discovers BLE &amp; Wi-Fi peers without harvesting user GPS location.</li>
-              <li><strong><code>CHANGE_WIFI_MULTICAST_STATE</code> + <code>WifiManager.MulticastLock</code>:</strong> Acquires <code>simmerlink_udp_manet_lock</code> in <code>MainActivity.kt</code> so Android Wi-Fi chipsets do not filter incoming UDP Broadcast (<code>:41234</code>) packets.</li>
-              <li><strong>iOS Native (<code>AppDelegate.swift</code>):</strong> Inspects BSD POSIX <code>getifaddrs</code> on interface <code>en0</code> (<code>AF_INET</code>) to resolve Wi-Fi IPv4 natively on iPhone &amp; iOS Simulator.</li>
+              <li><strong>Privacy-First <code>AndroidManifest.xml</code> (Android 12–15):</strong>
+                <br/>Declares <code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>, and <code>NEARBY_WIFI_DEVICES</code> with <code>android:usesPermissionFlags="neverForLocation"</code>—allowing wireless discovery without requesting invasive GPS permissions on API 31+.</li>
+              <li><strong>Graceful Runtime Fallback:</strong> Safely includes legacy <code>ACCESS_FINE_LOCATION</code> (<code>maxSdkVersion="30"</code>) for older Android 10/11 phones (such as our Oppo A54 5G hardware testbed).</li>
+              <li><strong>iOS Native Bridge (<code>AppDelegate.swift</code>):</strong> Uses Darwin C POSIX <code>getifaddrs()</code> &amp; <code>getnameinfo(NI_NUMERICHOST)</code> on interface <code>en0</code> + <code>CBCentralManager</code> radio state.</li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="slide-print-footer">
-        <span>UJI · EI-1057 Mobile Networks &amp; Devices — Lab 5 Native Android &amp; iOS Network APIs</span>
-        <span>Slide 4 / 8</span>
+        <span>UJI · EI-1057 Mobile Networks &amp; Devices — Native Android ConnectivityManager, MulticastLock &amp; iOS Bridge</span>
+        <span>Slide 6 / 14</span>
       </div>
     </section>
 
-    <!-- SLIDE 5: UDP MANET DISCOVERY VS TCP WEBSOCKET SYNC -->
-    <section class="slide" data-notes='<span class="cue">[SIGNPOSTING: LAB 3 &amp; LAB 4 — UDP VS TCP]</span> A key engineering question in EI-1057 is: why combine UDP and TCP in the same local network engine? We use UDP on Port 41234 for Phase 1 (Zero-Configuration Discovery) because TCP requires a unicast 3-way handshake and cannot broadcast to a subnet. Every 4 seconds, each phone broadcasts a <code>simmer_beacon</code> UDP datagram to both <code>255.255.255.255:41234</code> and the directed <code>/24</code> subnet broadcast (e.g. <code>192.168.1.255</code>). Once discovered, Phase 2 upgrades automatically to a full-duplex TCP WebSocket on Port 8765. Crucially, to prevent infinite packet relay loops when two phones connect to each other simultaneously, we implemented a 256-entry <code>_seenPacketIds</code> ring buffer and outbound endpoint socket reuse.'>
+    <!-- ==================== SLIDE 7: NATIVE BLE 5.0 GATT CENTRAL ENGINE (7:30 - 8:50) ==================== -->
+    <section class="slide" data-notes='<span class="cue">[7:30–8:50 · SIGNPOSTING: NATIVE BLE 5.0 STACK]</span> Moving from Wi-Fi diagnostics to Bluetooth Low Energy: instead of relying on a black-box third-party plugin, we engineered our own 553-line native Android BLE GATT Central manager in Kotlin—NativeBleManager.kt—and its iOS counterpart using CoreBluetooth in AppDelegate.swift. During real hardware testing, we discovered a major mobile performance bottleneck: in a crowded building with dozens of BLE beacons, unfiltered LOW_LATENCY scans flood the Flutter EventChannel up to 200 times per second, freezing the UI thread. We solved this at the native Kotlin layer by switching to SCAN_MODE_BALANCED, filtering nameless noise below minus 90 dBm, and throttling emissions to once every 900 milliseconds per MAC address.'>
       <div>
         <div class="slide-kicker">
-          <span>4 · MANET Discovery vs. Reliable P2P Sync (EI-1057 Lab 3 &amp; Lab 4)</span>
-          <span class="badge badge-accent">UDP :41234 + WS :8765</span>
+          <span>6 · Custom Native BLE 5.0 GATT Central Stack (EI-1057 Chapters 5–7)</span>
+          <span class="badge badge-purple">NativeBleManager.kt · CoreBluetooth</span>
         </div>
-        <h2>Why UDP Broadcast (:41234) + Full-Duplex WebSocket (:8765)?</h2>
-        <p class="subtitle" style="margin-bottom: 16px;">Two-phase local peer-to-peer protocol in <code>lib/features/wireless/data/lan_sync_engine.dart</code>:</p>
+        <h2>Custom Kotlin &amp; Swift BLE 5.0 Scanner, GATT Client &amp; Scan Throttling</h2>
+        <p class="subtitle" style="margin-bottom: 12px;">Full native GATT lifecycle over <code>com.mobkitchen/native_ble</code> (MethodChannel) &amp; <code>native_ble_events</code> (EventChannel):</p>
+
+        <!-- BLE Lifecycle SVG Pipeline -->
+        <div class="diagram-box" style="margin-bottom: 12px; padding: 10px;">
+          <svg viewBox="0 0 1100 72" style="width:100%;height:66px;">
+            <rect x="6" y="10" width="195" height="52" rx="8" fill="#1b2030" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="103" y="30" fill="#38bdf8" font-size="10.5" font-weight="800" text-anchor="middle">1. Runtime Permissions</text>
+            <text x="103" y="47" fill="#cbd5e1" font-size="9.5" text-anchor="middle">API 31+ SCAN/CONNECT Check</text>
+
+            <line x1="203" y1="36" x2="225" y2="36" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="229" y="10" width="205" height="52" rx="8" fill="#1b2030" stroke="#a855f7" stroke-width="1.5"/>
+            <text x="331" y="30" fill="#a855f7" font-size="10.5" font-weight="800" text-anchor="middle">2. Throttled BLE Scan</text>
+            <text x="331" y="47" fill="#cbd5e1" font-size="9.5" text-anchor="middle">BALANCED · 900ms/MAC · &gt;-90dBm</text>
+
+            <line x1="436" y1="36" x2="458" y2="36" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="462" y="10" width="200" height="52" rx="8" fill="#1b2030" stroke="#ff6b4a" stroke-width="1.5"/>
+            <text x="562" y="30" fill="#ff6b4a" font-size="10.5" font-weight="800" text-anchor="middle">3. connectGatt(TRANSPORT_LE)</text>
+            <text x="562" y="47" fill="#cbd5e1" font-size="9.5" text-anchor="middle">discoverServices() Callback</text>
+
+            <line x1="664" y1="36" x2="686" y2="36" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="690" y="10" width="195" height="52" rx="8" fill="#1b2030" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="787" y="30" fill="#f59e0b" font-size="10.5" font-weight="800" text-anchor="middle">4. CCCD 0x2902 Subscribe</text>
+            <text x="787" y="47" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Auto-Notify 2A6E, 2A9D, FF02</text>
+
+            <line x1="887" y1="36" x2="909" y2="36" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="913" y="10" width="180" height="52" rx="8" fill="#1b2030" stroke="#22c55e" stroke-width="1.5"/>
+            <text x="1003" y="30" fill="#22c55e" font-size="10.5" font-weight="800" text-anchor="middle">5. GATT Binary Write</text>
+            <text x="1003" y="47" fill="#cbd5e1" font-size="9.5" text-anchor="middle">API 33+ Safe Signature</text>
+          </svg>
+        </div>
 
         <div class="grid-2">
           <div class="card">
-            <span class="badge badge-accent">Phase 1 · Connectionless Discovery</span>
-            <h3 style="margin-top:8px;">UDP Broadcast (<code>RawDatagramSocket</code> :41234)</h3>
+            <h3>⚡ Eliminating BLE EventChannel Flooding</h3>
             <ul>
-              <li>Binds to <code>0.0.0.0:41234</code> with <code>reuseAddress = true</code> and <code>broadcastEnabled = true</code>.</li>
-              <li>Broadcasts every <strong>4 seconds</strong> to <code>255.255.255.255:41234</code> + directed <code>/24</code> subnet broadcast (<code>192.168.x.255</code>):
-                <br/><code>{"type":"simmer_beacon","ip":"192.168.1.42","port":8765,"room":"SIMMER-2026"}</code></li>
-              <li><strong>Why not TCP scan?</strong> Scanning 254 IPs via TCP requires 254 3-way handshakes and triggers OS firewall rate limits; 1 UDP datagram reaches the subnet in <strong>&lt; 2 ms</strong>.</li>
+              <li><strong>Real Bottleneck Found:</strong> Crowded rooms emit 50–200 BLE advertisements/sec, choking Flutter UI rebuilds.</li>
+              <li><strong>3-Stage Native Filter (<code>NativeBleManager.kt</code>):</strong>
+                <br/>1. Uses <code>ScanSettings.SCAN_MODE_BALANCED</code> instead of power-hungry <code>LOW_LATENCY</code>.
+                <br/>2. Drops nameless weak beacons (<code>name == null &amp;&amp; uuids.isEmpty &amp;&amp; rssi &lt; -90</code>).
+                <br/>3. Enforces <strong>900 ms per-MAC throttle</strong> + 3 dBm deadband in Riverpod.</li>
             </ul>
           </div>
           <div class="card">
-            <span class="badge badge-green">Phase 2 · Reliable Full-Duplex Sync</span>
-            <h3 style="margin-top:8px;">TCP HTTP + WebSocket (<code>HttpServer</code> :8765)</h3>
+            <h3>🔄 Android API 33+ GATT &amp; CCCD Queueing</h3>
             <ul>
-              <li>Upgrades discovered peers automatically to <code>ws://&lt;peer-ip&gt;:8765/ws</code> (with <code>POST /sync</code> HTTP fallback).</li>
-              <li><strong>Echo-Storm Prevention (<code>_pkt_id</code>):</strong> Every frame carries a unique ID checked against a 256-entry <code>_seenPacketIds</code> ring buffer so mutually connected phones never loop packets infinitely.</li>
-              <li><strong>Socket Reuse (<code>_outboundSocketsByEndpoint</code>):</strong> Reuses open WebSockets across periodic 4-second UDP beacons.</li>
+              <li><strong>Descriptor Write Queue:</strong> Android's Bluetooth stack drops concurrent descriptor writes; we queue <code>0x2902</code> (<code>ENABLE_NOTIFICATION_VALUE</code>) sequentially via <code>onDescriptorWrite</code>.</li>
+              <li><strong>Android 13 (API 33) Compatibility:</strong> Uses the modern type-safe <code>gatt.writeCharacteristic(char, bytes, writeType)</code> API on Tiramisu+ with seamless legacy fallback on Android 10–12.</li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="slide-print-footer">
-        <span>UJI · EI-1057 Mobile Networks &amp; Devices — MANET UDP Broadcast &amp; Full-Duplex WebSocket P2P</span>
-        <span>Slide 5 / 8</span>
+        <span>UJI · EI-1057 Mobile Networks &amp; Devices — Custom Native BLE 5.0 GATT Central &amp; Event Throttling</span>
+        <span>Slide 7 / 14</span>
       </div>
     </section>
 
-    <!-- SLIDE 6: BLE 5.0 GATT BINARY FRAMING & INTERACTIVE INSPECTOR -->
-    <section class="slide" data-notes='<span class="cue">[SIGNPOSTING: THEORY 6 &amp; LAB 2 — BLUETOOTH LOW ENERGY]</span> Turning to the WPAN IoT layer: BLE 5.0 has a default ATT payload limit of 20 bytes, making verbose JSON inefficient for battery-powered probes. We implemented official Bluetooth SIG GATT binary framing in Dart <code>ByteData</code> and C++ ESP32 firmware. Service <code>0x181A</code> encodes temperature in 2 bytes (signed int16 little-endian, 0.01°C resolution). Service <code>0x181D</code> encodes weight in 3 bytes (flags + uint16 little-endian, 0.1g resolution).'>
+    <!-- ==================== SLIDE 8: BLE SENSOR TELEMETRY & NEWTON PHYSICS (8:50 - 10:10) ==================== -->
+    <section class="slide" data-notes='<span class="cue">[8:50–10:10 · SIGNPOSTING: BLE SENSOR FRAMING — SPEAKER 2 TRANSITION POINT]</span> Now let us examine what actually travels over the air at the byte level for our culinary sensors. Because the default BLE Attribute Protocol MTU leaves just 20 usable payload bytes per notification, transmitting verbose UTF-8 JSON strings wastes up to 90 percent of radio airtime on coin-cell battery probes. Instead, we implemented official Bluetooth SIG GATT binary codecs using Dart ByteData: 2-byte signed 16-bit little-endian integers for 0.01-degree Celsius temperature on characteristic 0x2A6E, and 3-byte frames for 0.1-gram weight on characteristic 0x2A9D, paired with a deterministic Newton’s Law of Heating simulator.'>
       <div>
         <div class="slide-kicker">
-          <span>5 · WPAN IoT Telemetry &amp; Binary Framing (EI-1057 Theory 6 &amp; Lab 2)</span>
-          <span class="badge badge-purple">BLE 5.0 GATT Binary</span>
+          <span>7 · Bluetooth SIG Sensor Framing (0x181A &amp; 0x181D) &amp; Thermodynamics</span>
+          <span class="badge badge-purple">90% Less Radio Airtime vs. JSON</span>
         </div>
-        <h2>BLE 5.0 GATT Binary Codecs + ESP32 Firmware &amp; Physics Engine</h2>
-        <p class="subtitle" style="margin-bottom: 16px;">Fitting within the 20-byte BLE ATT payload MTU with 90% less radio airtime than JSON:</p>
+        <h2>2-Byte &amp; 3-Byte Little-Endian GATT Telemetry + Newton Physics</h2>
+        <p class="subtitle" style="margin-bottom: 12px;">Plug-and-play compatibility with standard BLE thermometers and scales inside the 20-byte BLE ATT MTU:</p>
 
         <div class="grid-2">
           <div class="card">
             <h3>🌡 Service <code>0x181A</code> · Temperature (<code>0x2A6E</code>)</h3>
-            <p><strong>Format:</strong> 2-Byte Signed <code>int16</code> Little-Endian (<strong>0.01 &deg;C</strong> resolution)</p>
+            <p><strong>Spec:</strong> 2-Byte Signed <code>int16</code> Little-Endian (<strong>0.01 &deg;C</strong> precision, supports <code>-18.50 &deg;C</code> to <code>+250.00 &deg;C</code>)</p>
             <div class="interactive-box">
-              <label style="font-size:12px;font-weight:700;">GATT 0x2A6E Little-Endian Frame (56.00 &deg;C Target Steak): </label>
-              <input type="number" id="tempInput" value="56.00" step="0.25" style="width:86px;padding:3px 6px;border-radius:6px;border:1px solid var(--border);background:#0c0d12;color:#fff;font-weight:800;" oninput="updateBleBytes()" />
+              <label style="font-size:11.5px;font-weight:700;">Live GATT 0x2A6E Encoder (&deg;C): </label>
+              <input type="number" id="tempInput" value="56.00" step="0.25" style="width:82px;padding:2px 6px;border-radius:6px;border:1px solid var(--border);background:#0b0d13;color:#fff;font-weight:800;" oninput="updateBleBytes()" />
               <div class="byte-box" id="tempBytesBox">
                 <div class="byte-cell"><div class="hex">0xE0</div><div class="label">LSB (Byte 0)</div></div>
                 <div class="byte-cell"><div class="hex">0x15</div><div class="label">MSB (Byte 1)</div></div>
-                <div class="byte-cell"><div class="hex" style="color:var(--green);">5600</div><div class="label">Raw int16</div></div>
+                <div class="byte-cell"><div class="hex" style="color:var(--green);">5600</div><div class="label">int16 (&times;0.01&deg;C)</div></div>
               </div>
             </div>
-            <p style="margin-top:10px;font-size:13px;">Models <strong>Newton's Law of Heating</strong>: <code>T(t) = T<sub>env</sub> + (T<sub>0</sub> &minus; T<sub>env</sub>)&middot;e<sup>&minus;kt</sup></code> with live ETA countdown &amp; negative freezer support (<code>-18.50&deg;C</code>).</p>
+            <p style="margin-top:8px;font-size:12.4px;"><strong>Newton's Law Simulator (<code>KitchenPhysicsSimulator</code>):</strong> Models <code>dT/dt = k &middot; (T<sub>ambient</sub> &minus; T<sub>core</sub>)</code> with live heating rate (&deg;C/min) and ETA prediction.</p>
           </div>
 
           <div class="card">
             <h3>⚖️ Service <code>0x181D</code> · Smart Scale (<code>0x2A9D</code>)</h3>
-            <p><strong>Format:</strong> 1-Byte Flags (<code>0x00</code> SI) + 2-Byte <code>uint16</code> Little-Endian (<strong>0.1 g</strong> resolution)</p>
+            <p><strong>Spec:</strong> 1-Byte Flags (<code>0x00</code> SI) + 2-Byte <code>uint16</code> Little-Endian (<strong>0.1 g</strong> load-cell resolution)</p>
             <div class="interactive-box">
-              <label style="font-size:12px;font-weight:700;">GATT 0x2A9D Little-Endian Frame (125.4 g Pour): </label>
-              <input type="number" id="weightInput" value="125.4" step="5.0" min="0" max="6500" style="width:86px;padding:3px 6px;border-radius:6px;border:1px solid var(--border);background:#0c0d12;color:#fff;font-weight:800;" oninput="updateBleBytes()" />
+              <label style="font-size:11.5px;font-weight:700;">Live GATT 0x2A9D Encoder (g): </label>
+              <input type="number" id="weightInput" value="125.4" step="5.0" min="0" max="6500" style="width:82px;padding:2px 6px;border-radius:6px;border:1px solid var(--border);background:#0b0d13;color:#fff;font-weight:800;" oninput="updateBleBytes()" />
               <div class="byte-box" id="weightBytesBox">
                 <div class="byte-cell"><div class="hex">0x00</div><div class="label">Flags (SI)</div></div>
                 <div class="byte-cell"><div class="hex">0xE6</div><div class="label">LSB (Byte 1)</div></div>
                 <div class="byte-cell"><div class="hex">0x04</div><div class="label">MSB (Byte 2)</div></div>
               </div>
             </div>
-            <p style="margin-top:10px;font-size:13px;">Matches <code>iot_firmware/esp32_smart_kitchen_node.ino</code> (C++ <code>BLE2902</code> notifications + Wi-Fi HTTP <code>POST /telemetry</code>).</p>
+            <p style="margin-top:8px;font-size:12.4px;"><strong>Zero-Copy Tare Calibration:</strong> Stores <code>tareOffsetGrams</code> locally so bowls can be zeroed instantly while streaming 3-byte GATT notifications.</p>
           </div>
         </div>
       </div>
 
       <div class="slide-print-footer">
-        <span>UJI · EI-1057 Mobile Networks &amp; Devices — BLE 5.0 GATT 0x181A &amp; 0x181D Binary Codecs</span>
-        <span>Slide 6 / 8</span>
+        <span>UJI · EI-1057 Mobile Networks &amp; Devices — Bluetooth SIG 0x181A &amp; 0x181D Binary Sensor Codecs</span>
+        <span>Slide 8 / 14</span>
       </div>
     </section>
 
-    <!-- SLIDE 7: VISUAL WALKTHROUGH OF ALL 3 SMART KITCHEN HUB TABS + VERIFICATION -->
-    <section class="slide" data-notes='<span class="cue">[SIGNPOSTING: VISUAL APP WALKTHROUGH &amp; VERIFICATION]</span> Let us now walk through the three tabs of the Smart Kitchen Wireless Hub and our verification metrics. Even without a physical Android cable in the classroom, you can see all three live screens right here—and running on our Mac simulator: First, on the left, the <strong>Device Radar tab</strong> queries <code>MethodChannel("com.mobkitchen/native_network")</code> to display Wi-Fi RSSI (-52 dBm), 866 Mbps 5 GHz link speed, local IPv4, and active BLE connections. Second, in the center, the <strong>Live Telemetry tab</strong> plots the GATT <code>0x2A6E</code> temperature curve toward 56°C with Newton heating ETA and the <code>0x2A9D</code> 0.1g Smart Scale with Tare calibration. Third, on the right, the <strong>Wi-Fi Co-Op tab</strong> binds TCP WebSocket Port 8765 and UDP Broadcast Port 41234, logging real-time peer shopping checkoffs and Cook Mode step synchronization.'>
+    <!-- ==================== SLIDE 9: 8-BYTE XOR APPLIANCE CONTROL PROTOCOL (10:10 - 11:35) ==================== -->
+    <section class="slide" data-notes='<span class="cue">[10:10–11:35 · SIGNPOSTING: SMART APPLIANCE CONTROL PROTOCOL]</span> Beyond passive reading of sensors, a key question is: can our mobile phone actively control Bluetooth-enabled smart kitchen appliances? To achieve deterministic, unfragmented actuation within a single 20-byte BLE packet, we designed an 8-byte binary command protocol on GATT Service 0xFFE0, Write Characteristic 0xFF01. Every frame starts with magic header 0xA5, identifies one of six appliances—Oven, Airfryer, Induction Hob, Sous-Vide, Smart Kettle, or Range Hood—encodes the opcode and 16-bit little-endian setpoint, and ends with a longitudinal XOR checksum byte so corrupted RF packets never misfire a heating relay.'>
       <div>
         <div class="slide-kicker">
-          <span>6 · Smart Kitchen Wireless Hub — 3-Tab Visual Walkthrough &amp; Verification</span>
-          <div>
-            <span class="badge badge-green">app-debug.apk (SDK 36)</span>
-            <span class="badge badge-accent" style="margin-left:6px;">0 Analyzer Issues</span>
-            <span class="badge badge-primary" style="margin-left:6px;">120 / 120 Tests Passing</span>
+          <span>8 · Active BLE Appliance Control Protocol (0xFFE0 &rarr; 0xFF01 Write)</span>
+          <span class="badge badge-primary">8-Byte XOR-Verified Frame</span>
+        </div>
+        <h2>Controlling 6 Smart Kitchen Appliances via 8-Byte BLE GATT Frames</h2>
+        <p class="subtitle" style="margin-bottom: 10px;">Unfragmented binary actuation with integrity verification + Raw GATT HEX Writer &amp; Emergency Kill-Switch:</p>
+
+        <!-- 8-Byte Packet Anatomy Diagram -->
+        <div class="card" style="padding: 12px 14px; margin-bottom: 12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <strong style="font-size:12.5px;color:var(--accent);">Example TX Frame: Set Smart Oven (0x01) Target Temp (0x02) ON (0x01) to 180.0 &deg;C (1800 = 0x0708 LE)</strong>
+            <span class="badge badge-amber">Fits 20-Byte BLE MTU</span>
+          </div>
+          <div class="byte-box">
+            <div class="byte-cell" style="border-color:var(--primary);"><div class="hex" style="color:var(--primary);">0xA5</div><div class="label">B0 · Magic Sync</div></div>
+            <div class="byte-cell"><div class="hex">0x01</div><div class="label">B1 · Appliance ID</div></div>
+            <div class="byte-cell"><div class="hex">0x02</div><div class="label">B2 · Opcode (TEMP)</div></div>
+            <div class="byte-cell"><div class="hex">0x01</div><div class="label">B3 · Flag (ON)</div></div>
+            <div class="byte-cell" style="border-color:var(--green);"><div class="hex" style="color:var(--green);">0x08</div><div class="label">B4 · Val LSB</div></div>
+            <div class="byte-cell" style="border-color:var(--green);"><div class="hex" style="color:var(--green);">0x07</div><div class="label">B5 · Val MSB</div></div>
+            <div class="byte-cell"><div class="hex">0x00</div><div class="label">B6 · Aux / Level</div></div>
+            <div class="byte-cell" style="border-color:var(--amber);"><div class="hex" style="color:var(--amber);">0xA8</div><div class="label">B7 · XOR (B0..B6)</div></div>
           </div>
         </div>
-        <h2 style="margin-bottom: 10px;">Live Wireless Hub Walkthrough: Device Radar · BLE Telemetry · Wi-Fi Co-Op</h2>
-
-        <div class="grid-3">
-          <!-- PHONE SCREEN 1: TAB 1 DEVICE RADAR -->
-          <div class="phone-mockup">
-            <div class="phone-topbar">
-              <span>1 · Cihaz Radarı (Device Radar)</span>
-              <span style="color:var(--green);">● 2 BLE Aktif</span>
-            </div>
-            <div class="phone-tabs">
-              <div class="phone-tab active">Cihaz Radarı</div>
-              <div class="phone-tab">Canlı Telemetri</div>
-              <div class="phone-tab">Wi-Fi Co-Op</div>
-            </div>
-
-            <div class="mini-card" style="border-color: var(--green);">
-              <div class="mini-card-title">
-                <span>🌡 SimmerLink Probe Pro (BLE 0x181A)</span>
-                <span style="color:var(--green);">Bağlı ✓</span>
-              </div>
-              <div style="color:var(--muted);font-size:9.8px;">GATT 0x2A6E · AA:BB:CC:18:1A:01</div>
-              <div class="mini-chip-row">
-                <span class="mini-chip" style="color:var(--amber);">BLE 5.0 GATT</span>
-                <span class="mini-chip">-52 dBm (80%)</span>
-                <span class="mini-chip" style="color:var(--green);">🔋 94%</span>
-              </div>
-            </div>
-
-            <div class="mini-card" style="border-color: var(--green);">
-              <div class="mini-card-title">
-                <span>⚖️ MobScale Precision (0x181D)</span>
-                <span style="color:var(--green);">Bağlı ✓</span>
-              </div>
-              <div style="color:var(--muted);font-size:9.8px;">GATT 0x2A9D · 0.1g Load-Cell</div>
-              <div class="mini-chip-row">
-                <span class="mini-chip" style="color:var(--amber);">BLE 5.0 GATT</span>
-                <span class="mini-chip">-58 dBm (70%)</span>
-                <span class="mini-chip" style="color:var(--green);">🔋 87%</span>
-              </div>
-            </div>
-
-            <div class="mini-card" style="border-color: var(--accent); background: #141826;">
-              <div class="mini-card-title">
-                <span style="color:var(--amber);">📡 Native OS Network Diagnostics</span>
-                <span style="color:var(--accent);font-size:9px;">Sorgula ↻</span>
-              </div>
-              <div style="color:var(--muted);font-size:9.3px;">MethodChannel: <code>com.mobkitchen/native_network</code></div>
-              <div class="mini-chip-row">
-                <span class="mini-chip" style="color:var(--green);">Taşıyıcı: WIFI</span>
-                <span class="mini-chip" style="color:var(--amber);">RSSI: -52 dBm</span>
-                <span class="mini-chip" style="color:var(--accent);">866 Mbps (5 GHz)</span>
-                <span class="mini-chip">IPv4: 192.168.1.42</span>
-                <span class="mini-chip" style="color:var(--green);">BT: ON · MulticastLock</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- PHONE SCREEN 2: TAB 2 LIVE TELEMETRY -->
-          <div class="phone-mockup">
-            <div class="phone-topbar">
-              <span>2 · Canlı Telemetri (BLE GATT)</span>
-              <span style="color:var(--primary);">● CANLI AKIŞ</span>
-            </div>
-            <div class="phone-tabs">
-              <div class="phone-tab">Cihaz Radarı</div>
-              <div class="phone-tab active">Canlı Telemetri</div>
-              <div class="phone-tab">Wi-Fi Co-Op</div>
-            </div>
-
-            <div class="mini-card" style="border-color: var(--primary);">
-              <div class="mini-card-title">
-                <span>🌡 BLE Et &amp; Tava Termometresi</span>
-                <span style="color:var(--green);font-size:9.5px;">0x2A6E [0x31, 0x15]</span>
-              </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px;">
-                <div style="background:#0c0d12;padding:6px;border-radius:7px;border:1px solid var(--border);">
-                  <div style="font-size:8.5px;color:var(--muted);font-weight:800;">ÇEKİRDEK SICAKLIK</div>
-                  <div style="font-size:18px;font-weight:900;color:var(--primary);">54.2°C</div>
-                  <div style="font-size:9px;color:var(--muted);">+14.5 °C/dk hız</div>
-                </div>
-                <div style="background:#0c0d12;padding:6px;border-radius:7px;border:1px solid var(--border);">
-                  <div style="font-size:8.5px;color:var(--muted);font-weight:800;">HEDEF (STEAK)</div>
-                  <div style="font-size:18px;font-weight:900;color:var(--amber);">56°C</div>
-                  <div style="font-size:9px;color:var(--green);">Tahmini: 0dk 08sn</div>
-                </div>
-              </div>
-              <!-- SVG Newton Heating Curve -->
-              <svg viewBox="0 0 260 44" style="width:100%;height:42px;background:#0c0d12;border-radius:6px;margin-top:6px;border:1px solid var(--border);">
-                <line x1="0" y1="10" x2="260" y2="10" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4,3" />
-                <polyline fill="none" stroke="#ff6b4a" stroke-width="2.5" points="6,38 45,33 90,27 135,21 180,16 225,13 254,11" />
-                <circle cx="254" cy="11" r="3" fill="#22c55e" />
-              </svg>
-              <div class="mini-chip-row" style="margin-top:5px;">
-                <span class="mini-chip" style="background:var(--primary);color:#fff;border-color:var(--primary);">Orta-Az Steak (56°C)</span>
-                <span class="mini-chip">🔥 Isıyı Artır (+7.5°C)</span>
-              </div>
-            </div>
-
-            <div class="mini-card" style="border-color: var(--green);">
-              <div class="mini-card-title">
-                <span>⚖️ BLE Akıllı Tartı (0x181D)</span>
-                <span style="color:var(--amber);">Dara Al (Tare)</span>
-              </div>
-              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:2px;">
-                <div>
-                  <div style="font-size:9px;color:var(--muted);">Hedef: Makarna (400 g)</div>
-                  <div style="font-size:17px;font-weight:900;color:var(--green);">400.0 g</div>
-                </div>
-                <span class="mini-chip" style="color:var(--green);border-color:var(--green);">✅ Tam Gramaj! (0x00 0xA0 0x0F)</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- PHONE SCREEN 3: TAB 3 WI-FI CO-OP -->
-          <div class="phone-mockup">
-            <div class="phone-topbar">
-              <span>3 · Wi-Fi Co-Op (UDP + WS P2P)</span>
-              <span style="color:var(--green);">● SUNUCU AKTİF</span>
-            </div>
-            <div class="phone-tabs">
-              <div class="phone-tab">Cihaz Radarı</div>
-              <div class="phone-tab">Canlı Telemetri</div>
-              <div class="phone-tab active">Wi-Fi Co-Op</div>
-            </div>
-
-            <div class="mini-card" style="border-color: var(--green);">
-              <div class="mini-card-title">
-                <span>🌐 Wi-Fi LAN Co-Op Sunucusu</span>
-                <span style="color:var(--green);">:8765 + :41234</span>
-              </div>
-              <div style="color:var(--muted);font-size:9.5px;">Aktif: <code>ws://192.168.1.42:8765/ws</code> · Oda: <code>SIMMER-2026</code></div>
-              <div class="mini-chip-row">
-                <span class="mini-chip" style="color:var(--green);">UDP MANET (:41234): AKTİF</span>
-                <span class="mini-chip" style="color:var(--accent);">Bağlı Eşler: 1</span>
-                <span class="mini-chip" style="color:var(--amber);">Adım: spicy_vodka_rigatoni:2/4</span>
-              </div>
-            </div>
-
-            <div class="mini-card">
-              <div class="mini-card-title"><span>⚡ Co-Op Canlı Senkron Aksiyonları</span></div>
-              <div class="mini-chip-row">
-                <span class="mini-chip" style="color:var(--amber);">📲 Market İşaretlemesi Simüle Et</span>
-                <span class="mini-chip" style="color:var(--primary);">👨‍🍳 Simulate Peer Cook Step Sync</span>
-              </div>
-            </div>
-
-            <div class="mini-card" style="background:#0e1018;">
-              <div class="mini-card-title"><span>📋 Canlı Paket Günlüğü (Packet Log)</span></div>
-              <div style="font-size:9.3px;color:var(--muted);display:flex;flex-direction:column;gap:3px;">
-                <div><strong style="color:var(--amber);">⇄ Pixel 9 Pro (:41234):</strong> UDP <code>simmer_beacon</code> keşfedildi &rarr; WS bağlandı.</div>
-                <div><strong style="color:var(--primary);">⇄ Pixel 9 Pro (WS :8765):</strong> Cook Mode Sync: Step 2/4 (<code>_pkt_id</code> verified).</div>
-                <div><strong style="color:var(--green);">⇄ Sous-Chef iPhone:</strong> "Sarımsak" SQLite market listesinde işaretlendi!</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-print-footer">
-        <span>UJI · EI-1057 Mobile Networks &amp; Devices — Smart Kitchen Wireless Hub Live Demo &amp; Verification</span>
-        <span>Slide 7 / 8</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 8: CONCLUSION, UJI RUBRIC CHECKLIST & Q&A -->
-    <section class="slide" data-notes='<span class="cue">[SIGNPOSTING: CONCLUSION &amp; Q&amp;A]</span> To conclude and connect all the dots: SimmerLink proves how an offline-first SQLite architecture, native Android and iOS network APIs, BLE 5.0 binary sensor codecs, MANET UDP discovery, and Full-Duplex WebSockets can work together in a real-world mobile product. As Steve Jobs said at Stanford—and as any chef would agree: <strong>"Stay Hungry, Stay Foolish."</strong> Thank you very much for your attention. I am happy to take any questions from the jury.'>
-      <div>
-        <div class="slide-kicker">
-          <span>7 · Conclusion, UJI Rubric Alignment &amp; Defense Q&amp;A</span>
-          <span class="badge badge-green">Thank You · Q&amp;A</span>
-        </div>
-        <h2>"Stay Hungry, Stay Foolish" — Connecting Every Dot</h2>
-        <p class="subtitle" style="margin-bottom: 16px;">Full alignment with the EI-1057 curriculum and UJI English Oral Presentation Rubric:</p>
 
         <div class="grid-2">
           <div class="card">
-            <h3>✅ UJI Oral Presentation Rubric Coverage</h3>
+            <h3>🍳 6 Supported Appliances &amp; Opcodes</h3>
             <ul>
-              <li><strong>Storytelling &amp; Hook (Steve Jobs Framework):</strong> Relatable kitchen &amp; basement dead-zone story &rarr; 4 connected networking dots.</li>
-              <li><strong>Signposting &amp; Structure:</strong> Explicit transitions across Problem &rarr; Stack &rarr; Native API &rarr; UDP/TCP &rarr; BLE &rarr; Visual Demo.</li>
-              <li><strong>EI-1057 Technical Rigor:</strong> Real sockets (<code>RawDatagramSocket</code>, <code>HttpServer</code>, <code>WebSocket</code>), binary <code>ByteData</code> codecs, and Kotlin/Swift <code>MethodChannel</code>.</li>
-              <li><strong>Visual Do's &amp; Don'ts:</strong> High-contrast visual cards, byte frame diagrams, 3-tab mobile UI walkthrough, zero walls of text.</li>
+              <li><strong>Appliances (<code>0x01..0x06</code>):</strong> Convection Oven (50–250&deg;C), Dual-Basket Airfryer (80–200&deg;C), Induction Hob (Levels 1–9), Sous-Vide (&plusmn;0.1&deg;C), Precision Kettle (60–100&deg;C), Range Hood (Fan 1–4 + LED).</li>
+              <li><strong>Opcodes:</strong> <code>0x01 POWER</code> · <code>0x02 SET_TEMP</code> · <code>0x03 SET_TIMER</code> · <code>0x04 SET_MODE</code> · <code>0x05 AUX_TOGGLE</code> · <strong style="color:var(--red);"><code>0x06 EMERGENCY_STOP_ALL</code></strong>.</li>
             </ul>
           </div>
           <div class="card">
-            <h3>💬 Ready for Jury Questions (Q&amp;A Highlights)</h3>
+            <h3>🔍 Engineering Reality: Open vs. Proprietary BLE</h3>
             <ul>
-              <li><strong>Why UDP :41234 + TCP :8765?</strong> 1 UDP subnet broadcast discovers peers in &lt;2ms without 254 TCP handshakes; WebSocket guarantees ordered sync.</li>
-              <li><strong>How do you prevent WebSocket echo storms?</strong> Bounded 256-entry <code>_seenPacketIds</code> ring buffer + <code>_outboundSocketsByEndpoint</code> socket reuse.</li>
-              <li><strong>Why binary GATT <code>0x2A6E</code>/<code>0x2A9D</code> instead of JSON?</strong> Fits inside the 20-byte BLE ATT MTU (2–3 bytes vs. 35+ bytes JSON), saving 90% radio airtime.</li>
+              <li><strong>Direct Hardware Control:</strong> Works natively with standard SIG <code>0x181A/0x181D</code> sensors, our <strong>ESP32 <code>0xFFE0</code> Relay Hub</strong>, and any open writable BLE device via our <strong>Raw GATT HEX Writer</strong>.</li>
+              <li><strong>Commercial Vendor Caveat:</strong> Closed ecosystems (Bosch Home Connect, Philips) use proprietary encrypted cloud/BLE handshakes, which our clean transport abstraction isolates cleanly.</li>
             </ul>
           </div>
+        </div>
+      </div>
+
+      <div class="slide-print-footer">
+        <span>UJI · EI-1057 Mobile Networks &amp; Devices — 8-Byte XOR-Verified BLE GATT 0xFFE0 Appliance Protocol</span>
+        <span>Slide 9 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: ESP32 HARDWARE FIRMWARE (11:35 - 12:45) ==================== -->
+    <section class="slide" data-notes='<span class="cue">[11:35–12:45 · SIGNPOSTING: EMBEDDED IOT FIRMWARE]</span> To prove that our 8-byte BLE protocol is not merely theoretical, we wrote the complete embedded C++ firmware for an ESP32-S3 microcontroller in iot_firmware/esp32_smart_kitchen_node.ino. As shown in this hardware architecture diagram, the ESP32 operates as a Dual-Mode Node: it hosts all three BLE GATT services simultaneously—0x181A, 0x181D, and 0xFFE0—validates the magic byte 0xA5 and XOR checksum in an interrupt-safe callback, drives seven GPIO relay outputs including an instant Emergency Stop kill-switch, and bridges live JSON telemetry to the mobile phone’s HTTP /telemetry endpoint over Wi-Fi.'>
+      <div>
+        <div class="slide-kicker">
+          <span>9 · Dual-Mode Embedded IoT Node (iot_firmware/esp32_smart_kitchen_node.ino)</span>
+          <span class="badge badge-amber">245 LOC C++ · 7 GPIO Relays</span>
+        </div>
+        <h2>ESP32-S3 BLE 5.0 GATT Server + Wi-Fi Relay Hardware Node</h2>
+        <p class="subtitle" style="margin-bottom: 12px;">Bridging mobile BLE GATT commands directly to opto-isolated physical appliance relays:</p>
+
+        <!-- SVG Hardware Block Diagram -->
+        <div class="diagram-box" style="margin-bottom: 12px; padding: 12px;">
+          <svg viewBox="0 0 1080 150" style="width:100%;height:142px;">
+            <!-- Phone Node -->
+            <rect x="16" y="20" width="230" height="110" rx="12" fill="#1b2030" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="131" y="46" fill="#38bdf8" font-size="12.5" font-weight="900" text-anchor="middle">Android / iOS Phone</text>
+            <text x="131" y="68" fill="#f8fafc" font-size="10.5" text-anchor="middle">SimmerLink GATT Central</text>
+            <text x="131" y="88" fill="#94a3b8" font-size="10" text-anchor="middle">• Writes 8B Frame &rarr; 0xFF01</text>
+            <text x="131" y="106" fill="#94a3b8" font-size="10" text-anchor="middle">• Subscribes 0x2902 CCCD</text>
+
+            <!-- Wireless Links -->
+            <line x1="250" y1="54" x2="405" y2="54" stroke="#a855f7" stroke-width="2.2" marker-end="url(#arrow)"/>
+            <text x="328" y="45" fill="#a855f7" font-size="10" font-weight="800" text-anchor="middle">BLE 5.0 GATT (0xFFE0)</text>
+
+            <line x1="405" y1="98" x2="250" y2="98" stroke="#22c55e" stroke-width="2.2" marker-end="url(#arrow)"/>
+            <text x="328" y="116" fill="#22c55e" font-size="10" font-weight="800" text-anchor="middle">BLE Notify + HTTP :8765</text>
+
+            <!-- ESP32 MCU -->
+            <rect x="410" y="12" width="295" height="126" rx="12" fill="#171d2b" stroke="#f59e0b" stroke-width="2"/>
+            <text x="557" y="36" fill="#f59e0b" font-size="13" font-weight="900" text-anchor="middle">ESP32-S3 Smart Kitchen Node</text>
+            <text x="557" y="56" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">KitchenControlWriteCallbacks::onWrite()</text>
+            <text x="557" y="76" fill="#94a3b8" font-size="10" text-anchor="middle">1. Verify raw[0] == 0xA5 &amp; XOR Checksum</text>
+            <text x="557" y="94" fill="#94a3b8" font-size="10" text-anchor="middle">2. Switch Opcode (Power / Temp / E-Stop)</text>
+            <text x="557" y="112" fill="#94a3b8" font-size="10" text-anchor="middle">3. Echo 8-Byte ACK on Notify Char 0xFF02</text>
+            <text x="557" y="128" fill="#22c55e" font-size="9.5" font-weight="800" text-anchor="middle">Auto Re-Advertise on BLE Disconnect</text>
+
+            <line x1="709" y1="75" x2="775" y2="75" stroke="#ff6b4a" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+            <!-- GPIO Relays -->
+            <rect x="780" y="12" width="284" height="126" rx="12" fill="#1b2030" stroke="#ff6b4a" stroke-width="1.8"/>
+            <text x="922" y="35" fill="#ff6b4a" font-size="12" font-weight="900" text-anchor="middle">7 Opto-Isolated GPIO Outputs</text>
+            <text x="922" y="56" fill="#cbd5e1" font-size="10" text-anchor="middle">GPIO 25: Oven Relay · GPIO 26: Airfryer</text>
+            <text x="922" y="73" fill="#cbd5e1" font-size="10" text-anchor="middle">GPIO 27: Induction Hob · GPIO 14: Sous-Vide</text>
+            <text x="922" y="90" fill="#cbd5e1" font-size="10" text-anchor="middle">GPIO 12: Smart Kettle · GPIO 13: Hood Fan</text>
+            <text x="922" y="107" fill="#f59e0b" font-size="10" font-weight="700" text-anchor="middle">GPIO 33: Hood Hob LED + MAX6675 + HX711</text>
+            <text x="922" y="126" fill="#ef4444" font-size="9.5" font-weight="800" text-anchor="middle">Opcode 0x06 Forces ALL Pins LOW Instantly</text>
+          </svg>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>🛡 Hardware Fail-Safe &amp; XOR Verification</h3>
+            <p>If RF interference flips a bit in transit, the ESP32 rejects the frame before touching any GPIO pin and never leaves a high-wattage heating element in an undefined state.</p>
+          </div>
+          <div class="card">
+            <h3>🔁 Closed-Loop State Echo (<code>0xFF02</code>)</h3>
+            <p>After switching a relay, the ESP32 pushes the 8-byte status frame back over <code>0xFF02</code> (<code>BLE2902</code> Notify), updating all connected phones in real time.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-print-footer">
+        <span>UJI · EI-1057 Mobile Networks &amp; Devices — ESP32-S3 Embedded BLE GATT Server &amp; GPIO Relay Firmware</span>
+        <span>Slide 10 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: MANET UDP vs FULL-DUPLEX WEBSOCKET (12:45 - 14:05) ==================== -->
+    <section class="slide" data-notes='<span class="cue">[12:45–14:05 · SIGNPOSTING: MANET UDP &amp; WEBSOCKET P2P]</span> Moving from short-range BLE hardware to phone-to-phone collaboration on a local Wi-Fi network: why did we combine UDP and TCP in LanSyncAndBleCodecEngine? Because TCP requires a unicast three-way handshake, discovering a roommate’s phone via TCP would require scanning all 254 subnet IP addresses, triggering OS firewall rate limits. Instead, Phase 1 broadcasts a 98-byte UDP simmer_beacon datagram on Port 41234 every four seconds to both 255.255.255.255 and the directed /24 subnet broadcast address. The moment a peer hears that beacon, Phase 2 opens a single persistent Full-Duplex WebSocket on Port 8765—protected against mutual relay echo storms by a 256-entry _seenPacketIds ring buffer.'>
+      <div>
+        <div class="slide-kicker">
+          <span>10 · Local Multi-Phone Collaboration (MANET UDP :41234 + TCP WebSocket :8765)</span>
+          <span class="badge badge-green">Sub-10 ms P2P · Echo-Loop Safe</span>
+        </div>
+        <h2>Two-Phase Local Co-Op Protocol: UDP Discovery &rarr; WebSocket Sync</h2>
+        <p class="subtitle" style="margin-bottom: 12px;">Zero-configuration discovery combined with ordered, deduplicated full-duplex state replication:</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge badge-accent">Phase 1 · MANET Zero-Config Discovery</span>
+            <h3 style="margin-top:8px;">UDP Broadcast (<code>RawDatagramSocket</code> :41234)</h3>
+            <ul>
+              <li>Binds <code>0.0.0.0:41234</code> with <code>reuseAddress: true</code> &amp; <code>broadcastEnabled: true</code>.</li>
+              <li>Transmits every <strong>4 s</strong> to both <code>255.255.255.255:41234</code> and computed <code>/24</code> directed broadcast (<code>192.168.x.255</code>) for Android <code>wlan0</code>/hotspot compatibility:
+                <br/><code>{"type":"simmer_beacon","ip":"192.168.1.42","port":8765,"room":"SIMMER-2026"}</code></li>
+              <li><strong>Efficiency:</strong> 1 connectionless datagram discovers the subnet in <strong>&lt; 2 ms</strong> vs. 254 TCP SYN scans.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-green">Phase 2 · Reliable State Replication</span>
+            <h3 style="margin-top:8px;">Full-Duplex WebSocket &amp; HTTP Fallback (:8765)</h3>
+            <ul>
+              <li>Auto-upgrades to <code>ws://&lt;peer-ip&gt;:8765/ws</code> (with automatic <code>POST /sync</code> HTTP fallback if WebSockets are blocked).</li>
+              <li><strong> Synchronized Payloads:</strong> <code>shopping_toggle</code> (updates local SQLite grocery checkoffs), <code>cook_step_sync</code> (live recipe step alignment), and <code>appliance_command</code>.</li>
+              <li><strong>Echo-Storm Prevention:</strong> Every packet receives a unique <code>_pkt_id</code> checked against a 256-ID <code>_seenPacketIds</code> ring buffer + <code>_outboundSocketsByEndpoint</code> socket reuse.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Mini Sequence Visual -->
+        <div class="diagram-box" style="margin-top: 12px; padding: 9px 16px;">
+          <svg viewBox="0 0 1060 54" style="width:100%;height:50px;">
+            <text x="15" y="22" fill="#38bdf8" font-size="11" font-weight="800">Phone A (Android Host)</text>
+            <text x="15" y="40" fill="#94a3b8" font-size="10">192.168.1.42:8765</text>
+
+            <line x1="175" y1="18" x2="465" y2="18" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+            <text x="320" y="13" fill="#f59e0b" font-size="10" font-weight="800" text-anchor="middle">1. UDP :41234 simmer_beacon</text>
+
+            <line x1="465" y1="38" x2="175" y2="38" stroke="#22c55e" stroke-width="2" marker-end="url(#arrow)"/>
+            <text x="320" y="50" fill="#22c55e" font-size="10" font-weight="800" text-anchor="middle">2. TCP Upgrade ws://192.168.1.42:8765/ws</text>
+
+            <rect x="475" y="7" width="165" height="40" rx="8" fill="#1b2030" stroke="#22c55e"/>
+            <text x="557" y="24" fill="#f8fafc" font-size="10.5" font-weight="800" text-anchor="middle">Phone B (iPhone Peer)</text>
+            <text x="557" y="39" fill="#22c55e" font-size="9.5" text-anchor="middle">_seenPacketIds Dedupe</text>
+
+            <line x1="648" y1="27" x2="835" y2="27" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+            <text x="741" y="19" fill="#38bdf8" font-size="10" font-weight="800" text-anchor="middle">3. &lt;10ms JSON Delta</text>
+
+            <rect x="842" y="7" width="205" height="40" rx="8" fill="#1b2030" stroke="#ff6b4a"/>
+            <text x="944" y="24" fill="#ff6b4a" font-size="10.5" font-weight="800" text-anchor="middle">Both SQLite DBs Updated</text>
+            <text x="944" y="39" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Zero Echo Loop Verified</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="slide-print-footer">
+        <span>UJI · EI-1057 Mobile Networks &amp; Devices — MANET UDP Discovery &amp; Full-Duplex WebSocket Co-Op Engine</span>
+        <span>Slide 11 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: WWAN AI & MOBILE 60FPS PERFORMANCE (14:05 - 15:10) ==================== -->
+    <section class="slide" data-notes='<span class="cue">[14:05–15:10 · SIGNPOSTING: CLOUD AI &amp; PERFORMANCE ENGINEERING]</span> At the top of our network stack sits Layer 5: Wide-Area HTTPS Cloud AI powered by Google Gemini 2.5 Flash. Rather than parsing fragile free-form text, GeminiSchemas enforces a strict JSON Schema contract so fridge photos and social video links convert directly into typed SQLite recipes filtered by our Allergen Shield. Equally important for mobile engineering is runtime smoothness: on the right, you see six targeted optimizations we applied—including bounded 480-by-280 GPU texture decoding, lazy ListView builders, InkRipple shader elimination, and dirty-checked physics ticks—achieving locked 60-fps scrolling on mid-range Android hardware.'>
+      <div>
+        <div class="slide-kicker">
+          <span>11 · WWAN Multimodal Cloud AI &amp; Mobile 60 FPS Optimization</span>
+          <span class="badge badge-amber">Gemini 2.5 Flash · Locked 60 FPS</span>
+        </div>
+        <h2>Strict-Schema Multimodal AI &amp; Mobile GPU/CPU Optimization</h2>
+        <p class="subtitle" style="margin-bottom: 12px;">Combining wide-area generative vision with deterministic mobile frame-time engineering (&lt; 16.6 ms/frame):</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>✨ WWAN Cloud AI (<code>GeminiRecipeServiceImpl</code>)</h3>
+            <ul>
+              <li><strong>Strict Structured Outputs (<code>GeminiSchemas</code>):</strong> Enforces typed JSON enums for <code>MeasurementUnit</code>, <code>AisleCategory</code>, macros, sensory cues, and step timers over TLS 1.3 HTTPS.</li>
+              <li><strong>3 Multimodal Flows:</strong> Fridge Photo Ingredient Vision, Social Reel/TikTok Recipe Importer, and context-aware AI Sous-Chef substitutions.</li>
+              <li><strong>Allergen Shield Integration:</strong> Automatically injects the user's offline <code>PersonalTasteProfile</code> (allergies, diet, oven-free equipment) into every prompt.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>🚀 6 Mobile Performance Optimizations Applied</h3>
+            <ul>
+              <li><strong>BLE Scan Throttling:</strong> 900 ms/MAC native filter + 3 dBm Riverpod deadband stops UI rebuild storms.</li>
+              <li><strong>Dirty-Checked 1 Hz Physics:</strong> Skips state emission when all appliances are idle at ambient temperature.</li>
+              <li><strong>Lazy Viewport Rendering:</strong> <code>ListView.builder</code> (<code>cacheExtent: 260</code>) + <code>RepaintBoundary</code> per card.</li>
+              <li><strong>GPU Texture &amp; Shader Tuning:</strong> Bounded hero decode (<code>cacheWidth: 480, cacheHeight: 280</code>, &minus;55% VRAM), memoized search filter, and <code>InkRipple</code> replacing janky <code>InkSparkle</code> SkSL compilation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top: 12px;">
+          <div class="card" style="text-align:center;padding:10px;">
+            <div class="metric-big" style="color:var(--green);">&lt; 16.6 ms</div>
+            <p>Frame Time (60 FPS AOT)</p>
+          </div>
+          <div class="card" style="text-align:center;padding:10px;">
+            <div class="metric-big" style="color:var(--accent);">&minus;55%</div>
+            <p>GPU Image Texture Memory</p>
+          </div>
+          <div class="card" style="text-align:center;padding:10px;">
+            <div class="metric-big" style="color:var(--purple);">900 ms</div>
+            <p>Per-MAC BLE Scan Throttle</p>
+          </div>
+          <div class="card" style="text-align:center;padding:10px;">
+            <div class="metric-big" style="color:var(--primary);">98.7%</div>
+            <p>Font Icon Tree-Shaking</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-print-footer">
+        <span>UJI · EI-1057 Mobile Networks &amp; Devices — Multimodal Cloud AI &amp; Mobile Performance Optimization</span>
+        <span>Slide 12 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: 4-TAB VISUAL WALKTHROUGH & 155 TESTS (15:10 - 16:40) ==================== -->
+    <section class="slide" data-notes='<span class="cue">[15:10–16:40 · SIGNPOSTING: LIVE 4-TAB WALKTHROUGH &amp; VERIFICATION]</span> Let us now walk through all four tabs of our Smart Kitchen Wireless Hub—shown here in 100 percent English exactly as they render on our Android Release APK—alongside our verification metrics. First, on Device Radar, we run a real BLE 5.0 hardware scan, bind an ESP32 node, and inspect live Kotlin radio diagnostics. Second, on Appliances, we toggle our Smart Convection Oven and Airfryer, dispatching XOR-verified 8-byte HEX frames with an instant STOP ALL kill-switch. Third, on Live Telemetry, we plot Newton heating curves on GATT 0x2A6E and tare our 0.1-gram scale on 0x2A9D. Fourth, on Wi-Fi Co-Op, we start Port 8765 WebSockets and Port 41234 UDP MANET discovery, synchronizing grocery items and cooking steps live.'>
+      <div>
+        <div class="slide-kicker">
+          <span>12 · Smart Kitchen Wireless Hub — 4-Tab Visual Walkthrough &amp; Verification</span>
+          <div>
+            <span class="badge badge-green">app-release.apk (59 MB AOT)</span>
+            <span class="badge badge-accent" style="margin-left:5px;">0 Analyzer Issues</span>
+            <span class="badge badge-primary" style="margin-left:5px;">155 / 155 Tests Passing</span>
+          </div>
+        </div>
+        <h2 style="margin-bottom: 8px;">Live 4-Tab Walkthrough: Radar · Appliances · Telemetry · Wi-Fi Co-Op</h2>
+
+        <div class="grid-4">
+          <!-- TAB 1: DEVICE RADAR -->
+          <div class="phone-mockup">
+            <div class="phone-topbar">
+              <span>1 · Device Radar</span>
+              <span style="color:var(--green);">● 3 Active</span>
+            </div>
+            <div class="phone-tabs-4">
+              <div class="phone-tab active">Radar</div>
+              <div class="phone-tab">Appliances</div>
+              <div class="phone-tab">Telemetry</div>
+              <div class="phone-tab">Co-Op</div>
+            </div>
+            <div class="mini-card" style="border-color: var(--accent);">
+              <div class="mini-card-title">
+                <span>🔵 Real BLE 5.0 Scanner</span>
+                <span style="color:var(--green);">Connected</span>
+              </div>
+              <div style="color:var(--muted);font-size:8.8px;">SimmerLink-ESP32-Hub · -47 dBm</div>
+              <div class="mini-chip-row">
+                <span class="mini-chip" style="color:var(--green);">0xFFE0 Control</span>
+                <span class="mini-chip" style="color:var(--accent);">Raw GATT Write</span>
+              </div>
+            </div>
+            <div class="mini-card" style="border-color: var(--green);">
+              <div class="mini-card-title">
+                <span>🌡 Probe Pro (0x181A)</span>
+                <span style="color:var(--green);">Connected ✓</span>
+              </div>
+              <div class="mini-chip-row">
+                <span class="mini-chip" style="color:var(--amber);">BLE 5.0</span>
+                <span class="mini-chip">-52 dBm · 🔋 94%</span>
+              </div>
+            </div>
+            <div class="mini-card" style="background:#131826;border-color:var(--amber);">
+              <div class="mini-card-title"><span style="color:var(--amber);">📡 Native OS Radio API</span></div>
+              <div class="mini-chip-row">
+                <span class="mini-chip" style="color:var(--green);">WIFI · 866 Mbps (5 GHz)</span>
+                <span class="mini-chip">192.168.1.42 · BT: ON</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: APPLIANCES -->
+          <div class="phone-mockup">
+            <div class="phone-topbar">
+              <span>2 · Appliances (0xFFE0)</span>
+              <span style="color:var(--red);font-weight:900;">STOP ALL</span>
+            </div>
+            <div class="phone-tabs-4">
+              <div class="phone-tab">Radar</div>
+              <div class="phone-tab active">Appliances</div>
+              <div class="phone-tab">Telemetry</div>
+              <div class="phone-tab">Co-Op</div>
+            </div>
+            <div class="mini-card" style="border-color: var(--primary);">
+              <div class="mini-card-title">
+                <span>🔥 Smart Convection Oven</span>
+                <span style="color:var(--green);">ON ●</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:9.2px;margin-top:2px;">
+                <span style="color:var(--muted);">Live: 164.5&deg;C</span>
+                <strong style="color:var(--primary);">Target: 180&deg;C</strong>
+              </div>
+              <div class="mini-chip-row">
+                <span class="mini-chip" style="color:var(--green);">PREHEATING</span>
+                <span class="mini-chip" style="color:var(--amber);">⏱ 24:18</span>
+              </div>
+            </div>
+            <div class="mini-card" style="border-color: var(--green);">
+              <div class="mini-card-title">
+                <span>🍟 Dual-Basket Airfryer</span>
+                <span style="color:var(--green);">BLE HW</span>
+              </div>
+              <div style="color:var(--muted);font-size:8.8px;">Air Fry · 195&deg;C · Shake Reminder</div>
+            </div>
+            <div class="mini-card" style="background:#0e1018;">
+              <div class="mini-card-title"><span>📤 BLE GATT Binary TX Log</span></div>
+              <div style="font-family:monospace;font-size:8.6px;color:var(--amber);">
+                [BLE HW] A5 01 02 01 08 07 00 A8<br/>
+                [BLE HW] A5 02 01 01 9E 07 00 3E
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: LIVE TELEMETRY -->
+          <div class="phone-mockup">
+            <div class="phone-topbar">
+              <span>3 · Live Telemetry</span>
+              <span style="color:var(--green);">● LIVE STREAM</span>
+            </div>
+            <div class="phone-tabs-4">
+              <div class="phone-tab">Radar</div>
+              <div class="phone-tab">Appliances</div>
+              <div class="phone-tab active">Telemetry</div>
+              <div class="phone-tab">Co-Op</div>
+            </div>
+            <div class="mini-card" style="border-color: var(--primary);">
+              <div class="mini-card-title">
+                <span>🌡 Meat Probe (0x2A6E)</span>
+                <span style="color:var(--amber);">56&deg;C Target</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                <span style="font-size:16px;font-weight:900;color:var(--primary);">54.2&deg;C</span>
+                <span style="font-size:8.8px;color:var(--green);">ETA: 0m 08s</span>
+              </div>
+              <svg viewBox="0 0 220 36" style="width:100%;height:32px;background:#0b0d13;border-radius:5px;margin-top:4px;border:1px solid var(--border);">
+                <line x1="0" y1="8" x2="220" y2="8" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,3" />
+                <polyline fill="none" stroke="#ff6b4a" stroke-width="2.2" points="5,31 42,27 82,22 125,17 170,12 214,9" />
+              </svg>
+            </div>
+            <div class="mini-card" style="border-color: var(--green);">
+              <div class="mini-card-title">
+                <span>⚖️ Smart Scale (0x2A9D)</span>
+                <span style="color:var(--amber);">Tare (0.0g)</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                <span style="font-size:15px;font-weight:900;color:var(--green);">400.0 g</span>
+                <span class="mini-chip" style="color:var(--green);">✅ Target Reached</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: WI-FI CO-OP -->
+          <div class="phone-mockup">
+            <div class="phone-topbar">
+              <span>4 · Wi-Fi Co-Op</span>
+              <span style="color:var(--green);">● HOST :8765</span>
+            </div>
+            <div class="phone-tabs-4">
+              <div class="phone-tab">Radar</div>
+              <div class="phone-tab">Appliances</div>
+              <div class="phone-tab">Telemetry</div>
+              <div class="phone-tab active">Co-Op</div>
+            </div>
+            <div class="mini-card" style="border-color: var(--green);">
+              <div class="mini-card-title">
+                <span>🌐 LAN Co-Op Server</span>
+                <span style="color:var(--green);">ACTIVE</span>
+              </div>
+              <div style="color:var(--muted);font-size:8.6px;"><code>ws://192.168.1.42:8765/ws</code></div>
+              <div class="mini-chip-row">
+                <span class="mini-chip" style="color:var(--green);">UDP MANET :41234</span>
+                <span class="mini-chip" style="color:var(--accent);">Peers: 1</span>
+              </div>
+            </div>
+            <div class="mini-card" style="background:#0e1018;">
+              <div class="mini-card-title"><span>📋 Live Packet Inspector</span></div>
+              <div style="font-size:8.5px;color:var(--muted);display:flex;flex-direction:column;gap:3px;">
+                <div><strong style="color:var(--amber);">⇄ UDP :41234:</strong> Peer Galaxy S25 discovered.</div>
+                <div><strong style="color:var(--primary);">⇄ WS :8765:</strong> Cook Sync <code>rigatoni:2/4</code></div>
+                <div><strong style="color:var(--green);">⇄ WS :8765:</strong> "Garlic" checked in SQLite!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-print-footer">
+        <span>UJI · EI-1057 Mobile Networks &amp; Devices — 4-Tab Smart Kitchen Hub Visual Walkthrough &amp; 155 Passing Tests</span>
+        <span>Slide 13 / 14</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 14: CONCLUSION & Q&A (16:40 - 17:45) ==================== -->
+    <section class="slide" data-notes='<span class="cue">[16:40–17:45 · SIGNPOSTING: CONCLUSION &amp; OPENING Q&amp;A]</span> That brings us to the conclusion of our presentation. Looking back, SimmerLink connects every dot we explored in EI-1057: from Android ART compilation, SQLite WAL offline resilience, and native Kotlin and Swift radio bridges, to custom BLE 5.0 GATT sensor and 8-byte XOR appliance protocols, ESP32 relay firmware, MANET UDP zero-config discovery, and Full-Duplex WebSockets—all verified by 155 automated tests and a locked 60-fps AOT Release APK. As Steve Jobs famously concluded at Stanford—words that could not fit a smart culinary project better: <strong>"Stay Hungry, Stay Foolish."</strong> Thank you very much for your attention. We would now be delighted to answer your questions.'>
+      <div>
+        <div class="slide-kicker">
+          <span>13 · Conclusion, EI-1057 Learning Outcomes &amp; Jury Defense</span>
+          <span class="badge badge-green">Thank You · Questions?</span>
+        </div>
+        <h2>"Stay Hungry, Stay Foolish" — Connecting Every EI-1057 Dot</h2>
+        <p class="subtitle" style="margin-bottom: 14px;">Summary of engineering contributions and alignment with EI-1057 learning outcomes (<code>EIC.3.1 – EIC.3.5</code>):</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>✅ Core Engineering Takeaways</h3>
+            <ul>
+              <li><strong>Offline-First Mobile Resilience:</strong> Relational SQLite WAL + Wall-Clock lifecycle timers deliver 0-bps reliability and 0.0 s lock-screen drift.</li>
+              <li><strong>Full-Stack BLE 5.0 GATT Hardware Control:</strong> Custom Kotlin &amp; Swift BLE Central (900 ms scan throttle) supporting SIG <code>0x181A</code>/<code>0x181D</code> sensors, 8-byte XOR <code>0xFFE0</code> appliance actuation, and C++ ESP32 relay firmware.</li>
+              <li><strong>Zero-Config Local Collaboration:</strong> MANET UDP Broadcast (<code>:41234</code>) + <code>MulticastLock</code> + deduplicated Full-Duplex WebSockets (<code>:8765</code>).</li>
+              <li><strong>Production Quality:</strong> Clean 18-file modular wireless architecture, 59 MB ARM64 AOT Release APK, <code>0</code> lints, and <strong>155 / 155 passing tests</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>💬 Ready for Technical Discussion &amp; Live Demo</h3>
+            <ul>
+              <li><strong>Why UDP :41234 + TCP WebSocket :8765?</strong> 1 connectionless subnet broadcast (&lt;2 ms) vs. 254 TCP handshakes; WebSocket guarantees ordered full-duplex sync.</li>
+              <li><strong>How are BLE MTU &amp; RF integrity handled?</strong> 2B, 3B, and 8B binary frames fit inside the 20-byte ATT payload with <code>0xA5</code> sync + XOR checksum validation.</li>
+              <li><strong>How are WebSocket relay storms prevented?</strong> Bounded 256-ID <code>_seenPacketIds</code> ring buffer + <code>_outboundSocketsByEndpoint</code> socket reuse.</li>
+              <li><strong>Why AOT Release over Debug JIT?</strong> Native ARM64 machine code + throttled BLE events eliminate UI frame drops on mid-range phones.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 14px; text-align: center; background: linear-gradient(90deg, #151927, #1f2438); border-color: var(--primary);">
+          <strong style="font-size: 16px; color: var(--text);">Thank You for Your Attention!</strong>
+          <span style="font-size: 14px; color: var(--primary); font-weight: 800; margin-left: 12px;">We welcome any questions from Professor Marín and the audience.</span>
         </div>
       </div>
 
       <div class="slide-print-footer">
         <span>UJI · EI-1057 Mobile Networks &amp; Devices — Conclusion &amp; Jury Q&amp;A Defense</span>
-        <span>Slide 8 / 8</span>
+        <span>Slide 14 / 14</span>
       </div>
     </section>
+
   </main>
 
   <aside class="speaker-drawer" id="speakerDrawer">
     <div class="speaker-header">
-      <span>🎙 English Speaker Script &amp; Delivery Cues (UJI Rubric Aligned)</span>
-      <span>Keys: [← / →] Navigate · [S] Toggle Script · [T] Start/Pause Timer · [P] Print PDF</span>
+      <span>🎙 English Speaker Notes &amp; Rubric Delivery Cues (Target: 17 Minutes)</span>
+      <span>Keys: [← / →] Navigate · [S] Toggle Notes · [T] Start/Pause Timer · [P] Export PDF</span>
     </div>
     <div class="speaker-text" id="speakerText"></div>
   </aside>
@@ -1075,13 +1565,17 @@
           timerSeconds++;
           const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
           const s = String(timerSeconds % 60).padStart(2, '0');
-          document.getElementById('timerDisplay').textContent = `⏱ ${m}:${s} / 10:00`;
+          document.getElementById('timerDisplay').textContent = `⏱ ${m}:${s} / 17:00`;
         }, 1000);
       }
     }
 
     function updateBleBytes() {
-      const tempC = parseFloat(document.getElementById('tempInput').value || '0');
+      const tempEl = document.getElementById('tempInput');
+      const weightEl = document.getElementById('weightInput');
+      if (!tempEl || !weightEl) return;
+
+      const tempC = parseFloat(tempEl.value || '0');
       let rawTemp = Math.round(tempC * 100);
       if (rawTemp < -32768) rawTemp = -32768;
       if (rawTemp > 32767) rawTemp = 32767;
@@ -1091,10 +1585,10 @@
       document.getElementById('tempBytesBox').innerHTML = `
         <div class="byte-cell"><div class="hex">${tLsb}</div><div class="label">LSB (Byte 0)</div></div>
         <div class="byte-cell"><div class="hex">${tMsb}</div><div class="label">MSB (Byte 1)</div></div>
-        <div class="byte-cell"><div class="hex" style="color:var(--green);">${rawTemp}</div><div class="label">Raw int16</div></div>
+        <div class="byte-cell"><div class="hex" style="color:var(--green);">${rawTemp}</div><div class="label">int16 (&times;0.01&deg;C)</div></div>
       `;
 
-      const weightG = Math.max(0, parseFloat(document.getElementById('weightInput').value || '0'));
+      const weightG = Math.max(0, parseFloat(weightEl.value || '0'));
       const rawWeight = Math.min(65535, Math.round(weightG * 10));
       const wLsb = '0x' + (rawWeight & 0xFF).toString(16).toUpperCase().padStart(2, '0');
       const wMsb = '0x' + ((rawWeight >> 8) & 0xFF).toString(16).toUpperCase().padStart(2, '0');

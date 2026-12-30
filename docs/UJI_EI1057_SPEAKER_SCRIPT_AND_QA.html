@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>SimmerLink — UJI EI-1057 Speaker Script &amp; Jury Q&amp;A Defense Bank</title>
+  <title>SimmerLink — UJI EI-1057 17-Minute Speaker Script, Pronunciation Guide &amp; Jury Q&amp;A</title>
   <style>
     @page {
       size: A4 portrait;
-      margin: 14mm 15mm;
+      margin: 13mm 14mm;
     }
 
     * {
@@ -21,35 +21,74 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: #0f172a;
       background: #ffffff;
-      font-size: 10.5pt;
+      font-size: 10pt;
       line-height: 1.48;
     }
 
     .doc-header {
       background: #0f172a;
       color: #f8fafc;
-      padding: 16px 20px;
+      padding: 15px 18px;
       border-radius: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border-left: 6px solid #ff6b4a;
     }
 
     .doc-header h1 {
-      font-size: 16pt;
+      font-size: 15pt;
       font-weight: 900;
       margin-bottom: 4px;
     }
 
     .doc-header p {
-      font-size: 9.5pt;
+      font-size: 9.2pt;
       color: #cbd5e1;
+    }
+
+    .rubric-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .info-card {
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0284c7;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 9.1pt;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .info-card h3 {
+      font-size: 10pt;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .part-divider {
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 10pt;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 12px 0 8px 0;
+      display: flex;
+      justify-content: space-between;
+      page-break-after: avoid;
+      break-after: avoid;
     }
 
     .slide-block {
       border: 1px solid #cbd5e1;
       border-radius: 9px;
-      padding: 11px 14px;
-      margin-bottom: 10px;
+      padding: 10px 13px;
+      margin-bottom: 9px;
       background: #f8fafc;
       page-break-inside: avoid;
       break-inside: avoid;
@@ -60,12 +99,13 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 5px;
-      margin-bottom: 7px;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      gap: 8px;
     }
 
     .slide-title {
-      font-size: 11pt;
+      font-size: 10.6pt;
       font-weight: 800;
       color: #0f172a;
     }
@@ -73,10 +113,11 @@
     .time-badge {
       background: #ff6b4a;
       color: #ffffff;
-      font-size: 8.5pt;
+      font-size: 8.2pt;
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .cue {
@@ -84,9 +125,22 @@
       background: #fef3c7;
       color: #b45309;
       border: 1px solid #f59e0b;
-      font-size: 8pt;
+      font-size: 7.6pt;
       font-weight: 800;
-      padding: 1px 6px;
+      padding: 0.5px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    .signpost {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #38bdf8;
+      font-size: 7.6pt;
+      font-weight: 800;
+      padding: 0.5px 5px;
       border-radius: 4px;
       text-transform: uppercase;
       margin-right: 4px;
@@ -107,25 +161,26 @@
       color: #0f172a;
       padding: 1px 4px;
       border-radius: 4px;
-      font-size: 9pt;
+      font-size: 8.8pt;
     }
 
     .qa-section-title {
-      font-size: 13pt;
+      font-size: 12.5pt;
       font-weight: 900;
       color: #0f172a;
       margin: 14px 0 8px 0;
       padding-bottom: 4px;
       border-bottom: 2px solid #ff6b4a;
       page-break-after: avoid;
+      break-after: avoid;
     }
 
     .qa-card {
       border: 1px solid #94a3b8;
       border-left: 4px solid #0284c7;
       border-radius: 8px;
-      padding: 10px 14px;
-      margin-bottom: 9px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
       background: #ffffff;
       page-break-inside: avoid;
       break-inside: avoid;
@@ -134,127 +189,272 @@
     .qa-q {
       font-weight: 800;
       color: #0369a1;
-      margin-bottom: 4px;
-      font-size: 10.2pt;
+      margin-bottom: 3px;
+      font-size: 9.8pt;
     }
 
     .qa-a {
       color: #1e293b;
-      font-size: 9.8pt;
+      font-size: 9.4pt;
     }
   </style>
 </head>
 <body>
 
   <div class="doc-header">
-    <h1>SimmerLink — Word-for-Word English Speaker Script &amp; Jury Q&amp;A Guide</h1>
-    <p>Universitat Jaume I (UJI) · EI-1057 (<em>Mobile Networks &amp; Devices</em>) · Companion Script for <code>UJI_EI1057_ENGLISH_PRESENTATION.pdf</code> (Slides 1–8)</p>
+    <h1>SimmerLink — 17-Minute English Speaker Script, Pronunciation Guide &amp; Jury Q&amp;A</h1>
+    <p>Universitat Jaume I (UJI) · EI-1057 (<em>Mobile Networks &amp; Devices</em>) · Aligned with <code>oralenglish rubric_02.pdf</code> &amp; <code>TheLanguageofPresentationsResources.pdf</code> (Slides 1–14 · ~2,380 Words)</p>
+  </div>
+
+  <!-- RUBRIC & PRONUNCIATION CHEAT SHEET -->
+  <div class="rubric-box">
+    <div class="info-card">
+      <h3>🗣 Pronunciation &amp; Voice Guide (Rubric: 10/10 Pronunciation)</h3>
+      <p>• <strong>SQLite:</strong> <em>"es-kyoo-LAIT"</em> &nbsp;|&nbsp; <strong>GATT:</strong> <em>"GAT"</em> (rhymes with cat)<br/>
+         • <strong>Peripheral:</strong> <em>"puh-RIF-uh-rul"</em> &nbsp;|&nbsp; <strong>Characteristic:</strong> <em>"kar-ik-tuh-RIS-tik"</em><br/>
+         • <strong>Endian:</strong> <em>"EN-dee-un"</em> &nbsp;|&nbsp; <strong>Datagram:</strong> <em>"DAY-tuh-gram"</em><br/>
+         • <strong>Thermodynamics:</strong> <em>"thur-moh-dai-NAM-iks"</em> &nbsp;|&nbsp; <strong>Sous-Vide:</strong> <em>"soo-VEED"</em><br/>
+         • <strong>Multimodal:</strong> <em>"mul-tee-MOH-dul"</em> &nbsp;|&nbsp; <strong>Executable:</strong> <em>"ek-seh-KYOO-tuh-bul"</em><br/>
+         • <strong>Pace Rule:</strong> Speak calmly at ~130–135 words/min; pause 1.5 s after every signpost.</p>
+    </div>
+    <div class="info-card" style="border-left-color: #ff6b4a;">
+      <h3>👥 Flexible Delivery: Solo (17m 45s) or 2-Speaker Split</h3>
+      <p>• <strong>Solo Mode:</strong> Present Slides 1 through 14 continuously (~16m 30s spoken + ~1m 15s live UI demo = <strong>17m 45s total</strong>).<br/>
+         • <strong>2-Speaker Team Split:</strong><br/>
+         &nbsp;&nbsp;– <strong>Speaker 1 (Slides 1–7 · 0:00–8:50):</strong> Problem, Architecture, ART AOT, SQLite WAL, 5-Layer Stack, Native Radio &amp; BLE Central.<br/>
+         &nbsp;&nbsp;– <strong>Speaker 2 (Slides 8–14 · 8:50–17:45):</strong> BLE Binary Codecs, 8-Byte Appliance Protocol, ESP32 Relays, UDP/WebSocket Co-Op, AI/60fps &amp; Live Demo.</p>
+    </div>
+  </div>
+
+  <div class="part-divider">
+    <span>PART I — MOBILE ARCHITECTURE, OFFLINE CORE &amp; NATIVE OS RADIO / BLE BRIDGES</span>
+    <span>Slides 1–7 · 0:00 – 8:50 (Speaker 1 or Solo)</span>
   </div>
 
   <!-- SLIDE 1 -->
   <div class="slide-block">
     <div class="slide-header">
-      <span class="slide-title">Slide 1 — Title &amp; Steve Jobs "Connecting the Dots" Hook</span>
-      <span class="time-badge">0:00 – 1:15</span>
+      <span class="slide-title">Slide 1 — Title, Steve Jobs "Connecting the Dots" Hook &amp; Roadmap</span>
+      <span class="time-badge">0:00 – 1:15 (1m 15s)</span>
     </div>
-    <p class="script-p"><span class="cue">Eye Contact · Smile</span> "Good morning everyone. In his famous Stanford commencement address, Steve Jobs talked about <strong>connecting the dots</strong>—how seemingly separate experiences and technologies only make sense when you connect them into something meaningful."</p>
-    <p class="script-p">"Picture a very common everyday problem: you are in the basement of a supermarket with <strong>zero cellular coverage</strong>, trying to coordinate a grocery list with your flatmate. Later, you are in the kitchen with flour on your hands: your mobile phone locks its screen, your background timer freezes, and you have no idea if your steak is at 56 degrees Celsius inside."</p>
-    <p class="script-p"><span class="cue">Signposting Roadmap</span> "Today, I am presenting <strong>SimmerLink</strong>—an Android and iOS application that connects four core networking dots from <strong>EI-1057</strong>: <strong>first</strong>, our Offline-First SQLite core and Native OS Radio Diagnostics; <strong>second</strong>, our MANET UDP Broadcast discovery and Full-Duplex WebSocket P2P engine; <strong>third</strong>, our BLE 5.0 GATT binary telemetry protocol; and <strong>finally</strong>, our verification suite and visual walkthrough of the Smart Kitchen Wireless Hub."</p>
+    <p class="script-p"><span class="cue">Stand Tall · Smile · Direct Eye Contact</span> "Good morning Professor Marín and fellow classmates. Thank you for joining our presentation today. In his famous Stanford commencement address, Steve Jobs spoke about <strong>connecting the dots</strong>—the idea that separate engineering concepts only reveal their true power when you connect them to solve a tangible human problem."</p>
+    <p class="script-p">"Let me ask you to picture two very common everyday situations. First, imagine standing in the underground basement of a supermarket with <strong>zero cellular coverage</strong>, trying to coordinate a shared grocery list with your flatmate. Second, imagine standing in your kitchen thirty minutes later with flour and olive oil on your hands: your mobile phone locks its screen, your background cooking timer freezes, and you have no unified way to check your oven temperature or internal meat probe without opening three separate cloud applications."</p>
+    <p class="script-p"><span class="signpost">Signposting Roadmap</span> "To solve these exact challenges, we built <strong>SimmerLink</strong>—an offline-first Android and iOS smart culinary ecosystem that connects every networking layer studied in <strong>EI-1057</strong>. As shown in the visual roadmap at the bottom of Slide 1, I have divided our presentation into <strong>six clear stages</strong>: <strong>first</strong>, real-world mobile constraints and our Android ART architecture; <strong>second</strong>, our native Kotlin and Swift radio bridges; <strong>third</strong>, our Bluetooth Low Energy 5.0 sensor and 8-byte smart appliance control protocol with ESP32 hardware; <strong>fourth</strong>, zero-configuration MANET UDP discovery and Full-Duplex WebSockets; <strong>fifth</strong>, multimodal cloud AI and 60-frames-per-second mobile optimization; and <strong>finally</strong>, our 155-test verification suite and live four-tab walkthrough."</p>
   </div>
 
   <!-- SLIDE 2 -->
   <div class="slide-block">
     <div class="slide-header">
-      <span class="slide-title">Slide 2 — Mobile Context &amp; Offline-First Core (Theory 1–2 &amp; Lab 1)</span>
-      <span class="time-badge">1:15 – 2:30</span>
+      <span class="slide-title">Slide 2 — Four Physical &amp; Networking Challenges in a Real Kitchen</span>
+      <span class="time-badge">1:15 – 2:30 (1m 15s)</span>
     </div>
-    <p class="script-p"><span class="cue">Signposting</span> "Let us begin with the fundamental rule of mobile computing from <strong>Theory 1 and Lab 1</strong>: <em>mobile connectivity is intermittent, and the operating system aggressively suspends background processes.</em>"</p>
-    <p class="script-p"><span class="cue">Point to Cards 1–3</span> "First, if a user walks into a supermarket basement without 5G or Wi-Fi, cloud-only apps fail. SimmerLink uses <strong>Drift over SQLite</strong> (<code>app_database.dart</code>), so every recipe, aisle-sorted ingredient, and portion scaling calculation runs locally at <strong>zero bits per second</strong>. Second, when an Android or iOS screen locks during cooking, naive periodic counters freeze. We solved this using <strong>Wall-Clock Lifecycle Synchronization</strong>: we persist the absolute <code>targetEndTime</code> timestamp and observe <code>AppLifecycleState.resumed</code> via <code>WidgetsBindingObserver</code>, recalculating exact remaining seconds the instant the phone wakes while keeping the display active in Cook Mode via <code>WakelockPlus</code>."</p>
+    <p class="script-p"><span class="signpost">Transition</span> "To begin with, let us analyze why conventional cloud-only kitchen apps break down on real mobile devices, drawing directly from <strong>Chapters 1 through 3</strong> of our course."</p>
+    <p class="script-p"><span class="cue">Gesture to Top Cards</span> "Looking at the top-left card, our first obstacle is <strong>underground dead zones</strong>. Reinforced concrete buildings regularly attenuate LTE and 5G signals down to zero bits per second. When a REST-only app loses connectivity, even basic tasks like checking off ingredients or scaling recipe portions fail with HTTP timeouts. Looking at the top-right card, our second obstacle is <strong>operating system process suspension</strong>. Both Android Doze mode and iOS aggressively throttle user-space periodic timers shortly after the screen turns off to preserve battery life, causing naive countdown timers to drift by several minutes."</p>
+    <p class="script-p"><span class="cue">Gesture to Bottom Cards</span> "On the bottom-left, commercial smart appliances suffer from <strong>cloud-locked latency</strong>: turning on a smart oven often routes a request through a remote server thousands of kilometers away, adding up to a full second of latency and failing completely if the home router loses WAN access—even though your phone is one meter away from the appliance. Finally, on the bottom-right, household collaboration between an Android phone and an iPhone demands <strong>zero-configuration local discovery</strong> rather than forcing home cooks to look up and type IPv4 addresses manually."</p>
   </div>
 
   <!-- SLIDE 3 -->
   <div class="slide-block">
     <div class="slide-header">
-      <span class="slide-title">Slide 3 — Five Networking Layers Mapped to EI-1057 Syllabus</span>
-      <span class="time-badge">2:30 – 3:45</span>
+      <span class="slide-title">Slide 3 — Decoupled 4-Layer Architecture &amp; Android ART / AOT Execution</span>
+      <span class="time-badge">2:30 – 3:45 (1m 15s)</span>
     </div>
-    <p class="script-p"><span class="cue">Signposting</span> "Moving on to our global network architecture, this table maps every wireless layer of <strong>SimmerLink</strong> directly to the <strong>EI-1057 syllabus</strong>."</p>
-    <p class="script-p">"Instead of forcing one protocol to do everything, we matched each physical range and payload size to the optimal transport: at the <strong>OS hardware layer</strong>, our Kotlin and Swift <code>MethodChannel</code> inspects real radio link metrics; at the <strong>WPAN layer</strong> under 10 meters, <strong>BLE 5.0 GATT</strong> streams 2-byte and 3-byte binary sensor frames; at the <strong>MANET layer</strong>, connectionless <strong>UDP Broadcast on port 41234</strong> discovers nearby phones without manual IP entry; at the <strong>WLAN layer</strong>, <strong>Full-Duplex WebSockets on port 8765</strong> synchronize state in under 10 milliseconds; and at the <strong>WWAN layer</strong>, <strong>HTTPS</strong> connects to <strong>Google Gemini 2.5 Flash</strong> for multimodal fridge-photo computer vision."</p>
+    <p class="script-p"><span class="signpost">Signposting</span> "Let us now turn our attention to Slide 3, which illustrates how we structured our 19,600 lines of code and how the application executes on physical Android hardware."</p>
+    <p class="script-p"><span class="cue">Point to 4-Column SVG Diagram</span> "Architecturally, we enforced strict single-responsibility boundaries across four decoupled layers. On the far left, the <strong>Presentation Layer</strong> renders focused widget trees—such as our 226-line <code>SmartKitchenHubScreen</code> and lazy appliance cards—isolated by Flutter <code>RepaintBoundary</code> barriers. In the second column, <strong>Riverpod State Notifiers and Mixins</strong> separate Bluetooth appliance logic from Wi-Fi LAN Co-Op logic using immutable <code>Equatable</code> state. In the third column, pure Dart <strong>Domain Services</strong>—such as <code>LanSyncAndBleCodecEngine</code> and <code>KitchenPhysicsSimulator</code>—have zero UI dependencies, making them 100 percent deterministic in unit tests. And on the far right, our <strong>Native OS and Hardware Layer</strong> bridges Kotlin, Swift, SQLite, and C++ ESP32 firmware."</p>
+    <p class="script-p"><span class="cue">Connect to Chapter 1 ART</span> "Notice how this directly reflects <strong>Chapter 1, Section 3 of EI-1057: Execution in ART</strong>. During our Gradle release build, our Kotlin platform classes compile to Java bytecode and transform into <code>classes.dex</code> for the <strong>Android Runtime (ART)</strong>, while our Dart code compiles <strong>Ahead-Of-Time (AOT)</strong> into native 64-bit ARM machine code inside <code>libapp.so</code>. Unlike a Debug JIT build that interprets code at runtime, our 59-megabyte Release APK executes directly on the ARM CPU at a locked 60 frames per second."</p>
   </div>
 
   <!-- SLIDE 4 -->
   <div class="slide-block">
     <div class="slide-header">
-      <span class="slide-title">Slide 4 — Native Android &amp; iOS Network APIs (Theory 5 &amp; Lab 5)</span>
-      <span class="time-badge">3:45 – 5:00</span>
+      <span class="slide-title">Slide 4 — Relational SQLite (Drift WAL) &amp; Wall-Clock Lifecycle Timers</span>
+      <span class="time-badge">3:45 – 5:00 (1m 15s)</span>
     </div>
-    <p class="script-p"><span class="cue">Signposting</span> "Let us now examine <strong>Lab 5: Native Mobile OS Network APIs</strong> in detail."</p>
-    <p class="script-p">"Standard Dart sockets cannot read physical Wi-Fi link speed, carrier frequency bands, or Bluetooth adapter state, nor can they acquire an Android hardware <code>MulticastLock</code>. Therefore, in <code>MainActivity.kt</code> and <code>AppDelegate.swift</code>, I implemented a native bridge over <code>MethodChannel('com.mobkitchen/native_network')</code>."</p>
-    <p class="script-p">"On Android, it queries <code>ConnectivityManager</code> and <code>NetworkCapabilities</code> for active transport and signal strength, <code>WifiManager</code> for link speed in Mbps, 2.4 vs. 5 GHz band classification, and <code>WifiManager.MulticastLock</code> (<code>simmerlink_udp_manet_lock</code>) so the Wi-Fi chipset does not drop incoming UDP broadcast packets, plus <code>BluetoothManager</code> for BLE radio state. In <code>AndroidManifest.xml</code>, we declare Android 12+ <code>NEARBY_WIFI_DEVICES</code> and <code>BLUETOOTH_SCAN</code> with <code>neverForLocation</code> to protect user GPS privacy. On iOS and our Mac Simulator, <code>AppDelegate.swift</code> inspects BSD POSIX <code>getifaddrs</code> on interface <code>en0</code>."</p>
+    <p class="script-p"><span class="signpost">Signposting</span> "Before transmitting a single wireless packet, we needed a rock-solid local foundation. Slide 4 details our two core offline mechanisms."</p>
+    <p class="script-p"><span class="cue">Point Left, Then Right</span> "On the left, we implemented our local storage engine using <strong>Drift over SQLite</strong> in <code>app_database.dart</code>. Crucially, during database initialization we execute two low-level pragmas: <code>PRAGMA journal_mode = WAL</code>—Write-Ahead Logging—and <code>PRAGMA synchronous = NORMAL</code>. Write-Ahead Logging allows background peer-to-peer grocery updates to write to disk concurrently without ever blocking UI read streams, keeping query latency under two milliseconds even at zero bits per second. Across four normalized tables, our <code>SmartShoppingAggregator</code> merges duplicate ingredients across recipes, scales portions mathematically, and organizes items by supermarket aisle."</p>
+    <p class="script-p">"On the right, we solved background timer drift in <code>cook_timer_provider.dart</code>. Rather than trusting a 1-hertz periodic counter, every active cooking step persists an immutable wall-clock timestamp called <code>targetEndTime</code>. By attaching a <code>WidgetsBindingObserver</code> that listens for <code>AppLifecycleState.resumed</code>, the exact moment a user unlocks their phone after eight minutes in their pocket, SimmerLink subtracts the current system clock from <code>targetEndTime</code>—resulting in <strong>zero point zero seconds of drift</strong>—while keeping the screen awake during active hands-free cooking via <code>WakelockPlus</code>."</p>
   </div>
 
   <!-- SLIDE 5 -->
   <div class="slide-block">
     <div class="slide-header">
-      <span class="slide-title">Slide 5 — MANET UDP Discovery (:41234) vs. Full-Duplex WebSocket (:8765)</span>
-      <span class="time-badge">5:00 – 6:30</span>
+      <span class="slide-title">Slide 5 — Five Wireless Networking Layers Mapped to the EI-1057 Syllabus</span>
+      <span class="time-badge">5:00 – 6:15 (1m 15s)</span>
     </div>
-    <p class="script-p"><span class="cue">Signposting</span> "This brings me to a core engineering question in <strong>EI-1057 (Labs 3 and 4)</strong>: <em>Why do we combine UDP and TCP/WebSockets in the same local network engine?</em>"</p>
-    <p class="script-p">"In <code>lan_sync_engine.dart</code>, Phase 1 uses <strong>UDP Broadcast on Port 41234</strong> via <code>RawDatagramSocket</code>. TCP cannot broadcast to a subnet because it requires a unicast 3-way handshake; scanning 254 IPs via TCP takes seconds and triggers OS rate limits. Instead, every 4 seconds, each phone sends a single UDP datagram to <code>255.255.255.255:41234</code> and the directed <code>/24</code> broadcast address."</p>
-    <p class="script-p"><span class="cue">Highlight Loop Prevention</span> "Once discovered, Phase 2 automatically upgrades to a persistent <strong>Full-Duplex TCP WebSocket on Port 8765</strong>. Crucially, if two phones discover each other simultaneously and open mutual WebSockets, a naive relay creates an infinite broadcast storm. We solved this by stamping every frame with a unique <code>_pkt_id</code> checked against a 256-entry <code>_seenPacketIds</code> ring buffer, alongside <code>_outboundSocketsByEndpoint</code> socket reuse."</p>
+    <p class="script-p"><span class="signpost">Signposting · Overview Table</span> "With our offline core established, let us step back and examine Slide 5, which maps our five-layer wireless architecture directly to the wireless network taxonomy taught in <strong>EI-1057</strong>."</p>
+    <p class="script-p"><span class="cue">Eye Contact with Jury</span> "A central engineering lesson of this course is that every wireless technology represents a trade-off between physical range, payload MTU, power consumption, and transport reliability. Rather than forcing HTTP or JSON onto every link, we matched each layer to its ideal protocol:
+    <strong>Layer 1</strong> queries the mobile OS kernel via our native <code>MethodChannel</code> for physical radio diagnostics and hardware multicast locks.
+    <strong>Layer 2</strong> operates in the <strong>Wireless Personal Area Network (WPAN)</strong> range under ten meters, streaming 2-byte and 3-byte Bluetooth SIG GATT notifications from battery-powered probes and scales.
+    <strong>Layer 3</strong> extends BLE 5.0 GATT into active appliance actuation using an unfragmented <strong>8-byte XOR-verified binary command frame</strong> on Service <code>0xFFE0</code>.
+    <strong>Layer 4</strong> forms a mobile ad-hoc discovery layer—<strong>MANET</strong>—using connectionless <strong>UDP Broadcast datagrams on Port 41234</strong>.
+    And finally, <strong>Layer 5</strong> combines local <strong>WLAN Full-Duplex TCP WebSockets on Port 8765</strong> for sub-10-millisecond peer sync with wide-area <strong>WWAN HTTPS TLS 1.3</strong> for Google Gemini 2.5 Flash multimodal vision."</p>
   </div>
 
   <!-- SLIDE 6 -->
   <div class="slide-block">
     <div class="slide-header">
-      <span class="slide-title">Slide 6 — BLE 5.0 GATT Binary Framing &amp; Physics Engine (Theory 6 &amp; Lab 2)</span>
-      <span class="time-badge">6:30 – 7:45</span>
+      <span class="slide-title">Slide 6 — Native OS Network &amp; Radio APIs (Kotlin + Swift Bridge)</span>
+      <span class="time-badge">6:15 – 7:30 (1m 15s)</span>
     </div>
-    <p class="script-p"><span class="cue">Signposting</span> "Turning to the <strong>WPAN IoT layer</strong>: BLE 5.0 has a default ATT payload limit of 20 bytes, so sending verbose JSON wastes coin-cell battery energy. We implemented official <strong>Bluetooth SIG GATT binary framing</strong> using Dart <code>ByteData</code> and C++ ESP32 firmware (<code>esp32_smart_kitchen_node.ino</code>)."</p>
-    <p class="script-p">"For our <strong>Smart Meat Thermometer</strong> (Service <code>0x181A</code>, Characteristic <code>0x2A6E</code>), temperature is encoded as a <strong>2-byte signed 16-bit little-endian integer</strong> at 0.01°C resolution—for example, <code>56.00°C</code> is <code>5600</code>, or hex <code>[0xE0, 0x15]</code>. For our <strong>Smart Kitchen Scale</strong> (Service <code>0x181D</code>, Characteristic <code>0x2A9D</code>), weight is encoded in <strong>3 bytes</strong>: a 1-byte SI flag (<code>0x00</code>) plus a 2-byte unsigned little-endian integer at 0.1-gram precision. We also built a deterministic physics engine modeling <strong>Newton's Law of Heating</strong> so every feature can be tested in the classroom."</p>
+    <p class="script-p"><span class="signpost">Deep Dive · Layer 1</span> "Let us now inspect Layer 1 on Slide 6: our Native OS Radio Diagnostics Bridge in <code>MainActivity.kt</code> and <code>AppDelegate.swift</code>."</p>
+    <p class="script-p">"Standard cross-platform Dart sockets operate at the transport layer, meaning they have no visibility into physical Wi-Fi carrier frequencies, link speeds, or Bluetooth adapter power states. To expose true hardware telemetry, we created <code>MethodChannel('com.mobkitchen/native_network')</code>. On Android, our Kotlin handler queries <code>ConnectivityManager</code> and <code>NetworkCapabilities</code> to verify whether the active route uses Wi-Fi, cellular, or Ethernet, and reads <code>WifiManager.connectionInfo</code> to report received signal strength in dBm, physical link speed in megabits per second, and carrier frequency in megahertz—automatically distinguishing <strong>2.4 gigahertz</strong> from <strong>5 gigahertz</strong> bands."</p>
+    <p class="script-p"><span class="cue">Highlight Android Security &amp; MulticastLock</span> "Two subtle Android systems details on the right card were critical on real hardware. First, Android Wi-Fi chipsets drop incoming UDP broadcast packets at the hardware filter level to save battery; therefore, <code>MainActivity.kt</code> dynamically acquires a reference-counted <code>WifiManager.MulticastLock</code> whenever a Co-Op room opens and releases it immediately on close. Second, in <code>AndroidManifest.xml</code>, we target Android 12 through 15 using <code>BLUETOOTH_SCAN</code> and <code>NEARBY_WIFI_DEVICES</code> annotated with <code>neverForLocation</code>—proving to the OS that our local device scans never harvest the user's GPS coordinates—while maintaining clean backward compatibility for Android 10 and 11 devices."</p>
   </div>
 
   <!-- SLIDE 7 -->
   <div class="slide-block">
     <div class="slide-header">
-      <span class="slide-title">Slide 7 — 3-Tab Visual Walkthrough &amp; Verification Record</span>
-      <span class="time-badge">7:45 – 9:15</span>
+      <span class="slide-title">Slide 7 — Custom Native BLE 5.0 GATT Central &amp; Scan Throttling</span>
+      <span class="time-badge">7:30 – 8:50 (1m 20s)</span>
     </div>
-    <p class="script-p"><span class="cue">Signposting · Visual Walkthrough</span> "Let us now review our verification results and walk through the three tabs of the <strong>Smart Kitchen Wireless Hub</strong> shown on Slide 7 (and running on our Simulator):"</p>
-    <p class="script-p"><strong>1. Left Screen — Device Radar Tab (<em>Cihaz Radarı</em>):</strong> "At the bottom, the Native OS Network Diagnostics card invokes <code>com.mobkitchen/native_network</code> to display active <code>WIFI</code> transport, <code>-52 dBm</code> RSSI, <code>866 Mbps (5 GHz)</code> link speed, local IPv4 <code>192.168.1.42</code>, and active BLE connections."</p>
-    <p class="script-p"><strong>2. Center Screen — Live Telemetry Tab (<em>Canlı Telemetri</em>):</strong> "Here we stream GATT <code>0x2A6E</code> temperature frames toward the <strong>56°C Medium-Rare Steak</strong> target with a live Newton heating curve and ETA countdown, alongside the GATT <code>0x2A9D</code> 0.1g Smart Scale with Tare calibration at <code>400.0 g</code>."</p>
-    <p class="script-p"><strong>3. Right Screen — Wi-Fi Co-Op Tab:</strong> "Starting the Co-Op room binds both TCP WebSocket Port <code>8765</code> and MANET UDP Broadcast Port <code>41234</code>. The live Packet Log at the bottom records automatic UDP peer discovery, real-time Cook Mode step synchronization (<code>Step 2/4</code>), and live SQLite supermarket checkoffs. Across the entire repository, <code>flutter build apk --debug</code> succeeds cleanly, <code>flutter analyze</code> reports <strong>0 issues</strong>, and <strong>120 out of 120 automated tests pass</strong>."</p>
+    <p class="script-p"><span class="signpost">Transition to BLE Stack</span> "Moving from Wi-Fi radio management to Bluetooth Low Energy on Slide 7: rather than relying on an opaque third-party wrapper, we wrote our own 553-line native Android BLE GATT Central engine in Kotlin—<code>NativeBleManager.kt</code>—paired with an iOS <code>CoreBluetooth</code> implementation in <code>AppDelegate.swift</code>."</p>
+    <p class="script-p"><span class="cue">Point to 5-Step Pipeline SVG</span> "As illustrated in the five-stage pipeline diagram, when the user taps <em>Scan Real BLE</em>, our native bridge verifies runtime permissions, starts <code>BluetoothLeScanner</code>, connects over <code>TRANSPORT_LE</code>, discovers GATT services, and automatically subscribes to Client Characteristic Configuration Descriptors—<strong>CCCD <code>0x2902</code></strong>—for thermometer, scale, and appliance feedback characteristics. Because Android's native Bluetooth stack silently drops concurrent descriptor writes, we implemented a sequential descriptor write queue synchronized on the <code>onDescriptorWrite</code> callback, alongside Android 13 API-33 type-safe characteristic write signatures."</p>
+    <p class="script-p"><span class="cue">Emphasize Real Debugging Lesson</span> "Even more importantly, testing in a real environment revealed a classic mobile bottleneck: in an apartment or university building with dozens of laptops, watches, and beacons, an unthrottled <code>LOW_LATENCY</code> scan fires up to 200 <code>EventChannel</code> callbacks per second, starving the Flutter UI thread. We eliminated this jitter completely by switching to <code>SCAN_MODE_BALANCED</code>, discarding nameless beacons weaker than minus 90 dBm, and enforcing a <strong>900-millisecond per-MAC emission throttle</strong> in Kotlin plus a 3-dBm deadband in Riverpod."</p>
+  </div>
+
+  <div class="part-divider">
+    <span>PART II — BLE BINARY PROTOCOLS, ESP32 HARDWARE, MANET/WS CO-OP, AI &amp; LIVE DEMO</span>
+    <span>Slides 8–14 · 8:50 – 17:45 (Speaker 2 or Solo)</span>
   </div>
 
   <!-- SLIDE 8 -->
   <div class="slide-block">
     <div class="slide-header">
-      <span class="slide-title">Slide 8 — Conclusion, Rubric Summary &amp; Opening the Floor to Q&amp;A</span>
-      <span class="time-badge">9:15 – 10:00</span>
+      <span class="slide-title">Slide 8 — 2-Byte &amp; 3-Byte BLE SIG Sensor Codecs &amp; Newton Thermodynamics</span>
+      <span class="time-badge">8:50 – 10:10 (1m 20s)</span>
     </div>
-    <p class="script-p"><span class="cue">Signposting · Conclusion</span> "To conclude and connect all the dots: <strong>SimmerLink</strong> demonstrates how offline-first SQLite persistence, native Android and iOS radio diagnostics, BLE 5.0 binary telemetry, MANET UDP zero-config discovery, and Full-Duplex WebSockets work together in a cohesive mobile system. As Steve Jobs famously concluded at Stanford—and as any chef would agree: <strong>'Stay Hungry, Stay Foolish.'</strong> Thank you very much for your attention. I am happy to answer any questions from the jury."</p>
+    <p class="script-p"><span class="signpost">Byte-Level Analysis</span> "Let us now examine what actually travels across the Bluetooth radio link at the byte level on Slide 8. In BLE 5.0, the default Attribute Protocol MTU is 23 bytes, leaving just <strong>20 bytes of usable notification payload</strong> before fragmentation occurs. If a sensor transmitted a verbose UTF-8 JSON string such as <code>{\"temp_c\":56.00,\"weight_g\":125.4}</code>, every update would exceed 32 bytes, forcing multi-packet fragmentation and draining coin-cell probe batteries."</p>
+    <p class="script-p"><span class="cue">Point to Interactive Byte Boxes</span> "To achieve over <strong>90 percent radio airtime reduction</strong> and plug-and-play interoperability with standard Bluetooth analyzers like nRF Connect, we implemented official Bluetooth SIG GATT binary framing using Dart's <code>ByteData</code>:
+    On the left, for <strong>Service <code>0x181A</code>, Characteristic <code>0x2A6E</code></strong>, core meat temperature is encoded as a <strong>2-byte signed 16-bit little-endian integer</strong> at 0.01-degree Celsius resolution. For instance, a medium-rare steak target of <code>56.00 °C</code> scales to integer <code>5600</code>, which transmits on the wire as least-significant byte <code>0xE0</code> followed by most-significant byte <code>0x15</code>—and naturally handles negative freezer temperatures down to minus 18.5 degrees via two's complement.
+    On the right, for <strong>Service <code>0x181D</code>, Characteristic <code>0x2A9D</code></strong>, kitchen scale weight uses <strong>3 bytes</strong>: a 1-byte SI unit flag <code>0x00</code> followed by an unsigned 16-bit little-endian integer at <strong>0.1-gram resolution</strong>, supporting instant local bowl tare calibration. When physical probes are offline in the classroom, our pure domain service <code>KitchenPhysicsSimulator</code> models <strong>Newton's Law of Heating</strong> to compute realistic thermal curves and time-to-target predictions."</p>
   </div>
 
-  <div class="qa-section-title">Jury Q&amp;A Defense Bank (Prepared English Technical Answers)</div>
+  <!-- SLIDE 9 -->
+  <div class="slide-block">
+    <div class="slide-header">
+      <span class="slide-title">Slide 9 — 8-Byte XOR-Verified BLE Smart Appliance Control Protocol (0xFFE0)</span>
+      <span class="time-badge">10:10 – 11:35 (1m 25s)</span>
+    </div>
+    <p class="script-p"><span class="signpost">Core IoT Contribution</span> "Reading passive telemetry is only half of a smart kitchen. This brings us to Slide 9 and a central design question: <em>how can a mobile phone safely and deterministically control active cooking appliances over Bluetooth Low Energy?</em>"</p>
+    <p class="script-p"><span class="cue">Walk Through Bytes B0..B7</span> "We designed a compact, unfragmented <strong>8-byte binary command frame</strong> written to GATT Service <code>0xFFE0</code>, Characteristic <code>0xFF01</code>. Let us trace the exact example shown across the top of the slide—preheating our Smart Convection Oven to 180.0 degrees Celsius:
+    <strong>Byte 0</strong> is the magic synchronization header <code>0xA5</code>, allowing the receiver to reject random noise immediately.
+    <strong>Byte 1</strong> selects one of six appliances—here <code>0x01</code> for the Convection Oven, alongside Airfryer, Induction Hob, Sous-Vide Circulator, Precision Kettle, and Extractor Range Hood.
+    <strong>Byte 2</strong> specifies the command opcode—<code>0x02</code> for <code>SET_TEMP</code>, alongside Power, Timer, Mode, Auxiliary toggle, and opcode <code>0x06</code> for <code>EMERGENCY_STOP_ALL</code>.
+    <strong>Byte 3</strong> carries the active power or mode flag, while <strong>Bytes 4 and 5</strong> encode <code>1800</code> tenths of a degree in little-endian hex: <code>0x08</code> and <code>0x07</code>.
+    <strong>Byte 6</strong> carries auxiliary fan or induction power levels from 1 to 9.
+    Finally, <strong>Byte 7</strong> is the longitudinal <strong>XOR checksum</strong> across Bytes 0 through 6—here <code>0xA8</code>—guaranteeing that single-bit RF corruption never misfires a physical heating element."</p>
+    <p class="script-p"><span class="cue">Honest Engineering Scope</span> "Notice the engineering distinction in the bottom-right card: while closed commercial brands like Bosch Home Connect or Philips lock users behind proprietary encrypted cloud APIs, SimmerLink controls standard BLE sensors natively, drives real open hardware via our ESP32 relay protocol, and even includes a <strong>Raw GATT HEX Writer</strong> to test any writable BLE peripheral in the lab."</p>
+  </div>
+
+  <!-- SLIDE 10 -->
+  <div class="slide-block">
+    <div class="slide-header">
+      <span class="slide-title">Slide 10 — Dual-Mode ESP32-S3 Embedded Relay Firmware (iot_firmware/)</span>
+      <span class="time-badge">11:35 – 12:45 (1m 10s)</span>
+    </div>
+    <p class="script-p"><span class="signpost">Hardware Verification</span> "To ensure our mobile protocol connects to real physical electronics, Slide 10 presents the 245-line C++ firmware we wrote for an <strong>ESP32-S3 microcontroller</strong> in <code>iot_firmware/esp32_smart_kitchen_node.ino</code>."</p>
+    <p class="script-p"><span class="cue">Trace Diagram Left to Right</span> "Following the block diagram from left to right: the ESP32 initializes a full BLE 5.0 GATT Server advertising all three services—<code>0x181A</code>, <code>0x181D</code>, and <code>0xFFE0</code>. When the mobile phone writes an 8-byte command to Characteristic <code>0xFF01</code>, the interrupt-safe <code>KitchenControlWriteCallbacks::onWrite</code> handler first verifies that Byte 0 equals <code>0xA5</code> and recomputes the 7-byte XOR checksum. Only if both checks succeed does the microcontroller actuate its <strong>seven opto-isolated GPIO pins</strong>—GPIO 25 through 33—controlling the Oven, Airfryer, Induction Hob, Sous-Vide, Kettle, Hood Fan, and Hob LED."</p>
+    <p class="script-p">"Crucially, if the user taps the red <strong>STOP ALL</strong> button on the phone, opcode <code>0x06</code> forces every heating GPIO pin <code>LOW</code> in microseconds. Immediately after any state change, the ESP32 echoes the 8-byte status frame back on Notify Characteristic <code>0xFF02</code> and posts periodic JSON telemetry over Wi-Fi to the phone's HTTP server—creating a true closed-loop cyber-physical system."</p>
+  </div>
+
+  <!-- SLIDE 11 -->
+  <div class="slide-block">
+    <div class="slide-header">
+      <span class="slide-title">Slide 11 — Two-Phase Local Co-Op: MANET UDP (:41234) &rarr; WebSocket (:8765)</span>
+      <span class="time-badge">12:45 – 14:05 (1m 20s)</span>
+    </div>
+    <p class="script-p"><span class="signpost">Transition to WLAN &amp; MANET</span> "Having covered short-range BLE hardware, let us move to Slide 11 and address phone-to-phone collaboration across a shared Wi-Fi router or mobile hotspot. A classic exam question in <strong>EI-1057</strong> is: <em>why combine connectionless UDP and connection-oriented TCP in the same local engine?</em>"</p>
+    <p class="script-p"><span class="cue">Contrast Phase 1 vs Phase 2</span> "In <code>LanSyncAndBleCodecEngine</code>, we separated discovery from state replication:
+    In <strong>Phase 1</strong>, when two phones join a Wi-Fi network, neither knows the other's IP address. Scanning all 254 addresses on a <code>/24</code> subnet with TCP would require 254 separate three-way handshakes, wasting seconds and triggering OS rate limits. Instead, we bind a <code>RawDatagramSocket</code> on <strong>UDP Port 41234</strong> with <code>broadcastEnabled = true</code> and transmit a 98-byte <code>simmer_beacon</code> datagram every four seconds to both <code>255.255.255.255</code> and the computed <code>/24</code> directed subnet broadcast address, discovering peers in under two milliseconds."</p>
+    <p class="script-p"><span class="cue">Explain Loop Prevention</span> "In <strong>Phase 2</strong>, the instant a peer parses that UDP beacon, it upgrades automatically to a persistent <strong>Full-Duplex TCP WebSocket on Port 8765</strong>—with an automatic HTTP <code>POST /sync</code> fallback. Here we solved a critical distributed-systems edge case: if Phone A and Phone B discover each other simultaneously and open two parallel WebSockets, a naive relay server creates an infinite broadcast echo storm. We prevented this by stamping every JSON packet with a globally unique <code>_pkt_id</code> checked against a bounded 256-entry <code>_seenPacketIds</code> ring buffer, alongside <code>_outboundSocketsByEndpoint</code> socket reuse."</p>
+  </div>
+
+  <!-- SLIDE 12 -->
+  <div class="slide-block">
+    <div class="slide-header">
+      <span class="slide-title">Slide 12 — WWAN Multimodal Cloud AI &amp; Mobile 60 FPS Optimization</span>
+      <span class="time-badge">14:05 – 15:10 (1m 05s)</span>
+    </div>
+    <p class="script-p"><span class="signpost">Layer 5 &amp; Performance</span> "At the top of our stack on Slide 12 sits our wide-area HTTPS layer powered by <strong>Google Gemini 2.5 Flash</strong>, paired with our mobile runtime optimizations."</p>
+    <p class="script-p">"On the left, rather than asking an LLM for unstructured markdown that could break our SQLite database, <code>GeminiSchemas</code> enforces a strict <strong>Structured Output JSON Schema</strong>—constraining measurement units, supermarket aisles, macros, sensory cues, and step timers—while automatically injecting the user's offline <strong>Allergen Shield</strong> profile so dangerous ingredients are filtered out before generation."</p>
+    <p class="script-p"><span class="cue">Point to 4 Metric Cards at Bottom</span> "On the right, we engineered the app to stay beneath the <strong>16.6-millisecond frame budget</strong> required for 60-fps rendering on mid-range phones: besides our 900-millisecond BLE scan throttle, we added dirty-checking to our 1-hertz physics loop so idle appliances trigger zero widget rebuilds, converted the 6-appliance control deck to a lazy <code>ListView.builder</code>, bounded hero image decoding to <code>480 by 280</code> pixels—cutting GPU texture memory by 55 percent—and replaced heavy <code>InkSparkle</code> fragment shaders with <code>InkRipple</code>."</p>
+  </div>
+
+  <!-- SLIDE 13 -->
+  <div class="slide-block">
+    <div class="slide-header">
+      <span class="slide-title">Slide 13 — 4-Tab Smart Kitchen Hub Visual Walkthrough &amp; 155 Passing Tests</span>
+      <span class="time-badge">15:10 – 16:40 (1m 30s)</span>
+    </div>
+    <p class="script-p"><span class="signpost">Visual Walkthrough &amp; Live Demo</span> "Let us now bring everything together on Slide 13 by walking through all four tabs of our <strong>Smart Kitchen Wireless Hub</strong>, rendered in 100 percent English exactly as they operate on our physical Android Release APK."</p>
+    <p class="script-p"><span class="cue">Walk Across Mockups 1 &rarr; 4</span> "<strong>First, on Tab 1 — Device Radar:</strong> tapping <em>Scan Real BLE</em> invokes <code>NativeBleManager.kt</code> to discover nearby physical BLE 5.0 peripherals such as an ESP32 hub, displays GATT service badges, lets us bind a physical MAC address to any kitchen appliance or send custom bytes via <em>Raw GATT Write</em>, and shows live 5-gigahertz Wi-Fi and Bluetooth diagnostics from <code>MainActivity.kt</code>.<br/>
+    <strong>Second, on Tab 2 — Appliances:</strong> we control all six smart appliances in real time. Toggling the Smart Convection Oven to 180 degrees immediately dispatches our 8-byte XOR-verified frame—<code>A5 01 02 01 08 07 00 A8</code>—logged in the live TX inspector at the bottom, while the red <strong>STOP ALL</strong> button broadcasts emergency shutoff opcode <code>0x06</code>.<br/>
+    <strong>Third, on Tab 3 — Live Telemetry:</strong> we track real-time GATT <code>0x2A6E</code> internal meat temperature curves toward our 56-degree steak target with dynamic ETA countdown, and zero our <code>0x2A9D</code> precision scale to 0.1-gram accuracy.<br/>
+    <strong>Fourth, on Tab 4 — Wi-Fi Co-Op:</strong> opening a wireless room activates both TCP WebSocket Port <code>8765</code> and UDP Broadcast Port <code>41234</code>, where the live Packet Inspector verifies automatic peer discovery, step transitions, and SQLite grocery checkoffs. Across the entire codebase, <code>flutter analyze</code> reports <strong>zero issues</strong>, and <strong>155 out of 155 automated unit, socket, and widget tests pass</strong>."</p>
+  </div>
+
+  <!-- SLIDE 14 -->
+  <div class="slide-block">
+    <div class="slide-header">
+      <span class="slide-title">Slide 14 — Conclusion, Learning Outcomes &amp; Inviting Jury Questions</span>
+      <span class="time-badge">16:40 – 17:45 (1m 05s)</span>
+    </div>
+    <p class="script-p"><span class="signpost">Conclusion</span> "That brings us to Slide 14 and the conclusion of our presentation. To summarize our key takeaways: <strong>SimmerLink</strong> demonstrates that resilient mobile engineering is not about picking a single network protocol, but orchestrating the entire stack harmoniously."</p>
+    <p class="script-p"><span class="cue">Final Eye Contact · Poise</span> "By connecting <strong>SQLite WAL offline persistence</strong> and <strong>wall-clock lifecycle timers</strong> with <strong>native Android Kotlin and iOS Swift radio bridges</strong>, <strong>custom BLE 5.0 GATT sensor and 8-byte XOR appliance protocols</strong>, <strong>ESP32 relay firmware</strong>, <strong>MANET UDP zero-config discovery</strong>, and <strong>deduplicated Full-Duplex WebSockets</strong>, we built a system that performs reliably in a zero-signal supermarket basement and at 60 frames per second in a connected smart kitchen."</p>
+    <p class="script-p">"As Steve Jobs famously concluded at Stanford—words that could not be more fitting for a culinary engineering project: <strong>'Stay Hungry, Stay Foolish.'</strong> Thank you very much for your time and attention. We would now be delighted to answer any questions from Professor Marín and the audience."</p>
+  </div>
+
+  <!-- ==================== 10-QUESTION JURY Q&A DEFENSE BANK ==================== -->
+  <div class="qa-section-title">Jury Q&amp;A Defense Bank — 10 Prepared English Technical Answers</div>
 
   <div class="qa-card">
-    <div class="qa-q">Q1: "Why did you use UDP Broadcast on Port 41234 for discovery instead of scanning all 254 IP addresses with TCP?"</div>
-    <div class="qa-a">"Scanning a <code>/24</code> subnet with TCP requires up to 254 individual 3-way handshakes (<code>SYN</code>, <code>SYN-ACK</code>, <code>ACK</code>), which takes several seconds, drains mobile battery, and triggers OS firewall rate limits. By contrast, a single <strong>UDP Broadcast datagram</strong> to <code>255.255.255.255:41234</code> and the directed <code>/24</code> broadcast address (<code>192.168.x.255:41234</code>) via <code>RawDatagramSocket</code> (<code>broadcastEnabled = true</code>) reaches every peer on the local Wi-Fi AP in under 2 milliseconds. Once a peer parses the <code>simmer_beacon</code> JSON, it opens a single targeted TCP WebSocket connection to <code>ws://&lt;peer-ip&gt;:8765/ws</code>."</div>
+    <div class="qa-q">Q1: "Why did you use UDP Broadcast on Port 41234 for peer discovery instead of scanning the subnet with TCP?"</div>
+    <div class="qa-a">"Thank you for that question. Scanning a <code>/24</code> subnet with TCP requires initiating up to 254 individual unicast 3-way handshakes (<code>SYN</code>, <code>SYN-ACK</code>, <code>ACK</code>), which takes several seconds, consumes significant battery, and triggers OS firewall rate limits. By contrast, a single connectionless <strong>UDP Broadcast datagram</strong> sent via <code>RawDatagramSocket</code> (<code>broadcastEnabled = true</code>) to <code>255.255.255.255:41234</code> and the directed <code>/24</code> broadcast address (<code>192.168.x.255</code>) reaches every listening phone on the access point in under 2 milliseconds. Once discovered, we immediately switch to TCP WebSockets on Port 8765 for reliable, ordered state transfer."</div>
   </div>
 
   <div class="qa-card">
-    <div class="qa-q">Q2: "What happens if two phones discover each other via UDP at the same time and both call connectToPeerWebSocket?"</div>
-    <div class="qa-a">"That creates two parallel WebSocket channels between Phone A and Phone B. Without protection, when Phone A relays an incoming packet to connected peers, Phone B would relay it back infinitely. In <code>LanSyncAndBleCodecEngine</code>, we prevented this in two ways: (1) every JSON frame is stamped with a unique <code>_pkt_id</code> checked against a bounded 256-entry <code>_seenPacketIds</code> ring buffer before processing or relaying, and (2) outbound client sockets are indexed in <code>_outboundSocketsByEndpoint['ip:port']</code> so periodic 4-second UDP beacons reuse the existing open WebSocket."</div>
+    <div class="qa-q">Q2: "What happens if two phones discover each other simultaneously via UDP and both open WebSocket connections?"</div>
+    <div class="qa-a">"That creates two parallel full-duplex WebSocket channels between Phone A and Phone B. Without deduplication, relaying incoming frames to connected clients would cause an infinite broadcast echo storm. In <code>LanSyncAndBleCodecEngine</code>, we solved this with two mechanisms: first, every JSON frame is stamped with a globally unique <code>_pkt_id</code> and checked against a bounded 256-entry <code>_seenPacketIds</code> ring buffer so duplicate frames are dropped in O(1) time; second, outbound sockets are cached in <code>_outboundSocketsByEndpoint['ip:port']</code> so periodic 4-second UDP beacons reuse the existing socket instead of leaking descriptors. We verify this exact mutual-connection topology in our automated socket test suite."</div>
   </div>
 
   <div class="qa-card">
-    <div class="qa-q">Q3: "How does your Android native MethodChannel handle Android 10+ and Android 12+ privacy and Wi-Fi hardware restrictions?"</div>
-    <div class="qa-a">"On Android 10 (API 29)+, <code>NetworkCapabilities.signalStrength</code> provides transport-layer RSSI directly from <code>ConnectivityManager</code>, supplemented by <code>WifiManager.connectionInfo</code> for link speed (Mbps) and 2.4/5 GHz frequency (MHz). Because Android Wi-Fi chipsets filter incoming UDP broadcast frames by default to save power, <code>MainActivity.kt</code> acquires a <code>WifiManager.MulticastLock</code> (<code>simmerlink_udp_manet_lock</code>). Finally, in <code>AndroidManifest.xml</code>, we declare <code>NEARBY_WIFI_DEVICES</code> and <code>BLUETOOTH_SCAN</code> with <code>android:usesPermissionFlags='neverForLocation'</code> so we never harvest user GPS location."</div>
+    <div class="qa-q">Q3: "Can your app really control commercial Bluetooth smart kitchen appliances like Bosch, Philips, or Cosori out of the box?"</div>
+    <div class="qa-a">"Our native Android Kotlin (<code>NativeBleManager.kt</code>) and iOS Swift (<code>CoreBluetooth</code>) BLE 5.0 GATT Central stack performs real hardware scanning, service discovery, CCCD <code>0x2902</code> notifications, and binary characteristic writes. Out of the box, it works directly with <strong>any standard Bluetooth SIG thermometer (<code>0x181A</code>) or weight scale (<code>0x181D</code>)</strong>, with <strong>ESP32 or DIY relay-controlled appliances</strong> running our open 8-byte XOR protocol on Service <code>0xFFE0</code>, and with any open writable GATT device via our <strong>Raw GATT HEX Writer</strong>. Closed commercial brands like Bosch Home Connect or Philips encrypt their proprietary BLE/Wi-Fi handshakes via vendor cloud keys; our modular transport layer isolates the codec cleanly so a vendor SDK adapter could be plugged in without changing the domain or UI layers."</div>
   </div>
 
   <div class="qa-card">
-    <div class="qa-q">Q4: "Why encode BLE GATT telemetry in 2-byte and 3-byte Little-Endian binary instead of sending JSON over BLE?"</div>
-    <div class="qa-a">"The default BLE ATT MTU is 23 bytes (20 bytes of usable notification payload). A JSON string like <code>{\"temp_c\":56.00,\"weight_g\":125.4}</code> exceeds 32 bytes, requiring fragmentation and higher radio duty cycle on coin-cell probes. By following Bluetooth SIG GATT specifications—<strong><code>0x2A6E</code> (signed <code>int16</code> little-endian, 0.01°C)</strong> and <strong><code>0x2A9D</code> (1-byte flags + <code>uint16</code> little-endian, 0.1g)</strong>—our payloads are just <strong>2 bytes and 3 bytes</strong>, cutting radio airtime by over 90%."</div>
+    <div class="qa-q">Q4: "Why did you design an 8-byte binary frame with an XOR checksum for BLE appliance control instead of sending JSON?"</div>
+    <div class="qa-a">"Two reasons: MTU fragmentation and hardware safety. First, the default BLE 4.2/5.0 ATT MTU is 23 bytes—leaving 20 bytes of usable payload per GATT write without MTU negotiation. An 8-byte binary frame (<code>[0xA5, appliance, opcode, flag, valLo, valHi, aux, xor]</code>) always fits inside a single link-layer packet with zero fragmentation and 75–90% less airtime than JSON. Second, when actuating high-power heating relays on an ESP32, the <code>0xA5</code> magic header plus longitudinal XOR checksum ensures corrupted RF bytes are rejected immediately in firmware."</div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q5: "How does your Android native bridge comply with Android 12–15 privacy rules and Wi-Fi multicast filtering?"</div>
+    <div class="qa-a">"On Android Wi-Fi chipsets, incoming broadcast/multicast frames are filtered out by hardware to save battery unless the app holds a <code>WifiManager.MulticastLock</code>; our <code>MainActivity.kt</code> acquires <code>simmerlink_udp_manet_lock</code> only while the Co-Op room is active and releases it on stop. For privacy on Android 12+ (API 31–36), we declare <code>BLUETOOTH_SCAN</code> and <code>NEARBY_WIFI_DEVICES</code> with <code>android:usesPermissionFlags='neverForLocation'</code> in <code>AndroidManifest.xml</code>, allowing local radio discovery without requesting invasive fine GPS location."</div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q6: "How does your BLE implementation connect to the classic Bluetooth RFCOMM concepts we studied in Deliverables 1 to 3?"</div>
+    <div class="qa-a">"In Deliverables 1 to 3 with the MiniCERNBot, we used <strong>Bluetooth Classic (BR/EDR) RFCOMM</strong> serial sockets (<code>UUID 00001101-...</code>), which emulate a continuous byte stream suited for continuous teleoperation commands with a 400 ms keep-alive watchdog. For smart kitchen sensors running on coin-cell batteries, continuous RFCOMM streams consume too much current. Therefore, in SimmerLink we used <strong>Bluetooth Low Energy (BLE 5.0) GATT</strong>, which stays asleep between short connection intervals and pushes asynchronous 2- to 8-byte attribute notifications via CCCD <code>0x2902</code> only when values change."</div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q7: "What caused performance lag on mid-range Android hardware initially, and how did you optimize it to 60 FPS?"</div>
+    <div class="qa-a">"We identified three root causes. First, running a Debug APK uses Dart JIT interpretation inside ART; compiling an <strong>ARM64 AOT Release APK</strong> gave a 5–10x execution speedup. Second, in crowded rooms, unfiltered BLE advertisements flooded our Flutter <code>EventChannel</code> over 100 times per second; adding a <strong>900 ms per-MAC throttle</strong> in <code>NativeBleManager.kt</code> and switching to <code>SCAN_MODE_BALANCED</code> eliminated bridge congestion. Third, we converted the 6-appliance control view to a lazy <code>ListView.builder</code> with <code>RepaintBoundary</code>, bounded image decoding to <code>480x280</code>, enabled SQLite WAL mode, and replaced <code>InkSparkle</code> shaders with <code>InkRipple</code>."</div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q8: "Why did you queue CCCD 0x2902 descriptor writes in NativeBleManager.kt?"</div>
+    <div class="qa-a">"Android's native <code>BluetoothGatt</code> API executes GATT operations asynchronously one at a time per peripheral. If you call <code>gatt.writeDescriptor()</code> in a synchronous loop for three characteristics (<code>0x2A6E</code>, <code>0x2A9D</code>, and <code>0xFF02</code>), the second and third calls return <code>false</code> and are silently dropped because the internal GATT busy flag is still set. By pushing descriptors into an <code>ArrayDeque</code> and dequeuing the next write inside the <code>onDescriptorWrite</code> callback, all three notification subscriptions succeed reliably on every Android phone."</div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q9: "How do cooking timers remain accurate when the user locks the phone or switches apps?"</div>
+    <div class="qa-a">"Mobile OS schedulers suspend user-space Dart isolate timers when backgrounded. Instead of relying on tick counts, <code>CookTimersNotifier</code> stores an absolute <code>DateTime targetEndTime</code> for each parallel recipe step and registers a <code>WidgetsBindingObserver</code>. Upon <code>AppLifecycleState.resumed</code>, it immediately recalculates <code>targetEndTime.difference(DateTime.now())</code>, eliminating clock drift completely."</div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q10: "How did you verify networking reliability without needing physical ESP32 boards in every CI test run?"</div>
+    <div class="qa-a">"We built a <strong>155-test automated suite</strong> spanning three levels: (1) byte-level codec tests verifying signed two's-complement negative temperatures, 0.1g scale framing, and 8-byte XOR corruption rejection; (2) real OS socket integration tests binding actual <code>HttpServer</code>, <code>WebSocket</code>, and <code>RawDatagramSocket</code> ports on loopback to prove full-duplex messaging, HTTP <code>/sync</code> fallback, and mutual-connection echo-loop prevention; and (3) mocked <code>MethodChannel</code> widget tests verifying all four Smart Kitchen Hub tabs end to end."</div>
   </div>
 
 </body>

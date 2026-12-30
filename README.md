@@ -1,52 +1,72 @@
-# Mob Kitchen
+# SimmerLink — Offline-First Smart Kitchen & Multi-Protocol Wireless Ecosystem
 
-Kişisel, offline-first mutfak rehberi, akıllı süpermarket asistanı ve Gemini 2.5 Flash destekli canlı Sous-Chef (Flutter · Riverpod · GoRouter · Drift · Gemini).
+**Universitat Jaume I (UJI) · EI-1057 (*Mobile Networks & Devices*)**  
+Cross-platform **Flutter** (**Android Kotlin** + **iOS Swift**) smart culinary companion & IoT hardware controller integrating **SQLite WAL offline persistence**, **Native BLE 5.0 GATT Sensor & Smart Appliance Control**, **ESP32-S3 Embedded Relay Firmware**, **MANET UDP Broadcast Discovery (`:41234`)**, **Full-Duplex WebSocket Co-Op Sync (`:8765`)**, and **Google Gemini 2.5 Flash Multimodal Vision**.
 
-## Kurulum & Doğrulama
+---
+
+## Build, Analyze & Verification
 
 ```bash
 flutter pub get
-dart run build_runner build --delete-conflicting-outputs  # Drift kodunu üretir
-flutter analyze
-flutter test
-flutter run
+flutter analyze                 # 0 issues
+flutter test                    # 155 / 155 tests passing
+flutter build apk --release     # Builds 59 MB ARM64 AOT Release APK (60 FPS)
 ```
 
-## Mimari (Feature-First Clean Architecture)
+- **Release APK Artifact:** `build/app/outputs/flutter-apk/app-release.apk`
+- **Presentation Materials (`docs/`):**
+  - `docs/UJI_EI1057_ENGLISH_PRESENTATION.pdf` — 14-Slide Widescreen (16:9) English Slide Deck
+  - `docs/UJI_EI1057_ENGLISH_SLIDES.html` — Interactive HTML Deck with Live BLE Hex Encoder & Timer
+  - `docs/UJI_EI1057_SPEAKER_SCRIPT_AND_QA.pdf` — 17–18 Minute Word-for-Word Speaker Script, Pronunciation Guide & 10-Question Jury Q&A Defense Bank
+  - `docs/UJI_EI1057_PRESENTATION.md` — Markdown Master Guide & Demo Playbook
+
+---
+
+## Clean Feature-First Architecture
 
 ```text
 lib/
 ├── main.dart / app.dart
 ├── core/
-│   ├── database/        # Drift: tables.dart, app_database.dart, converters.dart
-│   ├── domain/          # Paylaşılan enum'lar: AisleCategory, MeasurementUnit
+│   ├── database/        # Drift SQLite (PRAGMA journal_mode = WAL, normalized tables)
+│   ├── domain/          # Shared enums: AisleCategory, MeasurementUnit
 │   ├── providers/       # appDatabase, sharedPreferences
-│   ├── router/          # GoRouter (/ , /recipe/:id, /pantry, /cook/:id, /shopping, /profile)
-│   └── theme/           # MobColors, MobTheme, RecipeVisuals (editorial görsel kimlik & alerjen kontrolü)
+│   ├── router/          # GoRouter (/, /recipe/:id, /create-recipe, /pantry, /cook/:id, /shopping, /profile, /wireless)
+│   └── theme/           # MobColors, MobTheme (InkRipple 60fps), RecipeVisuals & Allergen Shield
 └── features/
-    ├── recipes/         # Mob Classics kataloğu, PortionScaler, DiscoveryFeedScreen, RecipeDetailScreen
-    ├── shopping/        # SmartShoppingAggregator, SupermarketScreen (reyon sıralı + panoya kopyalama)
-    ├── cooking/         # CookModeScreen (wakelock, arka plan duvar saati senkronlu CookTimersNotifier, SousChef)
-    ├── profile/         # PersonalTasteProfile & TasteProfileScreen (ekipman, alerji, acı, API/gizlilik ayarları)
-    ├── subscription/    # ChefProPaywallSheet, SubscriptionNotifier (Freemium 3 ücretsiz AI hakkı + Chef Pro)
-    └── ai/              # GeminiRecipeService (Buzdolabı Fotoğraf Vizyonu, Reels/TikTok Tarif Aktarıcı, AI Remix, Sous-Chef)
+    ├── wireless/        # 18 focused files: BLE 5.0 GATT Central, 6 Smart Appliances, UDP :41234 & WS :8765
+    │   ├── data/        # LanSyncAndBleCodecEngine (665 LOC), wireless_seed_catalog.dart
+    │   ├── domain/      # SmartKitchenDevice, ApplianceModels, WirelessTelemetryModels, KitchenPhysicsSimulator
+    │   ├── providers/   # SmartKitchenHubNotifier + _WirelessBleAppliancesMixin + _WirelessLanCoOpMixin
+    │   └── presentation/# SmartKitchenHubScreen (4 tabs: Radar, Appliances, Telemetry, Wi-Fi Co-Op)
+    ├── recipes/         # 16 Seeded Classics + Custom Recipe CRUD, PortionScaler, DiscoveryFeedScreen
+    ├── shopping/        # SmartShoppingAggregator (aisle-grouped merge) & SupermarketScreen
+    ├── cooking/         # CookModeScreen (WakelockPlus, Wall-Clock CookTimersNotifier, Sous-Chef)
+    ├── profile/         # PersonalTasteProfile (equipment, oven-free mode, allergies, spice tolerance)
+    ├── subscription/    # ChefProPaywallSheet & freemium trial flow
+    └── ai/              # GeminiRecipeServiceImpl & strict English GeminiSchemas (Vision, Social Import, Remix)
+
+android/app/src/main/kotlin/com/mobkitchen/mob_kitchen/
+├── MainActivity.kt      # Native OS Radio Diagnostics (ConnectivityManager, WifiManager, MulticastLock)
+└── NativeBleManager.kt  # Custom BLE 5.0 GATT Central (900ms/MAC scan throttle, CCCD 0x2902 queue, API 33+ write)
+
+ios/Runner/
+└── AppDelegate.swift    # iOS CoreBluetooth GATT Central & BSD POSIX getifaddrs (en0 IPv4)
+
+iot_firmware/
+└── esp32_smart_kitchen_node.ino # C++ ESP32-S3 BLE GATT Server (0x181A, 0x181D, 0xFFE0) + 7 GPIO Relays
 ```
 
-## Öne Çıkan Mühendislik ve Ürün Özellikleri
+---
 
-- **Buzdolabı Fotoğrafından Tarif (Multimodal Gemini Vision) & Sosyal Medya (Reels/TikTok) Aktarıcı:**
-  - [`PantryGeneratorScreen`](lib/features/ai/presentation/pantry_generator_screen.dart) üzerinden kamera/galeri ile buzdolabı fotoğrafı çekerek veya Instagram Reels / TikTok / Web tarif linkini yapıştırarak anında yapılandırılmış Mob reçetesi oluşturma.
-- **Kişisel Mutfak Profili & Alerjen Güvenlik Kalkanı:**
-  - [`TasteProfileScreen`](lib/features/profile/presentation/taste_profile_screen.dart) ile mutfak ekipmanları (*Fırınsız Mod* dahil), beslenme hedefleri, hayati alerjiler, sevmediğiniz malzemeler ve acı toleransı yönetimi.
-  - Tarif detayında [`RecipeVisuals.findAllergenOrDislikeWarnings`](lib/core/theme/recipe_visuals.dart) ile deterministik alerjen uyarısı.
-- **Arka Planda Kaymayan Pişirme Sayaçları & Porsiyon Taşıma (`CookModeScreen`):**
-  - [`CookTimersNotifier`](lib/features/cooking/providers/cook_timer_provider.dart) gerçek duvar saati (`targetEndTime`) ve `WidgetsBindingObserver` (`AppLifecycleState.resumed`) senkronizasyonuyla iOS arka plana geçse bile süreyi saniyesi saniyesine korur.
-  - Tarif detayında seçilen porsiyon (`?servings=`) pişirme ekranındaki adım içi malzeme barına otomatik taşınır.
-- **Chef Pro Freemium & Abonelik Mimarisi:**
-  - [`ChefProPaywallSheet`](lib/features/subscription/presentation/chef_pro_paywall_sheet.dart) ile 3 ücretsiz AI deneme hakkı, yıllık/aylık abonelik seçenekleri ve App Store Guideline 3.1.1 uyumlu "Satın Alımları Geri Yükle" akışı.
-- **Android & iOS Çapraz Platform Bluetooth (BLE 5.0) + Kablosuz Yerel Ağ (Wi-Fi LAN Co-Op) Akıllı Mutfak Hub:**
-  - [`SmartKitchenHubScreen`](lib/features/wireless/presentation/smart_kitchen_hub_screen.dart) ve [`LanSyncEngine`](lib/features/wireless/data/lan_sync_engine.dart) ile:
-    - **BLE GATT `0x181A` & `0x2A6E` Akıllı Et/Tava Termometresi:** 0.01°C çözünürlüklü 16-bit Little-Endian binary payload çözücü, Sous-Vide / Steak / Karamelizasyon hedef sıcaklık ön ayarları ve Newton'un Isınma Yasası tabanlı canlı termal eğri simülatörü.
-    - **BLE GATT `0x181D` & `0x2A9D` Akıllı Mutfak Tartısı:** 0.1 g (100 mg) çözünürlüklü ağırlık paketi çözücü, canlı Dara Sıfırlama (*Tare*) ve gramaj hedef barı.
-    - **Android ↔ iOS Wi-Fi LAN Co-Op P2P & UDP Broadcast (`41234`) MANET Senkronizasyonu:** Saf `dart:io` (`HttpServer` + çift yönlü `WebSocket` + `RawDatagramSocket` UDP Broadcast sıfır-konfigürasyonlu MANET keşfi) ve yerel `com.mobkitchen/native_network` (`ConnectivityManager` / `WifiManager` / `BluetoothManager`) köprüsü ile aynı Wi-Fi'daki telefonlar arasında market sepeti tiklerini ve pişirme adımlarını bulut sunucusuna ihtiyaç duymadan milisaniyeler içinde senkronize etme.
-    - **ESP32 Donanım Kodu:** [`iot_firmware/esp32_smart_kitchen_node.ino`](iot_firmware/esp32_smart_kitchen_node.ino) dosyasında gerçek ESP32 + DS18B20 + HX711 Load Cell kurulumu için hazır C++/Arduino BLE & Wi-Fi firmware kodu.
+## Core Mobile Networking & Product Highlights
+
+1. **5-Layer Wireless Protocol Stack Mapped to EI-1057:**
+   - **Native OS Radio Bridge (`com.mobkitchen/native_network`):** Queries live Wi-Fi RSSI (dBm), link speed (Mbps), 2.4 GHz vs. 5 GHz carrier frequency, RFC-1918 LAN IPv4, Bluetooth adapter state, and Android `WifiManager.MulticastLock`, complying with Android 12–15 `neverForLocation` privacy flags.
+   - **Custom Native BLE 5.0 GATT Central (`com.mobkitchen/native_ble`):** Native Kotlin `BluetoothLeScanner` (`SCAN_MODE_BALANCED`, 900 ms per-MAC throttle) and iOS `CoreBluetooth` supporting sequential CCCD `0x2902` subscriptions, peripheral-to-appliance binding, and a **Raw GATT HEX Writer**.
+   - **Bluetooth SIG Binary Sensor Telemetry (`0x181A` & `0x181D`):** 2-byte signed `int16` little-endian temperature (`0x2A6E`, `0.01 °C` precision) and 3-byte weight measurement (`0x2A9D`, `0.1 g` resolution) with Newton's Law thermodynamics fallback (`KitchenPhysicsSimulator`).
+   - **8-Byte XOR-Verified BLE Appliance Actuation (`0xFFE0` → `0xFF01`):** Controls 6 smart appliances (**Convection Oven, Airfryer, Induction Hob, Sous-Vide, Smart Kettle, Range Hood**) via unfragmented `[0xA5, appliance, opcode, flag, valLo, valHi, aux, xor]` frames, paired with `esp32_smart_kitchen_node.ino` driving 7 GPIO relays and an instant `0x06 EMERGENCY_STOP_ALL` kill-switch.
+   - **Zero-Config MANET UDP Discovery (`:41234`) + Full-Duplex WebSocket Co-Op (`:8765`):** Periodic `/24` directed UDP beacons automatically upgrade to full-duplex WebSockets (with `POST /sync` HTTP fallback) protected against mutual-connection echo storms via a 256-entry `_seenPacketIds` ring buffer.
+2. **Offline-First & 60 FPS Mobile Systems Engineering:**
+   - Operates at **0 bps** in underground supermarkets via SQLite WAL (`Drift`), prevents lock-screen timer drift via wall-clock `targetEndTime` + `AppLifecycleState.resumed`, and runs at a locked **60 FPS** via ARM64 AOT compilation, bounded `480×280` GPU image decoding, lazy viewport lists, and dirty-checked 1 Hz physics ticks.

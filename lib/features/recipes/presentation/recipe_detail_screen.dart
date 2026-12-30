@@ -322,16 +322,9 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                 right: 0,
                 child: Container(
                   padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-                  decoration: BoxDecoration(
-                    color: MobColors.surface.withValues(alpha: 0.95),
-                    border: const Border(top: BorderSide(color: MobColors.border)),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.4),
-                        blurRadius: 16,
-                        offset: const Offset(0, -4),
-                      ),
-                    ],
+                  decoration: const BoxDecoration(
+                    color: MobColors.surface,
+                    border: Border(top: BorderSide(color: MobColors.border)),
                   ),
                   child: Row(
                     children: [
@@ -466,6 +459,9 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
               Image.network(
                 visual.imageUrl!,
                 fit: BoxFit.cover,
+                cacheWidth: 960,
+                filterQuality: FilterQuality.low,
+                gaplessPlayback: true,
                 errorBuilder: (context, error, stackTrace) => Container(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(

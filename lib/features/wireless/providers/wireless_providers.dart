@@ -6,75 +6,55 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shopping/providers/shopping_providers.dart';
 import '../data/lan_sync_engine.dart';
+import '../data/wireless_seed_catalog.dart';
 import '../domain/entities/smart_kitchen_device.dart';
+import '../domain/services/kitchen_physics_simulator.dart';
 
-class SmartKitchenHubNotifier extends StateNotifier<SmartKitchenHubState> {
-  SmartKitchenHubNotifier(this._ref)
-      : _engine = LanSyncAndBleCodecEngine(),
-        super(
+part 'wireless_ble_appliances_mixin.dart';
+part 'wireless_lan_coop_mixin.dart';
+
+abstract class _SmartKitchenHubBase extends StateNotifier<SmartKitchenHubState> {
+  _SmartKitchenHubBase(this._ref, this._engine, super.initialState);
+
+  final Ref _ref;
+  final LanSyncAndBleCodecEngine _engine;
+  Timer? _telemetryTicker;
+  StreamSubscription<dynamic>? _bleEventSubscription;
+  final math.Random _rng = math.Random(42);
+  int _physicsTickCount = 0;
+
+  void _ensureTelemetryLoop();
+
+  void _applyDecodedApplianceFrame(
+    Map<String, int> decoded, {
+    required String senderDevice,
+    required String rawHex,
+  });
+}
+
+class SmartKitchenHubNotifier extends _SmartKitchenHubBase
+    with _WirelessLanCoOpMixin, _WirelessBleAppliancesMixin {
+  SmartKitchenHubNotifier(Ref ref)
+      : super(
+          ref,
+          LanSyncAndBleCodecEngine(),
           const SmartKitchenHubState(
-            devices: _defaultCatalogDevices,
+            devices: defaultSmartKitchenDevices,
+            appliances: defaultSmartKitchenAppliances,
           ),
         ) {
     _engine.onPacketReceived = _handleIncomingWirelessPacket;
     _engine.onClientCountChanged = _handleClientCountChanged;
     _engine.onPeerDiscovered = _handleUdpPeerDiscovered;
+    _listenToNativeBleEvents();
   }
 
   static const MethodChannel nativeNetworkChannel =
       MethodChannel('com.mobkitchen/native_network');
-
-  final Ref _ref;
-  final LanSyncAndBleCodecEngine _engine;
-  Timer? _telemetryTicker;
-  final math.Random _rng = math.Random(42);
-
-  static const List<SmartKitchenDevice> _defaultCatalogDevices = [
-    SmartKitchenDevice(
-      id: 'ble_probe_01',
-      name: 'SimmerLink Probe Pro (BLE Meat Thermometer)',
-      type: KitchenDeviceType.meatThermometer,
-      protocol: WirelessProtocol.bleGatt,
-      rssiDbm: -52,
-      batteryPercent: 94,
-      macOrIpAddress: 'AA:BB:CC:18:1A:01',
-      isConnected: false,
-      isSimulated: true,
-    ),
-    SmartKitchenDevice(
-      id: 'ble_scale_01',
-      name: 'SimmerLink Scale Precision (BLE Smart Scale)',
-      type: KitchenDeviceType.smartScale,
-      protocol: WirelessProtocol.bleGatt,
-      rssiDbm: -58,
-      batteryPercent: 87,
-      macOrIpAddress: 'AA:BB:CC:18:1D:02',
-      isConnected: false,
-      isSimulated: true,
-    ),
-    SmartKitchenDevice(
-      id: 'esp32_kitchen_01',
-      name: 'ESP32-S3 Smart Kitchen Sensor Node',
-      type: KitchenDeviceType.esp32SensorNode,
-      protocol: WirelessProtocol.wifiLan,
-      rssiDbm: -61,
-      batteryPercent: 100,
-      macOrIpAddress: '192.168.1.108:8765',
-      isConnected: false,
-      isSimulated: true,
-    ),
-    SmartKitchenDevice(
-      id: 'peer_phone_01',
-      name: 'Sous-Chef Companion (iPhone / Android Co-Op)',
-      type: KitchenDeviceType.peerPhone,
-      protocol: WirelessProtocol.wifiLan,
-      rssiDbm: -49,
-      batteryPercent: 78,
-      macOrIpAddress: '192.168.1.55:8765',
-      isConnected: false,
-      isSimulated: true,
-    ),
-  ];
+  static const MethodChannel nativeBleChannel =
+      MethodChannel('com.mobkitchen/native_ble');
+  static const EventChannel nativeBleEventChannel =
+      EventChannel('com.mobkitchen/native_ble_events');
 
   void _handleClientCountChanged(int wsClientCount) {
     if (!mounted) return;
@@ -86,8 +66,8 @@ class SmartKitchenHubNotifier extends StateNotifier<SmartKitchenHubState> {
     );
   }
 
-  /// Android (`ConnectivityManager` / `WifiManager` / `BluetoothManager`) ve iOS
-  /// yerel ağ tanılama kanalını (`com.mobkitchen/native_network`) sorgular.
+  /// Queries Android (`ConnectivityManager` / `WifiManager` / `BluetoothManager`)
+  /// or iOS (`CoreBluetooth` / BSD `ifaddrs`) native network diagnostics.
   Future<NativeNetworkDiagnostics> refreshNativeNetworkDiagnostics() async {
     try {
       final raw = await nativeNetworkChannel
@@ -98,9 +78,10 @@ class SmartKitchenHubNotifier extends StateNotifier<SmartKitchenHubState> {
           isFromNativeChannel: true,
         );
         if (mounted) {
-          final ip = diag.ipv4Address.isNotEmpty && diag.ipv4Address != '127.0.0.1'
-              ? diag.ipv4Address
-              : state.localIpAddress;
+          final ip =
+              diag.ipv4Address.isNotEmpty && diag.ipv4Address != '127.0.0.1'
+                  ? diag.ipv4Address
+                  : state.localIpAddress;
           state = state.copyWith(
             nativeDiagnostics: diag,
             localIpAddress: ip,
@@ -109,7 +90,7 @@ class SmartKitchenHubNotifier extends StateNotifier<SmartKitchenHubState> {
         return diag;
       }
     } catch (_) {
-      // Test ortamı veya emülatör fallback
+      // Headless test environment or simulator fallback.
     }
 
     final ip = await LanSyncAndBleCodecEngine.resolveLocalIpv4();
@@ -126,7 +107,7 @@ class SmartKitchenHubNotifier extends StateNotifier<SmartKitchenHubState> {
     return fallback;
   }
 
-  /// BLE ve yerel Wi-Fi cihazlarını tarar, ayrıca yerel işletim sistemi ağ tanılamasını günceller.
+  /// Scans simulated/local kitchen sensors and refreshes native OS radio diagnostics.
   Future<void> scanForDevices() async {
     if (state.isScanning) return;
     state = state.copyWith(isScanning: true);
@@ -142,7 +123,6 @@ class SmartKitchenHubNotifier extends StateNotifier<SmartKitchenHubState> {
     await Future<void>.delayed(const Duration(milliseconds: 600));
     if (!mounted) return;
 
-    // RSSI sinyal gücünü gerçekçi biçimde güncelle
     final refreshed = state.devices.map((d) {
       final jitter = _rng.nextInt(5) - 2;
       return d.copyWith(rssiDbm: (d.rssiDbm + jitter).clamp(-85, -42));
@@ -155,60 +135,7 @@ class SmartKitchenHubNotifier extends StateNotifier<SmartKitchenHubState> {
     );
   }
 
-  /// UDP Broadcast (Port 41234) üzerinden keşfedilen MANET eş düğümünü işler ve otomatik bağlar.
-  Future<void> handleUdpBeaconDiscovered(Map<String, dynamic> beacon) async {
-    await _handleUdpPeerDiscovered(beacon);
-  }
-
-  Future<void> _handleUdpPeerDiscovered(Map<String, dynamic> beacon) async {
-    if (!mounted) return;
-    final ip = beacon['ip']?.toString() ?? '192.168.1.99';
-    final port = (beacon['port'] as num?)?.toInt() ?? 8765;
-    final room = beacon['room']?.toString() ?? state.roomCode;
-    final deviceName = beacon['device']?.toString() ?? 'MANET Peer Companion';
-    final endpoint = '$ip:$port';
-    final isNewPeer = !state.discoveredPeers.contains(endpoint);
-
-    final updatedPeers = <String>{...state.discoveredPeers, endpoint}.toList();
-    final updatedDevices = state.devices.map((d) {
-      if (d.id == 'peer_phone_01') {
-        return d.copyWith(
-          macOrIpAddress: endpoint,
-          isConnected: true,
-        );
-      }
-      return d;
-    }).toList();
-
-    final peerConnectedCount = updatedDevices
-        .where((d) => d.isConnected && d.type == KitchenDeviceType.peerPhone)
-        .length;
-
-    final nextEvents = isNewPeer
-        ? [
-            WirelessSyncEvent(
-              id: 'udp_${DateTime.now().microsecondsSinceEpoch}',
-              type: 'udp_beacon',
-              senderDevice: '$deviceName ($endpoint)',
-              description:
-                  'UDP Broadcast (:41234) MANET discovery: Peer found on room $room and connected.',
-              timestamp: DateTime.now(),
-            ),
-            ...state.syncEvents.take(19),
-          ]
-        : state.syncEvents;
-
-    state = state.copyWith(
-      devices: updatedDevices,
-      discoveredPeers: updatedPeers,
-      connectedPeerCount: math.max(peerConnectedCount, _engine.connectedClientsCount),
-      syncEvents: nextEvents,
-    );
-
-    unawaited(_engine.connectToPeerWebSocket(ip, port));
-  }
-
-  /// Toggles connection for a BLE or Wi-Fi device.
+  /// Toggles connection for a BLE sensor or Wi-Fi kitchen node.
   void toggleDeviceConnection(String deviceId) {
     final updated = state.devices.map((d) {
       if (d.id == deviceId) {
@@ -234,7 +161,8 @@ class SmartKitchenHubNotifier extends StateNotifier<SmartKitchenHubState> {
 
     state = state.copyWith(
       devices: updated,
-      connectedPeerCount: math.max(peerConnectedCount, _engine.connectedClientsCount),
+      connectedPeerCount:
+          math.max(peerConnectedCount, _engine.connectedClientsCount),
       syncEvents: [event, ...state.syncEvents.take(19)],
     );
 
@@ -245,11 +173,23 @@ class SmartKitchenHubNotifier extends StateNotifier<SmartKitchenHubState> {
     _ensureTelemetryLoop();
   }
 
+  @override
   void _ensureTelemetryLoop() {
-    if (state.hasConnectedThermometer || state.hasConnectedScale) {
+    if (state.hasConnectedThermometer ||
+        state.hasConnectedScale ||
+        state.hasActiveAppliances) {
       if (_telemetryTicker == null || !_telemetryTicker!.isActive) {
         _telemetryTicker = Timer.periodic(const Duration(seconds: 1), (_) {
-          _tickSimulatedPhysics();
+          if (!mounted) return;
+          _physicsTickCount++;
+          final nextState = KitchenPhysicsSimulator.tick(
+            current: state,
+            tickCount: _physicsTickCount,
+            rng: _rng,
+          );
+          if (nextState != null) {
+            state = nextState;
+          }
         });
       }
     } else {
@@ -258,43 +198,7 @@ class SmartKitchenHubNotifier extends StateNotifier<SmartKitchenHubState> {
     }
   }
 
-  /// Newton'un Isınma Yasası (Newton's Law of Heating) ile gerçekçi termometre fiziği:
-  /// dT/dt = k * (T_ambient - T_current)
-  void _tickSimulatedPhysics() {
-    if (!mounted || !state.simulationModeEnabled) return;
-
-    var nextThermo = state.thermometer;
-    if (state.hasConnectedThermometer) {
-      final current = nextThermo.currentTempC;
-      final ambient = nextThermo.ambientTempC;
-      // Isı transfer katsayısı
-      const k = 0.018;
-      final delta = (ambient - current) * k;
-      final newTemp = double.parse((current + delta).clamp(20.0, 220.0).toStringAsFixed(1));
-      final ratePerMin = double.parse((delta * 60).clamp(0.0, 45.0).toStringAsFixed(1));
-      final nextHistory = [...nextThermo.history.skip(math.max(0, nextThermo.history.length - 23)), newTemp];
-
-      nextThermo = nextThermo.copyWith(
-        currentTempC: newTemp,
-        rateCPerMinute: ratePerMin,
-        history: nextHistory,
-      );
-    }
-
-    // RSSI canlı ufak dalgalanma
-    final updatedDevices = state.devices.map((d) {
-      if (!d.isConnected) return d;
-      final delta = _rng.nextInt(3) - 1;
-      return d.copyWith(rssiDbm: (d.rssiDbm + delta).clamp(-80, -44));
-    }).toList();
-
-    state = state.copyWith(
-      thermometer: nextThermo,
-      devices: updatedDevices,
-    );
-  }
-
-  /// Pişirme hedefi sıcaklığını değiştirir (örn. 56°C Steak, 74°C Tavuk).
+  /// Applies a culinary target temperature preset (e.g. 56°C Medium-Rare Steak, 74°C Chicken).
   void applyTempPreset(CulinaryTempPreset preset) {
     state = state.copyWith(
       thermometer: state.thermometer.copyWith(
@@ -310,13 +214,16 @@ class SmartKitchenHubNotifier extends StateNotifier<SmartKitchenHubState> {
     );
   }
 
-  /// Sunum / Jüri demosu için ocağın ısısını veya çekirdek sıcaklığı anlık artırır.
+  /// Applies an instant heat burst for live thermal curve demonstrations.
   void simulateHeatBurst({double deltaC = 6.5}) {
     final nextTemp = double.parse(
-      (state.thermometer.currentTempC + deltaC).clamp(20.0, 210.0).toStringAsFixed(1),
+      (state.thermometer.currentTempC + deltaC)
+          .clamp(20.0, 210.0)
+          .toStringAsFixed(1),
     );
     final nextHistory = [
-      ...state.thermometer.history.skip(math.max(0, state.thermometer.history.length - 23)),
+      ...state.thermometer.history
+          .skip(math.max(0, state.thermometer.history.length - 23)),
       nextTemp,
     ];
     state = state.copyWith(
@@ -338,7 +245,7 @@ class SmartKitchenHubNotifier extends StateNotifier<SmartKitchenHubState> {
     );
   }
 
-  /// Akıllı tartıda Dara Al (Tare / 0.0g sıfırlama) işlemi.
+  /// Zeroes out (tares) the smart kitchen scale at its current raw load.
   void tareScale() {
     state = state.copyWith(
       scale: state.scale.copyWith(
@@ -348,9 +255,10 @@ class SmartKitchenHubNotifier extends StateNotifier<SmartKitchenHubState> {
     );
   }
 
-  /// Akıllı tartıya malzeme ekleme simülasyonu (veya gerçek sensör güncellemesi).
+  /// Adds weight to the smart kitchen scale (simulation or live load cell update).
   void pourIngredientOnScale(double addedGrams) {
-    final nextRaw = (state.scale.rawWeightGrams + addedGrams).clamp(0.0, 5000.0);
+    final nextRaw =
+        (state.scale.rawWeightGrams + addedGrams).clamp(0.0, 5000.0);
     state = state.copyWith(
       scale: state.scale.copyWith(
         rawWeightGrams: double.parse(nextRaw.toStringAsFixed(1)),
@@ -359,7 +267,10 @@ class SmartKitchenHubNotifier extends StateNotifier<SmartKitchenHubState> {
     );
   }
 
-  void setScaleTarget({required double targetGrams, required String ingredientName}) {
+  void setScaleTarget({
+    required double targetGrams,
+    required String ingredientName,
+  }) {
     state = state.copyWith(
       scale: state.scale.copyWith(
         targetWeightGrams: targetGrams,
@@ -368,285 +279,9 @@ class SmartKitchenHubNotifier extends StateNotifier<SmartKitchenHubState> {
     );
   }
 
-  /// Gerçek yerel Wi-Fi (HTTP + WebSocket) sunucusunu ve UDP Broadcast (Port 41234)
-  /// MANET keşif servisini başlatır veya durdurur.
-  Future<void> toggleLanCoOpServer() async {
-    if (state.isLanHostRunning) {
-      try {
-        await nativeNetworkChannel.invokeMethod<bool>(
-          'setMulticastLock',
-          const <String, dynamic>{'enabled': false},
-        );
-      } catch (_) {}
-      await _engine.stopServer();
-      state = state.copyWith(
-        isLanHostRunning: false,
-        isUdpDiscoveryActive: false,
-      );
-      return;
-    }
-
-    try {
-      await nativeNetworkChannel.invokeMethod<bool>(
-        'setMulticastLock',
-        const <String, dynamic>{'enabled': true},
-      );
-    } catch (_) {}
-
-    final nativeIp = state.nativeDiagnostics.ipv4Address;
-    final hasNativeLanIp = state.nativeDiagnostics.isFromNativeChannel &&
-        nativeIp.isNotEmpty &&
-        nativeIp != '127.0.0.1';
-    final ip = hasNativeLanIp
-        ? nativeIp
-        : await LanSyncAndBleCodecEngine.resolveLocalIpv4();
-    final port = await _engine.startServer(preferredPort: 8765);
-    final udpActive = await _engine.startUdpDiscovery(
-      localIp: ip,
-      lanPort: port,
-      roomCode: state.roomCode,
-    );
-    final event = WirelessSyncEvent(
-      id: 'lan_${DateTime.now().microsecondsSinceEpoch}',
-      type: 'lan_host',
-      senderDevice: 'This Device ($ip:$port)',
-      description:
-          'Wi-Fi P2P Server (HTTP/WS :$port) & UDP MANET Broadcast (:41234) started.',
-      timestamp: DateTime.now(),
-    );
-
-    state = state.copyWith(
-      isLanHostRunning: true,
-      isUdpDiscoveryActive: udpActive,
-      localIpAddress: ip,
-      lanPort: port,
-      syncEvents: [event, ...state.syncEvents.take(19)],
-    );
-  }
-
-  /// Public helper method to process an incoming packet directly.
-  Future<void> processIncomingPacket(Map<String, dynamic> packet) =>
-      _handleIncomingWirelessPacket(packet);
-
-  /// Handles incoming telemetry, grocery, or cooking sync packet over HTTP/WebSocket.
-  Future<void> _handleIncomingWirelessPacket(Map<String, dynamic> packet) async {
-    final nestedPayload = packet['payload'] is Map
-        ? Map<String, dynamic>.from(packet['payload'] as Map)
-        : const <String, dynamic>{};
-    final data = <String, dynamic>{...nestedPayload, ...packet};
-
-    final type = data['type'] as String? ?? 'telemetry';
-    final sender = data['sender'] as String? ?? 'Remote Device';
-
-    if (type == 'telemetry' || data.containsKey('temp_c') || data.containsKey('weight_g')) {
-      final tempC = (data['temp_c'] as num?)?.toDouble();
-      final ambientC = (data['ambient_c'] as num?)?.toDouble();
-      final weightG = (data['weight_g'] as num?)?.toDouble();
-
-      var nextThermo = state.thermometer;
-      if (tempC != null) {
-        nextThermo = nextThermo.copyWith(
-          currentTempC: tempC,
-          ambientTempC: ambientC ?? nextThermo.ambientTempC,
-          history: [...nextThermo.history.skip(math.max(0, nextThermo.history.length - 23)), tempC],
-        );
-      }
-
-      var nextScale = state.scale;
-      if (weightG != null) {
-        nextScale = nextScale.copyWith(rawWeightGrams: weightG, isStable: true);
-      }
-
-      state = state.copyWith(
-        thermometer: nextThermo,
-        scale: nextScale,
-        syncEvents: [
-          WirelessSyncEvent(
-            id: 'pkt_${DateTime.now().microsecondsSinceEpoch}',
-            type: 'telemetry',
-            senderDevice: sender,
-            description:
-                'Live telemetry received: ${tempC != null ? "${tempC.toStringAsFixed(1)}°C " : ""}${weightG != null ? "${weightG.toStringAsFixed(0)}g" : ""}',
-            timestamp: DateTime.now(),
-          ),
-          ...state.syncEvents.take(19),
-        ],
-      );
-      return;
-    }
-
-    if (type == 'shopping_toggle' || type == 'shopping_item_toggle') {
-      final itemId = (data['item_id'] ?? data['itemId'])?.toString();
-      final itemName =
-          (data['item_name'] ?? data['name'] ?? data['item_Name'])?.toString() ?? 'Item';
-      final explicitChecked = (data['checked'] ?? data['is_checked']) as bool?;
-      if (itemId != null && itemId.isNotEmpty) {
-        try {
-          final repo = _ref.read(shoppingRepositoryProvider);
-          if (explicitChecked != null) {
-            await repo.setItemChecked(itemId, explicitChecked);
-          } else {
-            await repo.toggleItemChecked(itemId);
-          }
-        } catch (_) {}
-      }
-
-      final description = data['description']?.toString() ??
-          '"$itemName" updated on grocery list via Co-Op!';
-
-      state = state.copyWith(
-        syncEvents: [
-          WirelessSyncEvent(
-            id: 'sync_${DateTime.now().microsecondsSinceEpoch}',
-            type: type,
-            senderDevice: sender,
-            description: description,
-            timestamp: DateTime.now(),
-          ),
-          ...state.syncEvents.take(19),
-        ],
-      );
-      return;
-    }
-
-    if (type == 'cook_step_sync' || type == 'cook_step') {
-      final recipeId = (data['recipeId'] ?? data['recipe_id'])?.toString() ?? 'recipe';
-      final stepIndex = ((data['stepIndex'] ?? data['step_index']) as num?)?.toInt() ?? 1;
-      final totalSteps = ((data['totalSteps'] ?? data['total_steps']) as num?)?.toInt() ?? 1;
-      final description = data['description']?.toString() ??
-          'Co-Op Cook Sync ($recipeId): Step $stepIndex/$totalSteps';
-
-      state = state.copyWith(
-        lastSyncedCookStep: '$recipeId:$stepIndex/$totalSteps',
-        syncEvents: [
-          WirelessSyncEvent(
-            id: 'cook_${DateTime.now().microsecondsSinceEpoch}',
-            type: 'cook_step_sync',
-            senderDevice: sender,
-            description: description,
-            timestamp: DateTime.now(),
-          ),
-          ...state.syncEvents.take(19),
-        ],
-      );
-    }
-  }
-
-  /// Simulates a peer device updating the shopping list.
-  Future<void> simulatePeerShoppingSync() async {
-    try {
-      final items = _ref.read(shoppingListItemsProvider).valueOrNull;
-      if (items != null && items.isNotEmpty) {
-        final unchecked = items.where((i) => !i.isChecked).firstOrNull ?? items.firstOrNull;
-        if (unchecked != null) {
-          await _handleIncomingWirelessPacket({
-            'type': 'shopping_toggle',
-            'sender': 'Sous-Chef iPhone (Wi-Fi LAN)',
-            'item_id': unchecked.id,
-            'item_name': unchecked.name,
-          });
-          return;
-        }
-      }
-    } catch (_) {}
-
-    await _handleIncomingWirelessPacket({
-      'type': 'shopping_toggle',
-      'sender': 'Sous-Chef Android (Wi-Fi LAN)',
-      'item_name': 'Garlic (Produce)',
-    });
-  }
-
-  /// Simulates peer cook mode step progression.
-  Future<void> simulatePeerCookStepSync() async {
-    const recipeId = 'spicy_vodka_rigatoni';
-    const totalSteps = 4;
-    var nextStep = 1;
-    final current = state.lastSyncedCookStep;
-    if (current != null && current.contains(':')) {
-      final stepPart = current.split(':').last.split('/').first;
-      final parsed = int.tryParse(stepPart) ?? 0;
-      nextStep = (parsed % totalSteps) + 1;
-    }
-    await _handleIncomingWirelessPacket({
-      'type': 'cook_step_sync',
-      'sender': 'Sous-Chef Pixel 9 Pro (Wi-Fi LAN)',
-      'recipeId': recipeId,
-      'stepIndex': nextStep,
-      'totalSteps': totalSteps,
-      'description':
-          'Co-Op Cook Mode Sync ($recipeId): Step $nextStep/$totalSteps',
-    });
-  }
-
-  /// Sends a handshake ping to peer IP:Port via bi-directional WebSocket and HTTP fallback.
-  Future<bool> sendSyncPingToPeer(String ipAndPort) async {
-    final parts = ipAndPort.trim().split(':');
-    final host = parts.first;
-    final port = parts.length > 1 ? (int.tryParse(parts[1]) ?? 8765) : 8765;
-
-    final payload = <String, dynamic>{
-      'type': 'shopping_toggle',
-      'sender': 'SimmerLink (${state.localIpAddress})',
-      'item_name': 'Live Co-Op Handshake',
-    };
-
-    final wsOk = await _engine.connectToPeerWebSocket(host, port);
-    bool ok = wsOk;
-    if (wsOk) {
-      _engine.broadcastJson(payload);
-    } else {
-      ok = await _engine.sendPacketToPeerHttp(
-        hostIp: host,
-        port: port,
-        payload: payload,
-      );
-    }
-
-    final event = WirelessSyncEvent(
-      id: 'ping_${DateTime.now().microsecondsSinceEpoch}',
-      type: ok ? 'peer_ok' : 'peer_sim',
-      senderDevice: '$host:$port',
-      description: ok
-          ? 'Bi-directional WebSocket/HTTP handshake successful!'
-          : 'Packet dispatched to local network (Simulated Ack: $host:$port).',
-      timestamp: DateTime.now(),
-    );
-
-    state = state.copyWith(
-      syncEvents: [event, ...state.syncEvents.take(19)],
-    );
-    return ok;
-  }
-
-  /// Broadcasts a live Co-Op event over local Wi-Fi.
-  void broadcastCoOpEvent(
-    String type,
-    String description, {
-    Map<String, dynamic>? payload,
-  }) {
-    final packet = <String, dynamic>{
-      'type': type,
-      'sender': 'SimmerLink (${state.localIpAddress})',
-      'description': description,
-      if (payload != null) ...payload,
-    };
-    _engine.broadcastJson(packet);
-
-    final event = WirelessSyncEvent(
-      id: 'coop_${DateTime.now().microsecondsSinceEpoch}',
-      type: type,
-      senderDevice: 'This Device (${state.localIpAddress})',
-      description: description,
-      timestamp: DateTime.now(),
-    );
-    state = state.copyWith(
-      syncEvents: [event, ...state.syncEvents.take(19)],
-    );
-  }
-
   @override
   void dispose() {
+    _bleEventSubscription?.cancel();
     _telemetryTicker?.cancel();
     _engine.stopServer();
     super.dispose();

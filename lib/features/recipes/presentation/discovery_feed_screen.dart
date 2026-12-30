@@ -17,7 +17,7 @@ enum RecipeFilter {
   highProtein('High Protein'),
   budget('Budget Friendly'),
   aiGenerated('AI Recipes'),
-  favorites('My Favorites');
+  favorites('Favorites');
 
   const RecipeFilter(this.label);
   final String label;
@@ -35,6 +35,11 @@ class _DiscoveryFeedScreenState extends ConsumerState<DiscoveryFeedScreen> {
   RecipeFilter _selectedFilter = RecipeFilter.all;
   final TextEditingController _searchController = TextEditingController();
 
+  List<Recipe>? _lastSourceRecipes;
+  String? _lastQuery;
+  RecipeFilter? _lastFilter;
+  List<Recipe> _cachedFiltered = const [];
+
   @override
   void dispose() {
     _searchController.dispose();
@@ -42,14 +47,23 @@ class _DiscoveryFeedScreenState extends ConsumerState<DiscoveryFeedScreen> {
   }
 
   List<Recipe> _filterRecipes(List<Recipe> all) {
+    if (identical(all, _lastSourceRecipes) &&
+        _searchQuery == _lastQuery &&
+        _selectedFilter == _lastFilter) {
+      return _cachedFiltered;
+    }
     var list = all;
 
-    // Filtre çipi
     switch (_selectedFilter) {
       case RecipeFilter.all:
         break;
       case RecipeFilter.myRecipes:
-        list = list.where((r) => !r.isBuiltIn && !r.id.startsWith('ai_') && !r.id.startsWith('social_')).toList();
+        list = list
+            .where((r) =>
+                !r.isBuiltIn &&
+                !r.id.startsWith('ai_') &&
+                !r.id.startsWith('social_'))
+            .toList();
       case RecipeFilter.onePot:
         list = list.where((r) => r.category == RecipeCategory.onePot).toList();
       case RecipeFilter.quick:
@@ -59,23 +73,33 @@ class _DiscoveryFeedScreenState extends ConsumerState<DiscoveryFeedScreen> {
       case RecipeFilter.budget:
         list = list.where((r) => r.category == RecipeCategory.budget).toList();
       case RecipeFilter.aiGenerated:
-        list = list.where((r) => !r.isBuiltIn && (r.id.startsWith('ai_') || r.id.startsWith('social_') || r.sourceRecipeId != null)).toList();
+        list = list
+            .where((r) =>
+                !r.isBuiltIn &&
+                (r.id.startsWith('ai_') ||
+                    r.id.startsWith('social_') ||
+                    r.sourceRecipeId != null))
+            .toList();
       case RecipeFilter.favorites:
         list = list.where((r) => r.isFavorite).toList();
     }
 
-    // Arama sorgusu (başlık veya malzeme)
     if (_searchQuery.trim().isNotEmpty) {
       final query = _searchQuery.trim().toLowerCase();
       list = list.where((r) {
         final matchesTitle = r.title.toLowerCase().contains(query);
         final matchesSubtitle = r.subtitle.toLowerCase().contains(query);
-        final matchesIngredient = r.ingredients.any((i) => i.name.toLowerCase().contains(query));
+        final matchesIngredient =
+            r.ingredients.any((i) => i.name.toLowerCase().contains(query));
         final matchesTag = r.tags.any((t) => t.toLowerCase().contains(query));
         return matchesTitle || matchesSubtitle || matchesIngredient || matchesTag;
       }).toList();
     }
 
+    _lastSourceRecipes = all;
+    _lastQuery = _searchQuery;
+    _lastFilter = _selectedFilter;
+    _cachedFiltered = list;
     return list;
   }
 
@@ -86,6 +110,7 @@ class _DiscoveryFeedScreenState extends ConsumerState<DiscoveryFeedScreen> {
     return Scaffold(
       backgroundColor: MobColors.background,
       body: SafeArea(
+        bottom: false,
         child: recipesAsync.when(
           loading: () => const Center(
             child: CircularProgressIndicator(color: MobColors.primary),
@@ -104,222 +129,111 @@ class _DiscoveryFeedScreenState extends ConsumerState<DiscoveryFeedScreen> {
             final filtered = _filterRecipes(allRecipes);
 
             return CustomScrollView(
+              cacheExtent: 280,
+              physics: const BouncingScrollPhysics(
+                parent: AlwaysScrollableScrollPhysics(),
+              ),
               slivers: [
-                // 1. Profile & Welcome Header
+                // 1. Minimal Editorial Top Bar
                 SliverToBoxAdapter(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+                    padding: const EdgeInsets.fromLTRB(20, 10, 20, 8),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Flexible(
-                              child: InkWell(
-                                borderRadius: BorderRadius.circular(24),
-                                onTap: () => context.push(AppRoutes.profile),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Container(
-                                      width: 44,
-                                      height: 44,
-                                      decoration: BoxDecoration(
-                                        gradient: const LinearGradient(
-                                          colors: [MobColors.primary, Color(0xFFC0391B)],
-                                          begin: Alignment.topLeft,
-                                          end: Alignment.bottomRight,
-                                        ),
-                                        shape: BoxShape.circle,
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: MobColors.primary.withValues(alpha: 0.35),
-                                            blurRadius: 10,
-                                            offset: const Offset(0, 3),
-                                          ),
-                                        ],
-                                      ),
-                                      alignment: Alignment.center,
-                                      child: const Icon(
-                                        Icons.local_fire_department_rounded,
-                                        color: Colors.white,
-                                        size: 22,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 12),
-                                    const Flexible(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            'SIMMERLINK',
-                                            style: TextStyle(
-                                              fontSize: 11,
-                                              fontWeight: FontWeight.w900,
-                                              color: MobColors.primaryLight,
-                                              letterSpacing: 2.0,
-                                            ),
-                                          ),
-                                          SizedBox(height: 2),
-                                          Text(
-                                            'Editorial Kitchen & Hub',
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: TextStyle(
-                                              fontSize: 16.5,
-                                              fontWeight: FontWeight.w800,
-                                              color: MobColors.textPrimary,
-                                              letterSpacing: -0.4,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                            Container(
+                              width: 38,
+                              height: 38,
+                              decoration: BoxDecoration(
+                                color: MobColors.primary,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              alignment: Alignment.center,
+                              child: const Icon(
+                                Icons.local_fire_department_rounded,
+                                color: Colors.white,
+                                size: 22,
                               ),
                             ),
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                // Create Custom Recipe Button
-                                IconButton(
-                                  visualDensity: VisualDensity.compact,
-                                  tooltip: 'Create Custom Recipe',
-                                  onPressed: () => context.push(AppRoutes.createRecipe),
-                                  icon: Container(
-                                    padding: const EdgeInsets.all(8),
-                                    decoration: BoxDecoration(
-                                      color: MobColors.primary.withValues(alpha: 0.15),
-                                      shape: BoxShape.circle,
-                                      border: Border.all(color: MobColors.primaryLight.withValues(alpha: 0.4)),
-                                    ),
-                                    child: const Icon(
-                                      Icons.add_rounded,
-                                      color: MobColors.primaryLight,
-                                      size: 18,
-                                    ),
-                                  ),
-                                ),
-                                // Bluetooth (BLE) & Wi-Fi Co-Op Smart Hub Button
-                                IconButton(
-                                  visualDensity: VisualDensity.compact,
-                                  tooltip: 'Bluetooth (BLE) & Wi-Fi Smart Kitchen Hub',
-                                  onPressed: () => context.push(AppRoutes.wirelessHub),
-                                  icon: Container(
-                                    padding: const EdgeInsets.all(8),
-                                    decoration: BoxDecoration(
-                                      color: MobColors.surface,
-                                      shape: BoxShape.circle,
-                                      border: Border.all(color: MobColors.green.withValues(alpha: 0.4)),
-                                    ),
-                                    child: const Icon(
-                                      Icons.bluetooth_connected_rounded,
-                                      color: MobColors.green,
-                                      size: 18,
-                                    ),
-                                  ),
-                                ),
-                                // Social Media (Reels/TikTok) Recipe Import Button
-                                IconButton(
-                                  visualDensity: VisualDensity.compact,
-                                  tooltip: 'Import Recipe from Reels / TikTok',
-                                  onPressed: () => context.push('${AppRoutes.pantryGenerator}?mode=social'),
-                                  icon: Container(
-                                    padding: const EdgeInsets.all(8),
-                                    decoration: BoxDecoration(
-                                      color: MobColors.surface,
-                                      shape: BoxShape.circle,
-                                      border: Border.all(color: MobColors.gold.withValues(alpha: 0.4)),
-                                    ),
-                                    child: const Icon(
-                                      Icons.bolt_rounded,
-                                      color: MobColors.gold,
-                                      size: 18,
-                                    ),
-                                  ),
-                                ),
-                                // Supermarket Mode Button
-                                IconButton(
-                                  visualDensity: VisualDensity.compact,
-                                  tooltip: 'Supermarket Mode',
-                                  onPressed: () => context.push(AppRoutes.supermarket),
-                                  icon: Container(
-                                    padding: const EdgeInsets.all(8),
-                                    decoration: BoxDecoration(
-                                      color: MobColors.surface,
-                                      shape: BoxShape.circle,
-                                      border: Border.all(color: MobColors.border),
-                                    ),
-                                    child: const Icon(
-                                      Icons.shopping_cart_outlined,
+                            const SizedBox(width: 11),
+                            const Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'SimmerLink',
+                                    style: TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w900,
                                       color: MobColors.textPrimary,
-                                      size: 18,
+                                      letterSpacing: -0.6,
+                                      height: 1.1,
                                     ),
                                   ),
-                                ),
-                                // Profile & Settings Button
-                                IconButton(
-                                  visualDensity: VisualDensity.compact,
-                                  tooltip: 'Taste Profile & Settings',
-                                  onPressed: () => context.push(AppRoutes.profile),
-                                  icon: Container(
-                                    padding: const EdgeInsets.all(8),
-                                    decoration: BoxDecoration(
-                                      color: MobColors.surface,
-                                      shape: BoxShape.circle,
-                                      border: Border.all(color: MobColors.border),
-                                    ),
-                                    child: const Icon(
-                                      Icons.tune_rounded,
-                                      color: MobColors.primaryLight,
-                                      size: 18,
+                                  Text(
+                                    'Smart Kitchen & Recipes',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      color: MobColors.textSecondary,
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
+                            ),
+                            _HeaderPillButton(
+                              icon: Icons.add_rounded,
+                              label: 'New',
+                              accent: MobColors.primaryLight,
+                              onTap: () => context.push(AppRoutes.createRecipe),
+                            ),
+                            const SizedBox(width: 8),
+                            _HeaderPillButton(
+                              icon: Icons.auto_awesome_rounded,
+                              label: 'AI Chef',
+                              filled: true,
+                              accent: MobColors.primary,
+                              onTap: () =>
+                                  context.push(AppRoutes.pantryGenerator),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 16),
-                        // Search Bar
-                        Container(
-                          decoration: BoxDecoration(
-                            color: MobColors.surface,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: MobColors.border),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.25),
-                                blurRadius: 10,
-                                offset: const Offset(0, 3),
-                              ),
-                            ],
+                        const SizedBox(height: 14),
+
+                        // Search Bar (flat, crisp, zero expensive shadow)
+                        TextField(
+                          controller: _searchController,
+                          style: const TextStyle(
+                            color: MobColors.textPrimary,
+                            fontSize: 14,
                           ),
-                          child: TextField(
-                            controller: _searchController,
-                            style: const TextStyle(color: MobColors.textPrimary, fontSize: 14),
-                            onChanged: (val) => setState(() => _searchQuery = val),
-                            decoration: InputDecoration(
-                              hintText: 'Search recipes, ingredients or tags...',
-                              hintStyle: const TextStyle(color: MobColors.textMuted, fontSize: 13),
-                              prefixIcon: const Icon(
-                                Icons.search_rounded,
-                                color: MobColors.textSecondary,
-                                size: 21,
-                              ),
-                              suffixIcon: _searchQuery.isNotEmpty
-                                  ? IconButton(
-                                      icon: const Icon(Icons.close, size: 18, color: MobColors.textMuted),
-                                      onPressed: () {
-                                        _searchController.clear();
-                                        setState(() => _searchQuery = '');
-                                      },
-                                    )
-                                  : null,
-                              border: InputBorder.none,
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                          onChanged: (val) =>
+                              setState(() => _searchQuery = val),
+                          decoration: InputDecoration(
+                            hintText: 'Search recipes, ingredients or tags...',
+                            prefixIcon: const Icon(
+                              Icons.search_rounded,
+                              color: MobColors.textSecondary,
+                              size: 20,
+                            ),
+                            suffixIcon: _searchQuery.isNotEmpty
+                                ? IconButton(
+                                    icon: const Icon(
+                                      Icons.close,
+                                      size: 18,
+                                      color: MobColors.textMuted,
+                                    ),
+                                    onPressed: () {
+                                      _searchController.clear();
+                                      setState(() => _searchQuery = '');
+                                    },
+                                  )
+                                : null,
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 12,
                             ),
                           ),
                         ),
@@ -328,27 +242,37 @@ class _DiscoveryFeedScreenState extends ConsumerState<DiscoveryFeedScreen> {
                   ),
                 ),
 
-                // 2. Kategori Çipleri (Yatay Liste)
+                // 2. Filter Chips (lightweight, crisp)
                 SliverToBoxAdapter(
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-                    child: Row(
-                      children: RecipeFilter.values.map((filter) {
+                  child: SizedBox(
+                    height: 44,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      itemCount: RecipeFilter.values.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 8),
+                      itemBuilder: (context, i) {
+                        final filter = RecipeFilter.values[i];
                         final isSelected = _selectedFilter == filter;
-                        return Padding(
-                          padding: const EdgeInsets.only(right: 8),
+                        return Center(
                           child: InkWell(
-                            onTap: () => setState(() => _selectedFilter = filter),
+                            onTap: () =>
+                                setState(() => _selectedFilter = filter),
                             borderRadius: BorderRadius.circular(20),
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 180),
-                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 8,
+                              ),
                               decoration: BoxDecoration(
-                                color: isSelected ? MobColors.primary : MobColors.card,
+                                color: isSelected
+                                    ? MobColors.primary
+                                    : MobColors.surface,
                                 borderRadius: BorderRadius.circular(20),
                                 border: Border.all(
-                                  color: isSelected ? MobColors.primary : MobColors.border,
+                                  color: isSelected
+                                      ? MobColors.primary
+                                      : MobColors.border,
                                 ),
                               ),
                               child: Text(
@@ -356,21 +280,23 @@ class _DiscoveryFeedScreenState extends ConsumerState<DiscoveryFeedScreen> {
                                 style: TextStyle(
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w700,
-                                  color: isSelected ? Colors.white : MobColors.textSecondary,
+                                  color: isSelected
+                                      ? Colors.white
+                                      : MobColors.textSecondary,
                                 ),
                               ),
                             ),
                           ),
                         );
-                      }).toList(),
+                      },
                     ),
                   ),
                 ),
 
-                // 3. Tarif Sayacı & Başlık
+                // 3. Section Header
                 SliverToBoxAdapter(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
                     child: Row(
                       children: [
                         Text(
@@ -379,22 +305,16 @@ class _DiscoveryFeedScreenState extends ConsumerState<DiscoveryFeedScreen> {
                             fontSize: 16,
                             fontWeight: FontWeight.w800,
                             color: MobColors.textPrimary,
+                            letterSpacing: -0.3,
                           ),
                         ),
                         const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: MobColors.surface,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Text(
-                            '${filtered.length}',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
-                              color: MobColors.primaryLight,
-                            ),
+                        Text(
+                          '${filtered.length} recipes',
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                            color: MobColors.textMuted,
                           ),
                         ),
                       ],
@@ -402,9 +322,7 @@ class _DiscoveryFeedScreenState extends ConsumerState<DiscoveryFeedScreen> {
                   ),
                 ),
 
-                const SliverToBoxAdapter(child: SizedBox(height: 8)),
-
-                // 4. Tarif Listesi ya da Boş Durum
+                // 4. Recipe Feed or Empty State
                 if (filtered.isEmpty)
                   SliverFillRemaining(
                     hasScrollBody: false,
@@ -416,10 +334,10 @@ class _DiscoveryFeedScreenState extends ConsumerState<DiscoveryFeedScreen> {
                           children: [
                             const Icon(
                               Icons.search_off_rounded,
-                              size: 56,
+                              size: 48,
                               color: MobColors.textMuted,
                             ),
-                            const SizedBox(height: 16),
+                            const SizedBox(height: 14),
                             const Text(
                               'No recipes found matching your criteria',
                               style: TextStyle(
@@ -431,51 +349,34 @@ class _DiscoveryFeedScreenState extends ConsumerState<DiscoveryFeedScreen> {
                             ),
                             const SizedBox(height: 8),
                             const Text(
-                              'Try a different search or use Gemini AI to generate a custom recipe from your fridge ingredients.',
+                              'Try another keyword or create a custom recipe.',
                               style: TextStyle(
                                 fontSize: 13,
                                 color: MobColors.textSecondary,
                               ),
                               textAlign: TextAlign.center,
                             ),
-                            const SizedBox(height: 20),
+                            const SizedBox(height: 18),
                             Wrap(
                               spacing: 10,
                               runSpacing: 10,
                               alignment: WrapAlignment.center,
                               children: [
-                                ElevatedButton.icon(
-                                  onPressed: () => context.push(AppRoutes.createRecipe),
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: MobColors.card,
-                                    foregroundColor: MobColors.textPrimary,
-                                    side: const BorderSide(color: MobColors.border),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                                OutlinedButton.icon(
+                                  onPressed: () =>
+                                      context.push(AppRoutes.createRecipe),
+                                  icon: const Icon(
+                                    Icons.add_rounded,
+                                    size: 18,
+                                    color: MobColors.primaryLight,
                                   ),
-                                  icon: const Icon(Icons.add_rounded, size: 18, color: MobColors.primaryLight),
-                                  label: const Text(
-                                    'Create Recipe',
-                                    style: TextStyle(fontWeight: FontWeight.w800),
-                                  ),
+                                  label: const Text('Create Recipe'),
                                 ),
                                 ElevatedButton.icon(
-                                  onPressed: () => context.push(AppRoutes.pantryGenerator),
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: MobColors.primary,
-                                    foregroundColor: Colors.white,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                                  ),
+                                  onPressed: () =>
+                                      context.push(AppRoutes.pantryGenerator),
                                   icon: const Icon(Icons.auto_awesome, size: 18),
-                                  label: const Text(
-                                    'Generate from Fridge',
-                                    style: TextStyle(fontWeight: FontWeight.w800),
-                                  ),
+                                  label: const Text('Generate from Fridge'),
                                 ),
                               ],
                             ),
@@ -486,7 +387,7 @@ class _DiscoveryFeedScreenState extends ConsumerState<DiscoveryFeedScreen> {
                   )
                 else
                   SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 80),
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
                     sliver: SliverList(
                       delegate: SliverChildBuilderDelegate(
                         (context, index) {
@@ -496,7 +397,9 @@ class _DiscoveryFeedScreenState extends ConsumerState<DiscoveryFeedScreen> {
                             recipe: recipe,
                             onTap: () => context.push('/recipe/${recipe.id}'),
                             onFavoriteToggle: () {
-                              ref.read(recipeRepositoryProvider).toggleFavorite(recipe.id);
+                              ref
+                                  .read(recipeRepositoryProvider)
+                                  .toggleFavorite(recipe.id);
                             },
                           );
                         },
@@ -509,15 +412,148 @@ class _DiscoveryFeedScreenState extends ConsumerState<DiscoveryFeedScreen> {
           },
         ),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: MobColors.primary,
-        foregroundColor: Colors.white,
-        elevation: 6,
-        onPressed: () => context.push(AppRoutes.pantryGenerator),
-        icon: const Icon(Icons.auto_awesome, size: 20),
-        label: const Text(
-          'AI Pantry Chef',
-          style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -0.2),
+      bottomNavigationBar: Container(
+        decoration: const BoxDecoration(
+          color: MobColors.surface,
+          border: Border(top: BorderSide(color: MobColors.border)),
+        ),
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            child: Row(
+              children: [
+                _BottomNavItem(
+                  icon: Icons.explore_rounded,
+                  label: 'Discover',
+                  selected: true,
+                  onTap: () {},
+                ),
+                _BottomNavItem(
+                  icon: Icons.bluetooth_connected_rounded,
+                  label: 'Appliances',
+                  selected: false,
+                  onTap: () => context.push(
+                    '${AppRoutes.wirelessHub}?tab=appliances',
+                  ),
+                ),
+                _BottomNavItem(
+                  icon: Icons.bolt_rounded,
+                  label: 'Import',
+                  selected: false,
+                  onTap: () => context.push(
+                    '${AppRoutes.pantryGenerator}?mode=social',
+                  ),
+                ),
+                _BottomNavItem(
+                  icon: Icons.shopping_cart_outlined,
+                  label: 'Market',
+                  selected: false,
+                  onTap: () => context.push(AppRoutes.supermarket),
+                ),
+                _BottomNavItem(
+                  icon: Icons.tune_rounded,
+                  label: 'Profile',
+                  selected: false,
+                  onTap: () => context.push(AppRoutes.profile),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _HeaderPillButton extends StatelessWidget {
+  const _HeaderPillButton({
+    required this.icon,
+    required this.label,
+    required this.accent,
+    required this.onTap,
+    this.filled = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color accent;
+  final VoidCallback onTap;
+  final bool filled;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: filled ? accent : MobColors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(
+          color: filled ? accent : MobColors.border,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 16, color: filled ? Colors.white : accent),
+              const SizedBox(width: 5),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w800,
+                  color: filled ? Colors.white : MobColors.textPrimary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BottomNavItem extends StatelessWidget {
+  const _BottomNavItem({
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = selected ? MobColors.primaryLight : MobColors.textSecondary;
+    return Expanded(
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 22, color: color),
+              const SizedBox(height: 3),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                  color: color,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

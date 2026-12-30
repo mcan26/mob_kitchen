@@ -1,35 +1,34 @@
 import 'package:flutter/material.dart';
 
-/// Warm, appetizing, and high-contrast editorial color palette.
+/// Refined Obsidian & Warm Ember editorial color palette (OLED-friendly, high contrast).
 abstract final class MobColors {
-  // Canlı vurgular
-  static const primary = Color(0xFFE84A27); // Vurucu chili turuncusu
-  static const primaryLight = Color(0xFFFF6F43);
-  static const primaryDark = Color(0xFFC0391B);
+  // Primary culinary ember accents
+  static const primary = Color(0xFFF0542B);
+  static const primaryLight = Color(0xFFFF7A52);
+  static const primaryDark = Color(0xFFC73D1A);
 
-  static const gold = Color(0xFFF5A623); // Yumurta sarısı / Altın kurallar
-  static const goldSurface = Color(0xFF2A2318);
-  static const goldBorder = Color(0xFF6B4E1B);
+  static const gold = Color(0xFFF5B041);
+  static const goldSurface = Color(0xFF231D13);
+  static const goldBorder = Color(0xFF5C441B);
 
-  static const green = Color(0xFF27AE60); // Taze otlar / Başarı
-  static const greenSurface = Color(0xFF16281D);
-  static const greenBorder = Color(0xFF1F5436);
+  static const green = Color(0xFF2ECC71);
+  static const greenSurface = Color(0xFF12231A);
+  static const greenBorder = Color(0xFF1E4E33);
 
-  static const red = Color(0xFFE74C3C); // Hata / Dikkat
-  static const redSurface = Color(0xFF2C1818);
+  static const red = Color(0xFFFF5C5C);
+  static const redSurface = Color(0xFF2A1416);
 
-  // Koyu Arka Plan & Kartlar (Editorial Dark)
-  static const background = Color(0xFF121214);
-  static const surface = Color(0xFF1A1A1E);
-  static const card = Color(0xFF222228);
-  static const cardSubtle = Color(0xFF2C2C34);
-  static const border = Color(0xFF33333D);
+  // Deep Obsidian Surfaces (zero muddy grey)
+  static const background = Color(0xFF0B0B0E);
+  static const surface = Color(0xFF141419);
+  static const card = Color(0xFF1B1B22);
+  static const cardSubtle = Color(0xFF23232C);
+  static const border = Color(0xFF2A2A35);
 
-  // Metin Tonları
-  static const textPrimary = Color(0xFFF5F5F7);
-  static const textSecondary = Color(0xFFA5A5B0);
-  static const textMuted = Color(0xFF6E6E78);
+  // High-contrast Typography
+  static const textPrimary = Color(0xFFF7F7FA);
+  static const textSecondary = Color(0xFFA0A0B0);
+  static const textMuted = Color(0xFF6B6B7A);
 
-  // Açık Kart / Vurgular
   static const warmWhite = Color(0xFFFFFDF9);
 }

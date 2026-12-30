@@ -1,48 +1,54 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'mob_colors.dart';
 
+/// Cached, zero-jank editorial dark theme (avoids runtime GoogleFonts HTTP stalls).
 abstract final class MobTheme {
-  static ThemeData get darkTheme {
-    final baseTextTheme = ThemeData.dark(useMaterial3: true).textTheme;
-    final textTheme = GoogleFonts.plusJakartaSansTextTheme(baseTextTheme).copyWith(
-      displayLarge: GoogleFonts.plusJakartaSans(
-        fontSize: 32,
+  static final ThemeData darkTheme = _buildDarkTheme();
+
+  static ThemeData _buildDarkTheme() {
+    const baseTextStyle = TextStyle(color: MobColors.textPrimary);
+
+    const textTheme = TextTheme(
+      displayLarge: TextStyle(
+        fontSize: 30,
         fontWeight: FontWeight.w800,
         color: MobColors.textPrimary,
         letterSpacing: -0.8,
+        height: 1.15,
       ),
-      displayMedium: GoogleFonts.plusJakartaSans(
-        fontSize: 26,
+      displayMedium: TextStyle(
+        fontSize: 24,
         fontWeight: FontWeight.w800,
         color: MobColors.textPrimary,
         letterSpacing: -0.6,
+        height: 1.2,
       ),
-      titleLarge: GoogleFonts.plusJakartaSans(
+      titleLarge: TextStyle(
         fontSize: 20,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w800,
         color: MobColors.textPrimary,
         letterSpacing: -0.4,
       ),
-      titleMedium: GoogleFonts.plusJakartaSans(
+      titleMedium: TextStyle(
         fontSize: 16,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w700,
         color: MobColors.textPrimary,
+        letterSpacing: -0.2,
       ),
-      bodyLarge: GoogleFonts.plusJakartaSans(
+      bodyLarge: TextStyle(
         fontSize: 15,
         fontWeight: FontWeight.w400,
         color: MobColors.textPrimary,
         height: 1.5,
       ),
-      bodyMedium: GoogleFonts.plusJakartaSans(
-        fontSize: 13,
+      bodyMedium: TextStyle(
+        fontSize: 13.5,
         fontWeight: FontWeight.w400,
         color: MobColors.textSecondary,
         height: 1.4,
       ),
-      labelLarge: GoogleFonts.plusJakartaSans(
+      labelLarge: TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w700,
         color: MobColors.textPrimary,
@@ -53,6 +59,7 @@ abstract final class MobTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: MobColors.background,
+      splashFactory: InkRipple.splashFactory,
       colorScheme: const ColorScheme.dark(
         primary: MobColors.primary,
         onPrimary: Colors.white,
@@ -63,25 +70,25 @@ abstract final class MobTheme {
         error: MobColors.red,
       ),
       textTheme: textTheme,
-      appBarTheme: AppBarTheme(
+      appBarTheme: const AppBarTheme(
         backgroundColor: MobColors.background,
         scrolledUnderElevation: 0,
         elevation: 0,
         centerTitle: false,
-        titleTextStyle: GoogleFonts.plusJakartaSans(
-          fontSize: 20,
+        titleTextStyle: TextStyle(
+          fontSize: 19,
           fontWeight: FontWeight.w800,
           color: MobColors.textPrimary,
           letterSpacing: -0.4,
         ),
-        iconTheme: const IconThemeData(color: MobColors.textPrimary),
+        iconTheme: IconThemeData(color: MobColors.textPrimary),
       ),
       cardTheme: CardThemeData(
         color: MobColors.card,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(20),
           side: const BorderSide(color: MobColors.border, width: 1),
         ),
       ),
@@ -89,10 +96,9 @@ abstract final class MobTheme {
         backgroundColor: MobColors.surface,
         selectedColor: MobColors.primary,
         side: const BorderSide(color: MobColors.border),
-        labelStyle: GoogleFonts.plusJakartaSans(
-          fontSize: 12,
+        labelStyle: baseTextStyle.copyWith(
+          fontSize: 12.5,
           fontWeight: FontWeight.w600,
-          color: MobColors.textPrimary,
         ),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
@@ -104,9 +110,10 @@ abstract final class MobTheme {
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-          textStyle: GoogleFonts.plusJakartaSans(
+          textStyle: const TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w700,
+            letterSpacing: -0.2,
           ),
         ),
       ),
@@ -116,7 +123,7 @@ abstract final class MobTheme {
           side: const BorderSide(color: MobColors.border),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-          textStyle: GoogleFonts.plusJakartaSans(
+          textStyle: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
           ),
@@ -138,7 +145,7 @@ abstract final class MobTheme {
           borderSide: const BorderSide(color: MobColors.primary, width: 1.5),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        hintStyle: GoogleFonts.plusJakartaSans(
+        hintStyle: const TextStyle(
           fontSize: 14,
           color: MobColors.textMuted,
         ),
