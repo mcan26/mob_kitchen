@@ -255,6 +255,17 @@ class SmartKitchenHubNotifier extends _SmartKitchenHubBase
     );
   }
 
+  /// Resets both raw weight and tare offset on the smart kitchen scale to zero.
+  void resetScale() {
+    state = state.copyWith(
+      scale: state.scale.copyWith(
+        rawWeightGrams: 0.0,
+        tareOffsetGrams: 0.0,
+        isStable: true,
+      ),
+    );
+  }
+
   /// Adds weight to the smart kitchen scale (simulation or live load cell update).
   void pourIngredientOnScale(double addedGrams) {
     final nextRaw =

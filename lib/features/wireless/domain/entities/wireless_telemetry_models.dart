@@ -70,7 +70,7 @@ class SmartScaleTelemetry extends Equatable {
   double get netWeightGrams => (rawWeightGrams - tareOffsetGrams).clamp(0.0, 10000.0);
 
   double get progress =>
-      targetWeightGrams > 0 ? (netWeightGrams / targetWeightGrams).clamp(0.0, 1.2) : 0.0;
+      targetWeightGrams > 0 ? (netWeightGrams / targetWeightGrams).clamp(0.0, double.infinity) : 0.0;
 
   bool get isAtTarget =>
       targetWeightGrams > 0 && (netWeightGrams - targetWeightGrams).abs() <= 5.0;

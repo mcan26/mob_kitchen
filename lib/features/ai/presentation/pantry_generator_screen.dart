@@ -239,7 +239,7 @@ class _PantryGeneratorScreenState extends ConsumerState<PantryGeneratorScreen> {
           backgroundColor: MobColors.green,
         ),
       );
-      context.go('/recipe/${_generatedRecipe!.id}');
+      context.pushReplacement('/recipe/${_generatedRecipe!.id}');
     }
   }
 

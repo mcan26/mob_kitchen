@@ -2,10 +2,13 @@ package com.mobkitchen.mob_kitchen
 
 import android.bluetooth.BluetoothManager
 import android.content.Context
+import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.wifi.WifiManager
 import android.os.Build
+import android.os.Bundle
+import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -15,16 +18,102 @@ import java.net.NetworkInterface
 class MainActivity : FlutterActivity() {
     companion object {
         private const val NATIVE_NETWORK_CHANNEL = "com.mobkitchen/native_network"
+        private const val TIMER_ALARM_CHANNEL = "com.mobkitchen/timer_alarm"
         private const val MULTICAST_LOCK_TAG = "mob_kitchen_udp_manet_lock"
     }
 
     private var multicastLock: WifiManager.MulticastLock? = null
     private var nativeBleManager: NativeBleManager? = null
+    private val scheduledAlarmIds = mutableSetOf<Int>()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        applyLockScreenFlagsIfFromAlarm(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        applyLockScreenFlagsIfFromAlarm(intent)
+    }
+
+    private fun applyLockScreenFlagsIfFromAlarm(intent: Intent?) {
+        val fromAlarm = intent?.getBooleanExtra(TimerAlarmReceiver.EXTRA_FROM_TIMER_ALARM, false) == true
+        if (!fromAlarm) return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+        } else {
+            @Suppress("DEPRECATION")
+            window.addFlags(
+                WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
+                    WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
+            )
+        }
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
 
         nativeBleManager = NativeBleManager(this, flutterEngine.dartExecutor.binaryMessenger)
+
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            TIMER_ALARM_CHANNEL
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "initChannel" -> {
+                    TimerAlarmReceiver.ensureChannel(applicationContext)
+                    result.success(true)
+                }
+                "scheduleAlarm" -> {
+                    val id = call.argument<Int>("id") ?: 0
+                    val title = call.argument<String>("title") ?: "Timer Finished!"
+                    val body = call.argument<String>("body") ?: "Your cooking timer is ready!"
+                    val triggerAtMillis = call.argument<Number>("triggerAtMillis")?.toLong() ?: 0L
+                    if (triggerAtMillis <= System.currentTimeMillis()) {
+                        result.success(false)
+                    } else {
+                        val ok = TimerAlarmReceiver.schedule(
+                            applicationContext,
+                            id,
+                            title,
+                            body,
+                            triggerAtMillis
+                        )
+                        if (ok) scheduledAlarmIds.add(id)
+                        result.success(ok)
+                    }
+                }
+                "showAlarmNow" -> {
+                    val id = call.argument<Int>("id") ?: 0
+                    val title = call.argument<String>("title") ?: "Timer Finished!"
+                    val body = call.argument<String>("body") ?: "Your cooking timer is ready!"
+                    TimerAlarmReceiver.cancel(applicationContext, id)
+                    scheduledAlarmIds.remove(id)
+                    TimerAlarmReceiver.showAlarmNotification(applicationContext, id, title, body)
+                    result.success(true)
+                }
+                "isAlarmPending" -> {
+                    val id = call.argument<Int>("id") ?: 0
+                    result.success(TimerAlarmReceiver.isPending(applicationContext, id))
+                }
+                "cancelAlarm" -> {
+                    val id = call.argument<Int>("id") ?: 0
+                    TimerAlarmReceiver.cancel(applicationContext, id)
+                    scheduledAlarmIds.remove(id)
+                    result.success(true)
+                }
+                "cancelAllAlarms" -> {
+                    for (id in scheduledAlarmIds.toList()) {
+                        TimerAlarmReceiver.cancel(applicationContext, id)
+                    }
+                    scheduledAlarmIds.clear()
+                    result.success(true)
+                }
+                else -> result.notImplemented()
+            }
+        }
 
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/mob_colors.dart';
+import '../../cooking/providers/cook_timer_provider.dart';
 import '../domain/entities/recipe.dart';
 import '../domain/entities/recipe_enums.dart';
 import '../providers/recipe_providers.dart';
@@ -201,6 +202,9 @@ class _DiscoveryFeedScreenState extends ConsumerState<DiscoveryFeedScreen> {
                           ],
                         ),
                         const SizedBox(height: 14),
+
+                        // Active Cooking Timers Banner (visible when any timer is active)
+                        const _HomeActiveTimersBanner(),
 
                         // Search Bar (flat, crisp, zero expensive shadow)
                         TextField(
@@ -555,6 +559,159 @@ class _BottomNavItem extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _HomeActiveTimersBanner extends ConsumerWidget {
+  const _HomeActiveTimersBanner();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final timers = ref.watch(cookTimersProvider);
+    if (timers.isEmpty) return const SizedBox.shrink();
+
+    final timerList = timers.values.toList();
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      decoration: BoxDecoration(
+        color: MobColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: MobColors.goldBorder.withValues(alpha: 0.65)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.timer_outlined, size: 16, color: MobColors.gold),
+              const SizedBox(width: 6),
+              Text(
+                'Active Timers (${timerList.length})',
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  color: MobColors.gold,
+                  letterSpacing: 0.2,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: timerList.map((timer) {
+                final isFinished = timer.isFinished;
+                final isRunning = timer.isRunning;
+                final titleText = (timer.recipeTitle != null && timer.recipeTitle!.isNotEmpty)
+                    ? '${timer.recipeTitle} · Step ${timer.stepNumber}: ${timer.label}'
+                    : 'Step ${timer.stepNumber}: ${timer.label}';
+
+                return InkWell(
+                  onTap: timer.recipeId != null
+                      ? () => context.push('/cook/${timer.recipeId}')
+                      : null,
+                  borderRadius: BorderRadius.circular(12),
+                  child: Container(
+                    margin: const EdgeInsets.only(right: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                    decoration: BoxDecoration(
+                      color: isFinished
+                          ? MobColors.green.withValues(alpha: 0.16)
+                          : isRunning
+                              ? MobColors.goldSurface
+                              : MobColors.card,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: isFinished
+                            ? MobColors.green
+                            : isRunning
+                                ? MobColors.gold
+                                : MobColors.border,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          isFinished
+                              ? Icons.check_circle
+                              : isRunning
+                                  ? Icons.timer
+                                  : Icons.pause_circle_outline,
+                          size: 15,
+                          color: isFinished
+                              ? MobColors.green
+                              : isRunning
+                                  ? MobColors.gold
+                                  : MobColors.textSecondary,
+                        ),
+                        const SizedBox(width: 6),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 180),
+                          child: Text(
+                            titleText,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: MobColors.textPrimary,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          isFinished ? 'Done!' : timer.formattedRemaining,
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w900,
+                            color: isFinished ? MobColors.green : MobColors.gold,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                        if (!isFinished) ...[
+                          const SizedBox(width: 6),
+                          InkWell(
+                            onTap: () {
+                              ref.read(cookTimersProvider.notifier).startOrToggleTimer(
+                                    stepNumber: timer.stepNumber,
+                                    label: timer.label,
+                                    durationSeconds: timer.totalSeconds,
+                                    recipeId: timer.recipeId,
+                                    recipeTitle: timer.recipeTitle,
+                                  );
+                            },
+                            child: Icon(
+                              isRunning ? Icons.pause : Icons.play_arrow,
+                              size: 16,
+                              color: MobColors.textPrimary,
+                            ),
+                          ),
+                        ],
+                        const SizedBox(width: 4),
+                        InkWell(
+                          onTap: () {
+                            ref.read(cookTimersProvider.notifier).removeTimer(timer.id);
+                          },
+                          child: const Icon(
+                            Icons.close,
+                            size: 14,
+                            color: MobColors.textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+        ],
       ),
     );
   }

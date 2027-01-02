@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/timer_notification_service.dart';
+
 /// Zamanlayıcı bittiğinde ses ve haptic bildirim callback'i.
 typedef TimerFinishedCallback = void Function(ActiveTimerState timer);
 
@@ -15,6 +17,8 @@ class ActiveTimerState {
     required this.remainingSeconds,
     required this.isRunning,
     this.targetEndTime,
+    this.recipeId,
+    this.recipeTitle,
   });
 
   final String id;
@@ -23,6 +27,8 @@ class ActiveTimerState {
   final int totalSeconds;
   final int remainingSeconds;
   final bool isRunning;
+  final String? recipeId;
+  final String? recipeTitle;
 
   /// Arka planda (iOS uygulama askıya alındığında) sürenin kaymaması için
   /// gerçek duvar saati bitiş zamanı.
@@ -52,6 +58,8 @@ class ActiveTimerState {
       remainingSeconds: remainingSeconds ?? this.remainingSeconds,
       isRunning: isRunning ?? this.isRunning,
       targetEndTime: clearTargetEndTime ? null : (targetEndTime ?? this.targetEndTime),
+      recipeId: recipeId,
+      recipeTitle: recipeTitle,
     );
   }
 }
@@ -70,6 +78,13 @@ class CookTimersNotifier extends StateNotifier<Map<String, ActiveTimerState>> {
   final DateTime Function() _now;
   Timer? _ticker;
 
+  static String timerIdFor(int stepNumber, {String? recipeId}) {
+    if (recipeId != null && recipeId.isNotEmpty) {
+      return '${recipeId}_step_$stepNumber';
+    }
+    return 'step_$stepNumber';
+  }
+
   static void _defaultOnTimerFinished(ActiveTimerState timer) {
     try {
       HapticFeedback.heavyImpact();
@@ -77,28 +92,55 @@ class CookTimersNotifier extends StateNotifier<Map<String, ActiveTimerState>> {
     } catch (_) {
       // Test ortamı veya platform servis yokluğu koruması
     }
+    unawaited(TimerNotificationService.instance.showTimerFinishedNotification(timer));
+  }
+
+  static void _defaultOnTimerFinishedFromBackground(ActiveTimerState timer) {
+    try {
+      HapticFeedback.heavyImpact();
+      SystemSound.play(SystemSoundType.alert);
+    } catch (_) {
+      // Test ortamı veya platform servis yokluğu koruması
+    }
+    unawaited(
+      TimerNotificationService.instance.showTimerFinishedNotification(
+        timer,
+        avoidDuplicateIfAlreadyFired: true,
+      ),
+    );
+  }
+
+  int _computeNextRemainingSeconds(ActiveTimerState timer, DateTime now) {
+    if (timer.targetEndTime != null) {
+      final diffMs = timer.targetEndTime!.difference(now).inMilliseconds;
+      // Small tolerance prevents 1-second lag when periodic ticks fire a few ms early.
+      if (diffMs <= 150) return 0;
+      return ((diffMs - 150) / 1000).ceil();
+    }
+    return (timer.remainingSeconds - 1).clamp(0, timer.totalSeconds);
   }
 
   void startOrToggleTimer({
     required int stepNumber,
     required String label,
     required int durationSeconds,
+    String? recipeId,
+    String? recipeTitle,
   }) {
-    final timerId = 'step_$stepNumber';
+    final timerId = timerIdFor(stepNumber, recipeId: recipeId);
     final existing = state[timerId];
     final now = _now();
 
     if (existing != null) {
       if (existing.isFinished) {
         // Yeniden başlat
-        state = {
-          ...state,
-          timerId: existing.copyWith(
-            remainingSeconds: durationSeconds,
-            isRunning: true,
-            targetEndTime: now.add(Duration(seconds: durationSeconds)),
-          ),
-        };
+        final restarted = existing.copyWith(
+          remainingSeconds: durationSeconds,
+          isRunning: true,
+          targetEndTime: now.add(Duration(seconds: durationSeconds)),
+        );
+        state = {...state, timerId: restarted};
+        unawaited(TimerNotificationService.instance.scheduleTimerNotification(restarted));
       } else if (existing.isRunning) {
         // Duraklat
         state = {
@@ -108,15 +150,15 @@ class CookTimersNotifier extends StateNotifier<Map<String, ActiveTimerState>> {
             clearTargetEndTime: true,
           ),
         };
+        unawaited(TimerNotificationService.instance.cancelTimerNotification(timerId));
       } else {
         // Devam ettir
-        state = {
-          ...state,
-          timerId: existing.copyWith(
-            isRunning: true,
-            targetEndTime: now.add(Duration(seconds: existing.remainingSeconds)),
-          ),
-        };
+        final resumed = existing.copyWith(
+          isRunning: true,
+          targetEndTime: now.add(Duration(seconds: existing.remainingSeconds)),
+        );
+        state = {...state, timerId: resumed};
+        unawaited(TimerNotificationService.instance.scheduleTimerNotification(resumed));
       }
     } else {
       // Yeni zamanlayıcı ekle ve başlat
@@ -128,8 +170,11 @@ class CookTimersNotifier extends StateNotifier<Map<String, ActiveTimerState>> {
         remainingSeconds: durationSeconds,
         isRunning: true,
         targetEndTime: now.add(Duration(seconds: durationSeconds)),
+        recipeId: recipeId,
+        recipeTitle: recipeTitle,
       );
       state = {...state, timerId: newTimer};
+      unawaited(TimerNotificationService.instance.scheduleTimerNotification(newTimer));
     }
 
     _ensureTickerRunning();
@@ -140,14 +185,15 @@ class CookTimersNotifier extends StateNotifier<Map<String, ActiveTimerState>> {
   void syncWithWallClock() {
     if (state.isEmpty) return;
     final now = _now();
+    var anyRunning = false;
     final updated = <String, ActiveTimerState>{};
     final justFinished = <ActiveTimerState>[];
 
     for (final entry in state.entries) {
       final t = entry.value;
       if (t.isRunning && t.targetEndTime != null) {
-        final diffSeconds = t.targetEndTime!.difference(now).inSeconds;
-        final nextSec = diffSeconds > 0 ? diffSeconds : 0;
+        final nextSec = _computeNextRemainingSeconds(t, now);
+        if (nextSec > 0) anyRunning = true;
         final updatedTimer = t.copyWith(
           remainingSeconds: nextSec,
           isRunning: nextSec > 0,
@@ -158,13 +204,23 @@ class CookTimersNotifier extends StateNotifier<Map<String, ActiveTimerState>> {
           justFinished.add(updatedTimer);
         }
       } else {
+        if (t.isRunning) anyRunning = true;
         updated[entry.key] = t;
       }
     }
 
     state = updated;
     for (final finished in justFinished) {
-      _onTimerFinished(finished);
+      if (identical(_onTimerFinished, _defaultOnTimerFinished)) {
+        _defaultOnTimerFinishedFromBackground(finished);
+      } else {
+        _onTimerFinished(finished);
+      }
+    }
+    if (!anyRunning) {
+      _stopTicker();
+    } else {
+      _ensureTickerRunning();
     }
   }
 
@@ -172,6 +228,7 @@ class CookTimersNotifier extends StateNotifier<Map<String, ActiveTimerState>> {
     final existing = state[timerId];
     if (existing == null) return;
 
+    unawaited(TimerNotificationService.instance.cancelTimerNotification(timerId));
     state = {
       ...state,
       timerId: existing.copyWith(
@@ -183,6 +240,7 @@ class CookTimersNotifier extends StateNotifier<Map<String, ActiveTimerState>> {
   }
 
   void removeTimer(String timerId) {
+    unawaited(TimerNotificationService.instance.cancelTimerNotification(timerId));
     final next = Map<String, ActiveTimerState>.from(state)..remove(timerId);
     state = next;
     if (state.isEmpty || !state.values.any((t) => t.isRunning)) {
@@ -191,6 +249,7 @@ class CookTimersNotifier extends StateNotifier<Map<String, ActiveTimerState>> {
   }
 
   void clearAll() {
+    unawaited(TimerNotificationService.instance.cancelAll());
     _stopTicker();
     state = const {};
   }
@@ -198,6 +257,7 @@ class CookTimersNotifier extends StateNotifier<Map<String, ActiveTimerState>> {
   void _ensureTickerRunning() {
     if (_ticker != null && _ticker!.isActive) return;
     _ticker = Timer.periodic(const Duration(seconds: 1), (timer) {
+      final now = _now();
       var anyRunning = false;
       final updated = <String, ActiveTimerState>{};
       final justFinished = <ActiveTimerState>[];
@@ -205,8 +265,8 @@ class CookTimersNotifier extends StateNotifier<Map<String, ActiveTimerState>> {
       for (final entry in state.entries) {
         final t = entry.value;
         if (t.isRunning && t.remainingSeconds > 0) {
-          anyRunning = true;
-          final nextSec = t.remainingSeconds - 1;
+          final nextSec = _computeNextRemainingSeconds(t, now);
+          if (nextSec > 0) anyRunning = true;
           final updatedTimer = t.copyWith(
             remainingSeconds: nextSec,
             isRunning: nextSec > 0,

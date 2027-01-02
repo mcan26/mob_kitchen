@@ -499,7 +499,7 @@ class _TasteProfileScreenState extends ConsumerState<TasteProfileScreen> {
               const _SectionHeader(
                 icon: Icons.vpn_key_outlined,
                 title: 'AI Connection & Privacy Notice',
-                subtitle: 'Gemini 2.5 Flash AI configuration and data privacy statement.',
+                subtitle: 'Gemini 3.5 Flash-Lite AI configuration and data privacy statement.',
               ),
               const SizedBox(height: 10),
               Container(

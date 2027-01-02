@@ -16,7 +16,7 @@ class GeminiRecipeServiceImpl implements GeminiRecipeService {
   GeminiRecipeServiceImpl({
     required ApiKeyRepository apiKeyRepository,
     required PersonalTasteProfile Function() getTasteProfile,
-    String modelName = 'gemini-2.5-flash',
+    String modelName = 'gemini-3.5-flash-lite',
     http.Client? httpClient,
   })  : _apiKeyRepo = apiKeyRepository,
         _getTasteProfile = getTasteProfile,

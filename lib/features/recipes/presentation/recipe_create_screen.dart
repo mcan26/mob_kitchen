@@ -294,7 +294,11 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen> {
             backgroundColor: MobColors.green,
           ),
         );
-        context.go('/recipe/${newRecipe.id}');
+        if (widget.editRecipeId != null) {
+          context.pop();
+        } else {
+          context.pushReplacement('/recipe/${newRecipe.id}');
+        }
       }
     } catch (e) {
       if (mounted) {

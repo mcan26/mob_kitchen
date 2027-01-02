@@ -99,6 +99,8 @@ class FloatingTimerBar extends ConsumerWidget {
                               stepNumber: timer.stepNumber,
                               label: timer.label,
                               durationSeconds: timer.totalSeconds,
+                              recipeId: timer.recipeId,
+                              recipeTitle: timer.recipeTitle,
                             );
                       },
                       child: Icon(

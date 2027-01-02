@@ -4,10 +4,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'core/providers/core_providers.dart';
+import 'features/cooking/data/timer_notification_service.dart';
 import 'features/recipes/providers/recipe_providers.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await TimerNotificationService.instance.init();
 
   // Keep decoded GPU image cache bounded for smooth 60fps scrolling on Android
   PaintingBinding.instance.imageCache.maximumSize = 80;

@@ -340,11 +340,17 @@ class LiveTelemetryTab extends StatelessWidget {
                 child: Text(
                   scale.isAtTarget
                       ? '✅ Target Reached!'
-                      : '${(scale.progress * 100).clamp(0, 120).toInt()}% Filled',
+                      : scale.progress > 1.0
+                          ? '${(scale.progress * 100).round()}% (Over)'
+                          : '${(scale.progress * 100).round()}% Filled',
                   style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w800,
-                    color: scale.isAtTarget ? MobColors.green : MobColors.gold,
+                    color: scale.isAtTarget
+                        ? MobColors.green
+                        : scale.progress > 1.0
+                            ? MobColors.red
+                            : MobColors.gold,
                   ),
                 ),
               ),
@@ -358,7 +364,11 @@ class LiveTelemetryTab extends StatelessWidget {
               minHeight: 8,
               backgroundColor: MobColors.surface,
               valueColor: AlwaysStoppedAnimation<Color>(
-                scale.isAtTarget ? MobColors.green : MobColors.gold,
+                scale.isAtTarget
+                    ? MobColors.green
+                    : scale.progress > 1.0
+                        ? MobColors.red
+                        : MobColors.gold,
               ),
             ),
           ),
@@ -367,6 +377,18 @@ class LiveTelemetryTab extends StatelessWidget {
             spacing: 8,
             runSpacing: 8,
             children: [
+              OutlinedButton(
+                onPressed: scale.netWeightGrams > 0
+                    ? () => notifier.pourIngredientOnScale(-50)
+                    : null,
+                child: const Text('-50g', style: TextStyle(fontSize: 12)),
+              ),
+              OutlinedButton(
+                onPressed: scale.netWeightGrams > 0
+                    ? () => notifier.pourIngredientOnScale(-100)
+                    : null,
+                child: const Text('-100g', style: TextStyle(fontSize: 12)),
+              ),
               OutlinedButton(
                 onPressed: () => notifier.pourIngredientOnScale(50),
                 child: const Text('+50g Add', style: TextStyle(fontSize: 12)),
@@ -384,10 +406,17 @@ class LiveTelemetryTab extends StatelessWidget {
                   backgroundColor: MobColors.gold,
                   foregroundColor: Colors.black,
                 ),
-                child: const Text(
-                  'Complete to Target (400g)',
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+                child: Text(
+                  'Complete to Target (${scale.targetWeightGrams.toInt()}g)',
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
                 ),
+              ),
+              OutlinedButton.icon(
+                onPressed: (scale.rawWeightGrams > 0 || scale.tareOffsetGrams > 0)
+                    ? notifier.resetScale
+                    : null,
+                icon: const Icon(Icons.restart_alt, size: 15),
+                label: const Text('Reset', style: TextStyle(fontSize: 12)),
               ),
             ],
           ),

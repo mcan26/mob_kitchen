@@ -400,7 +400,13 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
           ),
           child: const Icon(Icons.arrow_back, color: Colors.white, size: 20),
         ),
-        onPressed: () => context.pop(),
+        onPressed: () {
+          if (context.canPop()) {
+            context.pop();
+          } else {
+            context.go(AppRoutes.home);
+          }
+        },
       ),
       actions: [
         if (!recipe.isBuiltIn) ...[

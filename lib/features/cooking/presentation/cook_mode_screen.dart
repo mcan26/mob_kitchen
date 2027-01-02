@@ -449,7 +449,7 @@ class _CookStepView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final timerId = 'step_${step.stepNumber}';
+    final timerId = CookTimersNotifier.timerIdFor(step.stepNumber, recipeId: recipe.id);
     final timers = ref.watch(cookTimersProvider);
     final activeTimer = timers[timerId];
 
@@ -504,6 +504,8 @@ class _CookStepView extends ConsumerWidget {
             _TimerActionButton(
               step: step,
               activeTimer: activeTimer,
+              recipeId: recipe.id,
+              recipeTitle: recipe.title,
             ),
             const SizedBox(height: 16),
           ],
@@ -651,10 +653,14 @@ class _TimerActionButton extends ConsumerWidget {
   const _TimerActionButton({
     required this.step,
     required this.activeTimer,
+    required this.recipeId,
+    required this.recipeTitle,
   });
 
   final RecipeStep step;
   final ActiveTimerState? activeTimer;
+  final String recipeId;
+  final String recipeTitle;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -684,6 +690,8 @@ class _TimerActionButton extends ConsumerWidget {
                   stepNumber: step.stepNumber,
                   label: step.title,
                   durationSeconds: step.timerSeconds!,
+                  recipeId: recipeId,
+                  recipeTitle: recipeTitle,
                 );
           },
           child: Padding(
