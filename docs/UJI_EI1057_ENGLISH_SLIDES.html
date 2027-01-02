@@ -555,8 +555,8 @@
         <div class="grid-4" style="margin-top: 14px;">
           <div class="card">
             <span class="badge badge-primary">Dot 1 · Offline &amp; OS</span>
-            <h3 style="margin-top:8px;">SQLite WAL + Native Radio</h3>
-            <p>Operates at <strong>0 bps</strong> via <code>Drift</code> SQLite WAL, Wall-Clock timers, Kotlin <code>ConnectivityManager</code> &amp; iOS <code>getifaddrs</code>.</p>
+            <h3 style="margin-top:8px;">SQLite WAL + Doze Alarms</h3>
+            <p>Operates at <strong>0 bps</strong> via <code>Drift</code> SQLite WAL, native <code>AlarmManager</code> lock-screen wakeups &amp; Kotlin <code>ConnectivityManager</code>.</p>
           </div>
           <div class="card">
             <span class="badge badge-purple">Dot 2 · WPAN BLE 5.0</span>
@@ -570,8 +570,8 @@
           </div>
           <div class="card">
             <span class="badge badge-green">Dot 4 · WWAN + Quality</span>
-            <h3 style="margin-top:8px;">Gemini Vision + AOT 60fps</h3>
-            <p>Strict-schema multimodal fridge vision, 59 MB ARM AOT Release APK, <code>0</code> lints &amp; <strong>155 / 155</strong> automated tests.</p>
+            <h3 style="margin-top:8px;">Gemini 3.5 + AOT 60fps</h3>
+            <p><code>gemini-3.5-flash-lite</code> fridge vision, ARM64 AOT Release APK, <code>0</code> lints &amp; <strong>155 / 155</strong> automated tests.</p>
           </div>
         </div>
 
@@ -679,11 +679,11 @@
     </section>
 
     <!-- ==================== SLIDE 3: MODULAR ARCHITECTURE & ART AOT (2:30 - 3:45) ==================== -->
-    <section class="slide" data-notes='<span class="cue">[2:30–3:45 · SIGNPOSTING: SOFTWARE ARCHITECTURE &amp; CHAPTER 1 ART]</span> Let us now turn to our software architecture and how it executes on Android hardware. In Chapter 1, Professor Marín explained the Android compilation pipeline: Java and Kotlin source compiles to bytecode, converts to Dalvik Executable DEX files, and executes inside the Android Runtime, ART. In SimmerLink, our native Kotlin bridges compile via Gradle into DEX bytecode, while our modular Dart layers compile Ahead-Of-Time, AOT, directly into native 64-bit ARM machine instructions inside our 59-megabyte Release APK—eliminating JIT interpreter pauses and delivering a locked 60 frames per second.'>
+    <section class="slide" data-notes='<span class="cue">[2:30–3:45 · SIGNPOSTING: SOFTWARE ARCHITECTURE &amp; CHAPTER 1 ART]</span> Let us now turn to our software architecture and how it executes on Android hardware. In Chapter 1, Professor Marín explained the Android compilation pipeline: Java and Kotlin source compiles to bytecode, converts to Dalvik Executable DEX files, and executes inside the Android Runtime, ART. In SimmerLink, our three native Kotlin components—MainActivity, NativeBleManager, and TimerAlarmReceiver—compile via Gradle into DEX bytecode, while our modular Dart layers compile Ahead-Of-Time, AOT, directly into native 64-bit ARM machine instructions inside our Release APK, delivering a locked 60 frames per second.'>
       <div>
         <div class="slide-kicker">
           <span>2 · Clean Modular Architecture &amp; Android ART Execution (EI-1057 Chapter 1)</span>
-          <span class="badge badge-accent">19,634 LOC · Clean Layers</span>
+          <span class="badge badge-accent">22,419 LOC · Clean Layers</span>
         </div>
         <h2>Decoupled 4-Layer Architecture &amp; Native ARM AOT Pipeline</h2>
         <p class="subtitle">Zero "God Classes": every networking, domain, and UI concern is isolated into single-responsibility modules:</p>
@@ -731,7 +731,7 @@
             <rect x="878" y="10" width="232" height="155" rx="11" fill="#171b29" stroke="#22c55e" stroke-width="1.5"/>
             <text x="994" y="32" fill="#22c55e" font-size="12" font-weight="900" text-anchor="middle">NATIVE OS &amp; HARDWARE</text>
             <text x="994" y="55" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">Platform Bridges &amp; Storage</text>
-            <text x="994" y="75" fill="#94a3b8" font-size="10" text-anchor="middle">• MainActivity.kt (Radio + Multicast)</text>
+            <text x="994" y="75" fill="#94a3b8" font-size="10" text-anchor="middle">• MainActivity.kt + TimerAlarmReceiver</text>
             <text x="994" y="93" fill="#94a3b8" font-size="10" text-anchor="middle">• NativeBleManager.kt (553 LOC)</text>
             <text x="994" y="111" fill="#94a3b8" font-size="10" text-anchor="middle">• AppDelegate.swift (CoreBluetooth)</text>
             <text x="994" y="129" fill="#94a3b8" font-size="10" text-anchor="middle">• SQLite WAL + ESP32 C++ Firmware</text>
@@ -762,14 +762,14 @@
     </section>
 
     <!-- ==================== SLIDE 4: OFFLINE-FIRST SQLITE WAL & WALL-CLOCK TIMERS (3:45 - 5:00) ==================== -->
-    <section class="slide" data-notes='<span class="cue">[3:45–5:00 · SIGNPOSTING: OFFLINE CORE]</span> Before adding any wireless radio, a mobile application must be rock-solid offline. On the left, you can see our relational SQLite engine built with Drift. We enabled Write-Ahead Logging—PRAGMA journal_mode equals WAL—and synchronous NORMAL mode so concurrent grocery sync writes never block 60-fps UI reads. On the right, we solved the screen-lock timer bug: instead of decrementing an integer every second, we store the absolute wall-clock targetEndTime and implement WidgetsBindingObserver. The instant the user unlocks the phone, AppLifecycleState.resumed recomputes exact remaining time with zero drift.'>
+    <section class="slide" data-notes='<span class="cue">[3:45–5:00 · SIGNPOSTING: OFFLINE CORE &amp; LOCK-SCREEN ALARMS]</span> Before adding any wireless radio, a mobile application must be rock-solid offline and across OS lock screens. On the left, our relational SQLite engine built with Drift enables Write-Ahead Logging—PRAGMA journal_mode equals WAL—so concurrent grocery sync writes never block 60-fps UI reads. On the right, we solved background timer suspension at two levels: globally syncing wall-clock targetEndTime timestamps on AppLifecycleState.resumed with a live Home Active Timers Banner, and registering a native Kotlin BroadcastReceiver—TimerAlarmReceiver.kt—using AlarmManager.setAlarmClock and PowerManager.WakeLock so a locked phone in Doze mode physically lights up, rings, and vibrates the exact second a step finishes.'>
       <div>
         <div class="slide-kicker">
-          <span>3 · Offline-First Data Persistence &amp; Lifecycle Resilience</span>
-          <span class="badge badge-green">0 bps Operation · SQLite WAL</span>
+          <span>3 · Offline-First Data Persistence &amp; Native Lock-Screen Alarms</span>
+          <span class="badge badge-green">SQLite WAL · AlarmManager Wakeup</span>
         </div>
-        <h2>Relational SQLite (Drift WAL) &amp; Wall-Clock Lifecycle Timers</h2>
-        <p class="subtitle">Guaranteed data integrity and zero timer drift even during airplane mode or OS background suspension:</p>
+        <h2>Relational SQLite (Drift WAL) &amp; Native Lock-Screen Timer Alarms</h2>
+        <p class="subtitle">Guaranteed data integrity at 0 bps plus hardware-scheduled Doze wakeup alarms when the phone is locked:</p>
 
         <div class="grid-2">
           <div class="card">
@@ -777,18 +777,16 @@
             <ul>
               <li><strong>Write-Ahead Logging Enabled:</strong> Configured <code>PRAGMA journal_mode = WAL;</code> and <code>PRAGMA synchronous = NORMAL;</code> on startup for non-blocking concurrent disk I/O.</li>
               <li><strong>4 Normalized Tables:</strong> <code>Recipes</code> (16 seeded + custom CRUD), <code>Ingredients</code>, <code>RecipeSteps</code>, and <code>ShoppingListItems</code> + <code>TasteProfile</code> (Allergen Shield &amp; equipment filter).</li>
-              <li><strong>Deterministic Aisle Aggregator:</strong> <code>SmartShoppingAggregator</code> normalizes ingredient names, scales quantities across multiple recipes via <code>PortionScaler</code>, and groups items by supermarket aisle offline.</li>
+              <li><strong>Deterministic Aisle Aggregator:</strong> <code>SmartShoppingAggregator</code> normalizes ingredient names, scales quantities via <code>PortionScaler</code>, and groups items by supermarket aisle offline.</li>
             </ul>
           </div>
 
           <div class="card">
-            <h3>⏰ Wall-Clock Timer Sync (<code>cook_timer_provider.dart</code>)</h3>
+            <h3>⏰ Wall-Clock Sync + Native <code>TimerAlarmReceiver.kt</code></h3>
             <ul>
-              <li><strong>Why Naive Timers Fail:</strong> <code>Timer.periodic(1s)</code> pauses when Android enters Doze or iOS locks the screen.</li>
-              <li><strong>Wall-Clock Equation:</strong> Persists immutable <code>DateTime targetEndTime</code>:
-                <br/><code>remainingSeconds = max(0, targetEndTime.difference(DateTime.now()).inSeconds)</code></li>
-              <li><strong>OS Lifecycle Hook:</strong> Observes <code>AppLifecycleState.resumed</code> via <code>WidgetsBindingObserver</code> to resynchronize all parallel step timers immediately upon unlock.</li>
-              <li><strong>Hands-Free Cook Mode:</strong> Acquires hardware display lock via <code>WakelockPlus.enable()</code> while actively cooking.</li>
+              <li><strong>Global Wall-Clock Sync (<code>app.dart</code>):</strong> Persists <code>targetEndTime</code> per recipe step (<code>recipeId_step_N</code>), resyncs globally on <code>AppLifecycleState.resumed</code>, and shows a live <strong>Home Active Timers Banner</strong>.</li>
+              <li><strong>Native Android Doze Alarm (<code>com.mobkitchen/timer_alarm</code>):</strong> Schedules exact OS wakeups via <code>AlarmManager.setAlarmClock()</code> &rarr; <code>TimerAlarmReceiver</code> (<code>BroadcastReceiver</code>).</li>
+              <li><strong>Lock-Screen Wakeup:</strong> Acquires timed <code>PowerManager.WakeLock</code>, plays <code>USAGE_ALARM</code> sound, and triggers <code>fullScreenIntent</code> (<code>setShowWhenLocked</code> + <code>setTurnScreenOn</code>) + Cook Mode <code>WakelockPlus</code>.</li>
             </ul>
           </div>
         </div>
@@ -811,10 +809,10 @@
               <td><strong>&lt; 2 ms local query</strong></td>
             </tr>
             <tr>
-              <td><strong>Phone Locked for 8 Minutes</strong></td>
-              <td>Periodic counter freezes in background</td>
-              <td><code>targetEndTime</code> + <code>AppLifecycleState.resumed</code></td>
-              <td><strong>0.0 s clock drift</strong></td>
+              <td><strong>Phone Locked in Doze for 12 Min</strong></td>
+              <td>Dart isolate timer freezes; silent miss</td>
+              <td><code>targetEndTime</code> + <code>AlarmManager.setAlarmClock</code> + <code>WakeLock</code></td>
+              <td><strong>0.0 s drift · Instant Wake</strong></td>
             </tr>
           </tbody>
         </table>
@@ -827,7 +825,7 @@
     </section>
 
     <!-- ==================== SLIDE 5: 5-LAYER WIRELESS STACK MATRIX (5:00 - 6:15) ==================== -->
-    <section class="slide" data-notes='<span class="cue">[5:00–6:15 · SIGNPOSTING: GLOBAL NETWORK ARCHITECTURE]</span> Now let us zoom out and look at how SimmerLink connects every wireless network taxonomy taught in EI-1057—from WPAN to MANET, WLAN, and WWAN. As this table illustrates, no single wireless protocol is optimal for every task. For battery-powered sensors and appliances within ten meters, we use BLE 5.0 GATT with 2- to 8-byte binary frames. For zero-configuration peer discovery on a shared Wi-Fi router or hotspot, we use connectionless UDP Broadcast on Port 41234. For reliable, ordered multi-phone synchronization, we upgrade to TCP Full-Duplex WebSockets on Port 8765. And when wide-area internet is available, we use HTTPS TLS 1.3 to invoke Gemini 2.5 Flash multimodal vision.'>
+    <section class="slide" data-notes='<span class="cue">[5:00–6:15 · SIGNPOSTING: GLOBAL NETWORK ARCHITECTURE]</span> Now let us zoom out and look at how SimmerLink connects every wireless network taxonomy taught in EI-1057—from WPAN to MANET, WLAN, and WWAN. As this table illustrates, no single wireless protocol is optimal for every task. For battery-powered sensors and appliances within ten meters, we use BLE 5.0 GATT with 2- to 8-byte binary frames. For zero-configuration peer discovery on a shared Wi-Fi router or hotspot, we use connectionless UDP Broadcast on Port 41234. For reliable, ordered multi-phone synchronization, we upgrade to TCP Full-Duplex WebSockets on Port 8765. And when wide-area internet is available, we use HTTPS TLS 1.3 to invoke Gemini 3.5 Flash-Lite multimodal vision.'>
       <div>
         <div class="slide-kicker">
           <span>4 · Multi-Protocol Wireless Taxonomy Mapped to EI-1057 Syllabus</span>
@@ -879,7 +877,7 @@
               <td><strong>5. WLAN + WWAN</strong></td>
               <td><strong>TCP WebSocket :8765</strong> &amp;<br/><strong>HTTPS TLS 1.3 REST</strong></td>
               <td>LAN (&lt;10 ms) &amp;<br/>Global Internet</td>
-              <td>Full-duplex grocery/cook-step Co-Op sync (<code>/ws</code>, <code>/sync</code>) + <code>gemini-2.5-flash</code> Fridge Vision</td>
+              <td>Full-duplex grocery/cook-step Co-Op sync (<code>/ws</code>, <code>/sync</code>) + <code>gemini-3.5-flash-lite</code> Fridge Vision</td>
               <td><code>wireless_lan_coop_mixin.dart</code><br/><code>gemini_recipe_service_impl.dart</code></td>
             </tr>
           </tbody>
@@ -918,7 +916,7 @@
             <ul>
               <li><strong>Privacy-First <code>AndroidManifest.xml</code> (Android 12–15):</strong>
                 <br/>Declares <code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>, and <code>NEARBY_WIFI_DEVICES</code> with <code>android:usesPermissionFlags="neverForLocation"</code>—allowing wireless discovery without requesting invasive GPS permissions on API 31+.</li>
-              <li><strong>Graceful Runtime Fallback:</strong> Safely includes legacy <code>ACCESS_FINE_LOCATION</code> (<code>maxSdkVersion="30"</code>) for older Android 10/11 phones (such as our Oppo A54 5G hardware testbed).</li>
+              <li><strong>Lock-Screen Alarm Manifest &amp; Receiver:</strong> Registers <code>.TimerAlarmReceiver</code> with <code>USE_EXACT_ALARM</code>, <code>POST_NOTIFICATIONS</code> &amp; <code>USE_FULL_SCREEN_INTENT</code> for Doze-proof step alarms.</li>
               <li><strong>iOS Native Bridge (<code>AppDelegate.swift</code>):</strong> Uses Darwin C POSIX <code>getifaddrs()</code> &amp; <code>getnameinfo(NI_NUMERICHOST)</code> on interface <code>en0</code> + <code>CBCentralManager</code> radio state.</li>
             </ul>
           </div>
@@ -1039,7 +1037,7 @@
                 <div class="byte-cell"><div class="hex">0x04</div><div class="label">MSB (Byte 2)</div></div>
               </div>
             </div>
-            <p style="margin-top:8px;font-size:12.4px;"><strong>Zero-Copy Tare Calibration:</strong> Stores <code>tareOffsetGrams</code> locally so bowls can be zeroed instantly while streaming 3-byte GATT notifications.</p>
+            <p style="margin-top:8px;font-size:12.4px;"><strong>Bidirectional Tare &amp; Over-Target Alert:</strong> Supports <code>Tare (0.0g)</code>, <code>&plusmn;50g/&plusmn;100g</code> trimming, full <code>Reset</code>, and red <code>% (Over)</code> overflow alerts.</p>
           </div>
         </div>
       </div>
@@ -1235,21 +1233,21 @@
     </section>
 
     <!-- ==================== SLIDE 12: WWAN AI & MOBILE 60FPS PERFORMANCE (14:05 - 15:10) ==================== -->
-    <section class="slide" data-notes='<span class="cue">[14:05–15:10 · SIGNPOSTING: CLOUD AI &amp; PERFORMANCE ENGINEERING]</span> At the top of our network stack sits Layer 5: Wide-Area HTTPS Cloud AI powered by Google Gemini 2.5 Flash. Rather than parsing fragile free-form text, GeminiSchemas enforces a strict JSON Schema contract so fridge photos and social video links convert directly into typed SQLite recipes filtered by our Allergen Shield. Equally important for mobile engineering is runtime smoothness: on the right, you see six targeted optimizations we applied—including bounded 480-by-280 GPU texture decoding, lazy ListView builders, InkRipple shader elimination, and dirty-checked physics ticks—achieving locked 60-fps scrolling on mid-range Android hardware.'>
+    <section class="slide" data-notes='<span class="cue">[14:05–15:10 · SIGNPOSTING: CLOUD AI &amp; PERFORMANCE ENGINEERING]</span> At the top of our network stack sits Layer 5: Wide-Area HTTPS Cloud AI powered by Google Gemini 3.5 Flash-Lite. Rather than parsing fragile free-form text, GeminiSchemas enforces a strict JSON Schema contract so fridge photos and social video links convert directly into typed SQLite recipes—automatically paired with context-scored dish photography in RecipeVisuals and filtered by our Allergen Shield. Equally important for mobile engineering is runtime smoothness: on the right, you see six targeted optimizations achieving locked 60-fps scrolling on mid-range Android hardware.'>
       <div>
         <div class="slide-kicker">
           <span>11 · WWAN Multimodal Cloud AI &amp; Mobile 60 FPS Optimization</span>
-          <span class="badge badge-amber">Gemini 2.5 Flash · Locked 60 FPS</span>
+          <span class="badge badge-amber">Gemini 3.5 Flash-Lite · Locked 60 FPS</span>
         </div>
-        <h2>Strict-Schema Multimodal AI &amp; Mobile GPU/CPU Optimization</h2>
-        <p class="subtitle" style="margin-bottom: 12px;">Combining wide-area generative vision with deterministic mobile frame-time engineering (&lt; 16.6 ms/frame):</p>
+        <h2>Strict-Schema Gemini 3.5 Flash-Lite &amp; 60 FPS Optimization</h2>
+        <p class="subtitle" style="margin-bottom: 12px;">Combining low-latency multimodal vision (<code>gemini-3.5-flash-lite</code>) with deterministic mobile frame-time engineering (&lt; 16.6 ms/frame):</p>
 
         <div class="grid-2">
           <div class="card">
             <h3>✨ WWAN Cloud AI (<code>GeminiRecipeServiceImpl</code>)</h3>
             <ul>
-              <li><strong>Strict Structured Outputs (<code>GeminiSchemas</code>):</strong> Enforces typed JSON enums for <code>MeasurementUnit</code>, <code>AisleCategory</code>, macros, sensory cues, and step timers over TLS 1.3 HTTPS.</li>
-              <li><strong>3 Multimodal Flows:</strong> Fridge Photo Ingredient Vision, Social Reel/TikTok Recipe Importer, and context-aware AI Sous-Chef substitutions.</li>
+              <li><strong><code>gemini-3.5-flash-lite</code> Structured Outputs:</strong> Enforces typed JSON enums (<code>GeminiSchemas</code>) for units, supermarket aisles, macros, sensory cues, and step timers over TLS 1.3 HTTPS.</li>
+              <li><strong>3 Multimodal Flows + Smart Dish Visuals:</strong> Fridge Photo Vision, Social Reel/TikTok Importer, and AI Sous-Chef, paired with keyword-scored culinary photography in <code>RecipeVisuals</code>.</li>
               <li><strong>Allergen Shield Integration:</strong> Automatically injects the user's offline <code>PersonalTasteProfile</code> (allergies, diet, oven-free equipment) into every prompt.</li>
             </ul>
           </div>
@@ -1418,11 +1416,11 @@
             <div class="mini-card" style="border-color: var(--green);">
               <div class="mini-card-title">
                 <span>⚖️ Smart Scale (0x2A9D)</span>
-                <span style="color:var(--amber);">Tare (0.0g)</span>
+                <span style="color:var(--amber);">Tare · Reset</span>
               </div>
               <div style="display:flex;justify-content:space-between;align-items:baseline;">
                 <span style="font-size:15px;font-weight:900;color:var(--green);">400.0 g</span>
-                <span class="mini-chip" style="color:var(--green);">✅ Target Reached</span>
+                <span class="mini-chip" style="color:var(--green);">&plusmn;50g · ✅ Target</span>
               </div>
             </div>
           </div>
@@ -1482,7 +1480,7 @@
           <div class="card">
             <h3>✅ Core Engineering Takeaways</h3>
             <ul>
-              <li><strong>Offline-First Mobile Resilience:</strong> Relational SQLite WAL + Wall-Clock lifecycle timers deliver 0-bps reliability and 0.0 s lock-screen drift.</li>
+              <li><strong>Offline-First &amp; Lock-Screen Resilience:</strong> Relational SQLite WAL + Wall-Clock timers + native <code>AlarmManager</code>/<code>BroadcastReceiver</code> Doze wakeups deliver 0-bps reliability and 0.0 s drift.</li>
               <li><strong>Full-Stack BLE 5.0 GATT Hardware Control:</strong> Custom Kotlin &amp; Swift BLE Central (900 ms scan throttle) supporting SIG <code>0x181A</code>/<code>0x181D</code> sensors, 8-byte XOR <code>0xFFE0</code> appliance actuation, and C++ ESP32 relay firmware.</li>
               <li><strong>Zero-Config Local Collaboration:</strong> MANET UDP Broadcast (<code>:41234</code>) + <code>MulticastLock</code> + deduplicated Full-Duplex WebSockets (<code>:8765</code>).</li>
               <li><strong>Production Quality:</strong> Clean 18-file modular wireless architecture, 59 MB ARM64 AOT Release APK, <code>0</code> lints, and <strong>155 / 155 passing tests</strong>.</li>

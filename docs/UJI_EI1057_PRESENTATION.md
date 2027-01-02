@@ -34,8 +34,8 @@ All presentation deliverables have been updated to match the refactored 4-tab, 1
 ### Part I — Mobile Constraints, Clean Architecture & Native OS Bridges (`0:00 – 8:50`)
 - **Slide 1 (`0:00 – 1:15`):** Title, Steve Jobs *"Connecting the Dots"* Hook & 6-Stage Visual Roadmap
 - **Slide 2 (`1:15 – 2:30`):** Four Physical & Networking Challenges in a Real Kitchen (0 bps Dead Zones, OS Doze, Cloud Latency, Multi-Phone Discovery)
-- **Slide 3 (`2:30 – 3:45`):** Decoupled 4-Layer Architecture & Android ART (`classes.dex`) + ARM64 AOT Execution (`app-release.apk`)
-- **Slide 4 (`3:45 – 5:00`):** Offline-First Relational SQLite (`Drift` WAL Mode) & Wall-Clock Lifecycle Timers (`targetEndTime` + `AppLifecycleState.resumed`)
+- **Slide 3 (`2:30 – 3:45`):** Decoupled 4-Layer Architecture (`22,419 LOC`), 3 Native Kotlin Bridges (`MainActivity`, `NativeBleManager`, `TimerAlarmReceiver`) & Android ART (`classes.dex`) + ARM64 AOT Execution (`app-release.apk`)
+- **Slide 4 (`3:45 – 5:00`):** Offline-First Relational SQLite (`Drift` WAL Mode), Global Wall-Clock Timers + Home Active Timers Banner, & Native Android `AlarmManager.setAlarmClock` Lock-Screen Wakeups
 - **Slide 5 (`5:00 – 6:15`):** Five Wireless Networking Layers Mapped to EI-1057 (Native Radio, WPAN Sensors, WPAN Control, MANET UDP, WLAN WS + WWAN HTTPS)
 - **Slide 6 (`6:15 – 7:30`):** Native Android Kotlin (`MainActivity.kt`) & iOS Swift (`AppDelegate.swift`) Radio Diagnostics, `MulticastLock`, and `neverForLocation` Privacy
 - **Slide 7 (`7:30 – 8:50`):** Custom Native BLE 5.0 GATT Central (`NativeBleManager.kt` & `CoreBluetooth`), 900 ms Per-MAC Scan Throttling, and CCCD `0x2902` Queueing
@@ -45,7 +45,7 @@ All presentation deliverables have been updated to match the refactored 4-tab, 1
 - **Slide 9 (`10:10 – 11:35`):** 8-Byte XOR-Verified BLE Smart Appliance Control Protocol (`0xFFE0` → `0xFF01`), 6 Appliances, Raw GATT Writer & Open vs. Proprietary BLE Analysis
 - **Slide 10 (`11:35 – 12:45`):** Dual-Mode ESP32-S3 Embedded C++ Firmware (`esp32_smart_kitchen_node.ino`) Driving 7 GPIO Relays with Closed-Loop `0xFF02` Notify Echo
 - **Slide 11 (`12:45 – 14:05`):** Two-Phase Local Co-Op Engine: MANET UDP Broadcast (`:41234`) Discovery → Full-Duplex WebSocket (`:8765`) with 256-ID `_seenPacketIds` Loop Prevention
-- **Slide 12 (`14:05 – 15:10`):** WWAN Multimodal Cloud AI (`Gemini 2.5 Flash` Strict JSON Schema + Allergen Shield) & 60 FPS Mobile GPU/CPU Performance Engineering
+- **Slide 12 (`14:05 – 15:10`):** WWAN Multimodal Cloud AI (`Gemini 3.5 Flash-Lite` Strict JSON Schema + Allergen Shield + Keyword-Scored Dish Visuals) & 60 FPS Mobile GPU/CPU Performance Engineering
 - **Slide 13 (`15:10 – 16:40`):** 4-Tab Smart Kitchen Hub Live Walkthrough (`Device Radar` · `Appliances` · `Live Telemetry` · `Wi-Fi Co-Op`) & `155 / 155` Automated Test Verification
 - **Slide 14 (`16:40 – 17:45`):** Conclusion (*"Stay Hungry, Stay Foolish"*), EI-1057 Learning Outcomes (`EIC.3.1–EIC.3.5`) & Inviting Jury Q&A
 
